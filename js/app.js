@@ -641,31 +641,6 @@
     return Object.hasOwn(halaman, nama) ? nama : "beranda";
   }
 
-  function beriEfekBuih(kontrol) {
-    kontrol.querySelectorAll(".bubble-particle").forEach((buih) => buih.remove());
-    kontrol.classList.remove("is-bubbly");
-    void kontrol.offsetWidth;
-    kontrol.classList.add("is-bubbly");
-    window.setTimeout(() => kontrol.classList.remove("is-bubbly"), 520);
-    const jarak = Math.min(42, Math.max(22, Math.min(kontrol.offsetWidth, kontrol.offsetHeight) * .32));
-    for (let indeks = 0; indeks < 8; indeks += 1) {
-      const sudut = (Math.PI * 2 * indeks / 8) + (Math.random() - .5) * .42;
-      const jarakBuih = jarak * (.7 + Math.random() * .65);
-      const x = Math.cos(sudut) * jarakBuih;
-      const y = Math.sin(sudut) * jarakBuih;
-      const buih = document.createElement("span");
-      buih.className = "bubble-particle";
-      buih.setAttribute("aria-hidden", "true");
-      buih.style.setProperty("--bubble-size", `${5 + Math.random() * 7}px`);
-      buih.style.setProperty("--bubble-x", `${x.toFixed(1)}px`);
-      buih.style.setProperty("--bubble-y", `${y.toFixed(1)}px`);
-      buih.style.setProperty("--bubble-start-x", `${(x * .35).toFixed(1)}px`);
-      buih.style.setProperty("--bubble-start-y", `${(y * .35).toFixed(1)}px`);
-      kontrol.appendChild(buih);
-      window.setTimeout(() => buih.remove(), 820);
-    }
-  }
-
   function tampilkanHalaman() {
     aturModeUjiCepat();
     const aktif = namaHalaman(window.location.hash);
@@ -674,6 +649,7 @@
       if (nama !== aktif) elemen.classList.remove("is-active");
     });
     const elemenAktif = halaman[aktif];
+    document.querySelector(".main-nav").dataset.active = aktif === "riwayat" ? "riwayat" : "beranda";
     if (aktif !== halamanAktif) {
       elemenAktif.classList.remove("is-active");
       window.requestAnimationFrame(() => elemenAktif.classList.add("is-active"));
@@ -692,10 +668,6 @@
   }
 
   window.addEventListener("hashchange", tampilkanHalaman);
-  document.addEventListener("click", (event) => {
-    const target = event.target.closest(".button, .course-card, .choice-card, .answer-option, .map-number, .main-nav a");
-    if (target) beriEfekBuih(target);
-  });
   tampilkanMataKuliah();
   renderPilihanMataKuliah();
   siapkanPembuatSesi();

@@ -9,7 +9,7 @@
 
 ## Sedang dikerjakan (diisi di awal tugas)
 - Tugas: T11 — Penyempurnaan liquid glass sesuai referensi pemilik
-- Rencana singkat: Membuat permukaan kapsul kaca dengan tepi/pantulan lebih nyata dan animasi gelembung pada interaksi menggunakan CSS dan JavaScript; menunggu tinjauan pemilik sebelum T12.
+- Rencana singkat: Menambahkan lensa kaca yang meluncur di tab, gerakan elastis antarlayar dan pilihan, serta menyembunyikan scrollbar visual; menunggu tinjauan pemilik sebelum T12.
 - File yang akan disentuh: HANDOFF.md, TASKS.md, css/gaya.css, js/app.js.
 
 ## Keputusan yang sudah diambil
@@ -26,6 +26,7 @@
 Buka index.html di browser. Kalau modul JavaScript diblokir browser, jalankan server lokal sederhana di folder proyek (misalnya python3 -m http.server) lalu buka alamat yang ditampilkan.
 
 ## Riwayat sesi (terbaru di atas)
+- 2026-11-29, Codex: Revisi T11: lensa kaca kini meluncur elastis antara Beranda/Riwayat, efek partikel klik dihapus dan diganti gerakan spring pada layar/pilihan, scrollbar disembunyikan tanpa mematikan scroll. Menunggu persetujuan pemilik.
 - 2026-11-29, Codex: T11 disempurnakan mengikuti referensi kapsul liquid glass dengan tepi/pantulan bertingkat, latar ambient lembut, dan partikel gelembung pada interaksi. Sintaks JS dan diff lolos; menunggu tinjauan pemilik sebelum T12.
 - 2026-11-29, Codex: T11 selesai; efek kaca netral, blur terbatas dengan fallback solid, animasi layar/kartu/opsi berbasis transform-opacity, dan dukungan kurangi gerakan ditambahkan. Pemeriksaan kode statis lolos.
 - 2026-11-29, Codex: T10 selesai; ekspor JSON, validasi/impor gabung, skip sesi duplikat atau sesi aktif impor, peringatan cache, dan hapus riwayat berkonfirmasi tersedia. Pemeriksaan modul cadangan lolos.
