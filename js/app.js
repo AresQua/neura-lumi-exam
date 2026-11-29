@@ -47,6 +47,28 @@
     perbaruiStatus();
   }
 
+  function tampilkanStatusBank() {
+    const panel = document.getElementById("status-bank-soal");
+    if (!panel || !window.PemeriksaSoal) return;
+    const hasil = window.PemeriksaSoal.periksa(window.SOAL_BANK || []);
+    panel.replaceChildren();
+    hasil.ringkasan.forEach((baris) => {
+      const item = document.createElement("p");
+      item.textContent = `${baris.nama}: ${baris.jumlah} soal`;
+      panel.appendChild(item);
+    });
+    const status = document.createElement("p");
+    status.className = hasil.valid ? "bank-valid" : "bank-invalid";
+    status.textContent = hasil.valid ? "Bank soal valid" : `Bank soal perlu diperbaiki: ${hasil.kesalahan.join("; ")}`;
+    panel.appendChild(status);
+    hasil.peringatan.forEach((teks) => {
+      const peringatan = document.createElement("p");
+      peringatan.className = "bank-warning";
+      peringatan.textContent = teks;
+      panel.appendChild(peringatan);
+    });
+  }
+
   function namaHalaman(hash) {
     const nama = (hash || "").replace(/^#\/?/, "").split("/")[0];
     return Object.hasOwn(halaman, nama) ? nama : "beranda";
@@ -69,5 +91,6 @@
   window.addEventListener("hashchange", tampilkanHalaman);
   tampilkanMataKuliah();
   aturTombolContoh();
+  tampilkanStatusBank();
   tampilkanHalaman();
 })();

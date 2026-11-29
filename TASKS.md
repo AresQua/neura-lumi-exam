@@ -10,7 +10,7 @@
   - Hasil: js/penyimpanan.js (simpan, baca, hapus sesi dan jawaban, kunci berversi skema, pesan ramah bila penyimpanan penuh atau diblokir) dan data/mata_kuliah.js berisi enam mata kuliah dengan kode_mk, sks, kode_bmp, judul_bmp, dan tautan_pustaka terpisah.
   - Cara cek: Di Beranda tekan tombol uji "Simpan contoh", tutup tab lalu buka lagi, teks "Data contoh tersimpan" masih tampil. Tekan "Hapus contoh", teks hilang. Panel "Mata Kuliah" menampilkan enam baris dengan total 17 SKS, dan kode MK serta kode BMP berada di kolom berbeda. Tombol uji ini dihapus di T12.
 
-- [ ] **T3: Pemeriksa bank soal dan bank soal batch 1**
+- [x] **T3: Pemeriksa bank soal dan bank soal batch 1**
   - Hasil: Pemeriksa otomatis (empat opsi, kunci 0 sampai 3, id unik, pertanyaan tidak kembar, topik dan rujukan terisi, sebaran kunci) serta berkas data/soal_stsi4101.js, data/soal_stsi4102.js, dan data/soal_stsi4103.js masing-masing 100 soal orisinal.
   - Cara cek: Buka Beranda, panel "Bank Soal" menampilkan 100 soal untuk Pengantar Sistem Informasi, Algoritma dan Pemrograman, dan Sistem Operasi, disertai tulisan "Bank soal valid" tanpa peringatan merah.
 

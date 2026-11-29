@@ -45,6 +45,10 @@ tfoot th, tfoot td { border-bottom: 0; padding-top: 15px; }
 .button:hover { background: white; }
 .button-primary { border-color: #353631; background: #353631; color: white; }
 .button-primary:hover { background: #4b4c46; }
+.bank-status { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 18px; }
+.bank-status p { margin: 0; padding: 13px 15px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.5); color: var(--muted); font-size: 13px; line-height: 1.5; }
+.bank-status .bank-valid { color: #286243; background: #eff7f1; }
+.bank-status .bank-invalid, .bank-status .bank-warning { color: #873d36; background: #fff1ef; }
 .placeholder-page { min-height: 45vh; }
 .site-footer { display: flex; justify-content: space-between; gap: 16px; padding: 20px 0 26px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
 [hidden] { display: none !important; }
