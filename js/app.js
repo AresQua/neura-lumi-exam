@@ -12,6 +12,8 @@
   const pilihan = { cakupan: "", kodeMk: "", mode: "", durasi: 75, sesiBerjalan: null, ujiCepat: false };
   let timerInterval = null;
   let halamanAktif = "";
+  let routeTimer = null;
+  let nomorTransisi = 0;
 
   function tampilkanMataKuliah() {
     const daftar = document.getElementById("daftar-mata-kuliah");
@@ -644,30 +646,50 @@
   function tampilkanHalaman() {
     aturModeUjiCepat();
     const aktif = namaHalaman(window.location.hash);
-    Object.entries(halaman).forEach(([nama, elemen]) => {
-      elemen.hidden = nama !== aktif;
-      if (nama !== aktif) elemen.classList.remove("is-active");
-    });
-    const elemenAktif = halaman[aktif];
-    document.querySelector(".main-nav").dataset.active = aktif === "riwayat" ? "riwayat" : "beranda";
-    if (aktif !== halamanAktif) {
-      elemenAktif.classList.remove("is-active");
-      window.requestAnimationFrame(() => elemenAktif.classList.add("is-active"));
-      halamanAktif = aktif;
-    } else elemenAktif.classList.add("is-active");
+    const tabAktif = aktif === "riwayat" || aktif === "laporan" ? "riwayat" : "beranda";
+    document.querySelector(".main-nav").dataset.active = tabAktif;
     tautanNavigasi.forEach((tautan) => {
-      if (tautan.dataset.nav === aktif) {
+      if (tautan.dataset.nav === tabAktif) {
         tautan.setAttribute("aria-current", "page");
       } else {
         tautan.removeAttribute("aria-current");
       }
     });
-    if (aktif === "sesi") tampilkanSesi();
-    if (aktif === "laporan") tampilkanLaporan();
-    if (aktif === "riwayat") tampilkanRiwayat();
+    if (routeTimer !== null) { window.clearTimeout(routeTimer); routeTimer = null; }
+    const nomor = ++nomorTransisi;
+    const halamanLama = halaman[halamanAktif];
+    function bukaHalaman() {
+      if (nomor !== nomorTransisi) return;
+      Object.entries(halaman).forEach(([nama, elemen]) => {
+        elemen.hidden = nama !== aktif;
+        elemen.classList.remove("is-leaving");
+        if (nama !== aktif) elemen.classList.remove("is-active");
+      });
+      const tujuan = halaman[aktif];
+      tujuan.classList.remove("is-active");
+      window.requestAnimationFrame(() => tujuan.classList.add("is-active"));
+      halamanAktif = aktif;
+      routeTimer = null;
+      if (aktif === "sesi") tampilkanSesi();
+      if (aktif === "laporan") tampilkanLaporan();
+      if (aktif === "riwayat") tampilkanRiwayat();
+    }
+    if (halamanLama && !halamanLama.hidden && aktif !== halamanAktif) {
+      halamanLama.classList.remove("is-active");
+      halamanLama.classList.add("is-leaving");
+      routeTimer = window.setTimeout(bukaHalaman, 190);
+    } else bukaHalaman();
   }
 
   window.addEventListener("hashchange", tampilkanHalaman);
+  document.addEventListener("click", (event) => {
+    const tombol = event.target.closest("button:not(:disabled), a.button, .main-nav a");
+    if (!tombol) return;
+    tombol.classList.remove("is-liquid");
+    void tombol.offsetWidth;
+    tombol.classList.add("is-liquid");
+    window.setTimeout(() => tombol.classList.remove("is-liquid"), 600);
+  });
   tampilkanMataKuliah();
   renderPilihanMataKuliah();
   siapkanPembuatSesi();
