@@ -11,6 +11,7 @@
   const penyimpanan = window.NeuraPenyimpanan;
   const pilihan = { cakupan: "", kodeMk: "", mode: "", durasi: 75, sesiBerjalan: null, ujiCepat: false };
   let timerInterval = null;
+  let halamanAktif = "";
 
   function tampilkanMataKuliah() {
     const daftar = document.getElementById("daftar-mata-kuliah");
@@ -645,7 +646,14 @@
     const aktif = namaHalaman(window.location.hash);
     Object.entries(halaman).forEach(([nama, elemen]) => {
       elemen.hidden = nama !== aktif;
+      if (nama !== aktif) elemen.classList.remove("is-active");
     });
+    const elemenAktif = halaman[aktif];
+    if (aktif !== halamanAktif) {
+      elemenAktif.classList.remove("is-active");
+      window.requestAnimationFrame(() => elemenAktif.classList.add("is-active"));
+      halamanAktif = aktif;
+    } else elemenAktif.classList.add("is-active");
     tautanNavigasi.forEach((tautan) => {
       if (tautan.dataset.nav === aktif) {
         tautan.setAttribute("aria-current", "page");

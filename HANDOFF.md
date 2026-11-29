@@ -4,8 +4,8 @@
 
 ## Status
 - Tugas aktif: (belum ada)
-- Terakhir selesai: T10 — Ekspor dan impor cadangan
-- Tugas berikutnya: T11
+- Terakhir selesai: T11 — Gaya liquid glass dan animasi
+- Tugas berikutnya: T12
 
 ## Sedang dikerjakan (diisi di awal tugas)
 - Tugas: (belum ada)
@@ -25,6 +25,7 @@
 Buka index.html di browser. Kalau modul JavaScript diblokir browser, jalankan server lokal sederhana di folder proyek (misalnya python3 -m http.server) lalu buka alamat yang ditampilkan.
 
 ## Riwayat sesi (terbaru di atas)
+- 2026-11-29, Codex: T11 selesai; efek kaca netral, blur terbatas dengan fallback solid, animasi layar/kartu/opsi berbasis transform-opacity, dan dukungan kurangi gerakan ditambahkan. Pemeriksaan kode statis lolos.
 - 2026-11-29, Codex: T10 selesai; ekspor JSON, validasi/impor gabung, skip sesi duplikat atau sesi aktif impor, peringatan cache, dan hapus riwayat berkonfirmasi tersedia. Pemeriksaan modul cadangan lolos.
 - 2026-11-29, Codex: T9 selesai; Riwayat mendukung pencarian, filter mode/MK, urutan tanggal/nilai, membuka Laporan untuk sesi selesai, dan melanjutkan sesi berjalan. Sintaks dan diff lolos.
 - 2026-11-29, Codex: T8 selesai; skor dan hitungan benar/salah/kosong dihitung saat sesi selesai. Laporan menampilkan kunci, pembahasan, topik ulang, tautan Pustaka UT, pencarian/filter/urut; sintaks dan contoh rumus skor lolos.
