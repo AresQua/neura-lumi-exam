@@ -3,6 +3,7 @@
   "use strict";
 
   const KUNCI = "neura_lumi_exam_v1";
+  const KUNCI_TEMA = "neura_lumi_exam_tema";
   const VERSI_SKEMA = 1;
 
   function dataKosong() {
@@ -162,9 +163,24 @@
     const data = bacaSemua(); data.sesi = []; data.jawaban = []; simpanSemua(data);
   }
 
+  /* Preferensi kecerahan (0 gelap .. 1 terang). Kunci terpisah agar tidak ikut cadangan
+     dan tidak terhapus saat riwayat dihapus. Gagal baca/tulis diabaikan: tema hanya kenyamanan. */
+  function bacaTema() {
+    try {
+      const nilai = parseFloat(global.localStorage.getItem(KUNCI_TEMA));
+      return Number.isFinite(nilai) ? Math.min(1, Math.max(0, nilai)) : null;
+    } catch (_) { return null; }
+  }
+  function simpanTema(nilai) {
+    try {
+      if (Number.isFinite(nilai)) global.localStorage.setItem(KUNCI_TEMA, String(Math.min(1, Math.max(0, nilai))));
+    } catch (_) { /* abaikan */ }
+  }
+
   global.NeuraPenyimpanan = Object.freeze({
     bacaSemua, bacaSesi, simpanSesi, hapusSesi,
     bacaJawaban, simpanJawaban, hapusJawaban, buatSesi, simpanProgres,
-    simpanContoh, hapusContoh, buatCadangan, imporCadangan, hapusSemuaRiwayat
+    simpanContoh, hapusContoh, buatCadangan, imporCadangan, hapusSemuaRiwayat,
+    bacaTema, simpanTema
   });
 })(window);

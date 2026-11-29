@@ -3,14 +3,14 @@
 > Diperbarui agent di AWAL dan AKHIR setiap tugas. Sesi baru (alat, akun, atau model lain) mulai dari file ini. Jangan dihapus.
 
 ## Status
-- Tugas aktif: T11 — Menunggu tinjauan visual pemilik
-- Terakhir selesai: T10 — Ekspor dan impor cadangan
-- Tugas berikutnya: T11 (menunggu persetujuan tampilan)
+- Tugas aktif: T11 ? Selesai; T12 berikutnya
+- Terakhir selesai: T11 ? Gaya liquid glass dan animasi
+- Tugas berikutnya: T12 ? Uji akhir
 
 ## Sedang dikerjakan (diisi di awal tugas)
-- Tugas: T11 — Penyempurnaan liquid glass sesuai referensi pemilik
-- Rencana singkat: Adaptasi file Liquid_Glass_Nav.html diterapkan pada navigasi, kursor desktop, dan tampilan semua kontrol/panel. T11 tetap menunggu evaluasi visual pemilik; T12 belum dimulai.
-- File yang akan disentuh: HANDOFF.md, css/gaya.css, js/app.js.
+- Tugas: T11 ? Gaya liquid glass dan animasi (selesai)
+- Rencana singkat: Tema, navigasi cair, kursor kaca, kontrol pilihan, dan tema kecerahan diterapkan; pemilik mengonfirmasi pemeriksaan browser dan menerima T11.
+- File yang disentuh: css/gaya.css, index.html, js/app.js, js/penyimpanan.js, TASKS.md, HANDOFF.md.
 
 ## Keputusan yang sudah diambil
 - Data BMP dan tautan Pustaka UT diisi persis dari daftar yang diberikan pemilik pada 2026-11-29. Kode MK dan kode BMP tetap menjadi kolom terpisah.
@@ -20,12 +20,13 @@
 - Tampilan belum diklik langsung di browser pada sesi ini; pemeriksaan yang dilakukan mencakup sintaks JavaScript dan kebersihan diff.
 - Topik dan rujukan soal T3 bersifat perkiraan dan perlu ditinjau pemilik sebelum dianggap rujukan BMP terverifikasi.
 - Timer T7 belum diuji dengan klik langsung dan menunggu habis di browser; lingkungan ini tidak menyediakan DOM/browser otomatis.
-- Tema liquid glass hasil adaptasi referensi sudah diterapkan, tetapi belum diklik langsung di browser; menunggu pemilik menilai nav, kursor, dan tampilan seluruh layar. T12 belum dimulai.
+- T11 diterima pemilik setelah pemeriksaan browser pada 2026-11-30; T12 belum dimulai.
 
 ## Cara menjalankan dan mengetes
 Buka index.html di browser. Kalau modul JavaScript diblokir browser, jalankan server lokal sederhana di folder proyek (misalnya python3 -m http.server) lalu buka alamat yang ditampilkan.
 
 ## Riwayat sesi (terbaru di atas)
+- 2026-11-30, Codex: Pemilik menyatakan T11 selesai dan pemeriksaan browser telah dilakukan. Seluruh perubahan T11 yang belum di-commit akan disimpan; pemeriksaan sintaks JS dan diff lolos. T12 berikutnya.
 - 2026-11-29, Codex: Tema referensi Liquid_Glass_Nav diadaptasi ke lensa nav berbasis pegas dengan huruf terdeformasi, kursor kaca desktop (SVG displacement bila didukung), serta permukaan kaca untuk kontrol/panel. Tanpa dependensi; sintaks JS dan diff lolos; menunggu evaluasi pemilik.
 - 2026-11-29, Codex: Slider T11 kini lensa DOM yang bergerak dari koordinat nyata tab sumber ke tujuan, menjadi bulat di pusat lintasan, lalu melebar kembali. Mendukung resize, navigasi cepat, dan reduce motion. Sintaks JS dan diff lolos; menunggu evaluasi visual pemilik.
 - 2026-11-29, Codex: Revisi T11 lanjutan diterapkan di CSS/JS: halaman fade, lensa tab menyempit bulat tepat di tengah lintasan, efek tekan satu kali tanpa handler berulang, dan bayangan bertransisi opacity. Pemeriksaan sintaks dan diff lolos; tinjauan visual pemilik masih diperlukan.

@@ -2,21 +2,25 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f4f2">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#d4ecff">
   <title>Neura Lumi-Exam</title>
   <link rel="stylesheet" href="css/gaya.css">
 </head>
 <body>
+  <div class="scene" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+
   <div class="app-shell">
     <header class="site-header">
       <a class="brand" href="#beranda" aria-label="Neura Lumi-Exam, Beranda">
         <span class="brand-mark" aria-hidden="true">N</span>
-        <span>Neura Lumi-Exam</span>
+        <span class="brand-name">Neura Lumi-Exam</span>
       </a>
       <nav class="main-nav" aria-label="Navigasi utama">
-        <a href="#beranda" data-nav="beranda">Beranda</a>
-        <a href="#riwayat" data-nav="riwayat">Riwayat</a>
+        <div class="nav-track" id="nav-track">
+          <a class="nav-tab" href="#beranda" data-nav="beranda">Beranda</a>
+          <a class="nav-tab" href="#riwayat" data-nav="riwayat">Riwayat</a>
+        </div>
       </nav>
     </header>
 
@@ -29,14 +33,16 @@
           <div class="section-heading"><div><p class="eyebrow">Mulai dari sini</p><h2 id="judul-pilih-mk">Pilih mata kuliah</h2></div></div>
           <div id="pilihan-mata-kuliah" class="course-grid" role="group" aria-label="Pilih cakupan latihan"></div>
           <div class="builder-options">
-            <fieldset class="mode-picker">
-              <legend>Mode belajar</legend>
+            <div class="mode-picker" role="group" aria-labelledby="legenda-mode">
+              <p class="mode-legend" id="legenda-mode">Mode belajar</p>
               <button type="button" class="choice-card" data-mode="latihan" aria-pressed="false"><strong>Latihan mandiri</strong><span>Belajar tanpa batas waktu, dengan pembahasan.</span></button>
               <button type="button" class="choice-card" data-mode="simulasi" aria-pressed="false"><strong>Simulasi ujian</strong><span>Kerjakan dalam batas waktu pilihanmu.</span></button>
-            </fieldset>
-            <label id="label-durasi" class="duration-picker" hidden for="pilih-durasi">Durasi simulasi
-              <select id="pilih-durasi"></select>
-            </label>
+            </div>
+            <div class="duration-slot" id="slot-durasi">
+              <label id="label-durasi" class="duration-picker">Durasi simulasi
+                <select id="pilih-durasi"></select>
+              </label>
+            </div>
           </div>
           <div class="start-row">
             <p id="info-sesi" class="session-info">Pilih mata kuliah dan mode untuk melihat ringkasan sesi.</p>
@@ -154,6 +160,13 @@
     </main>
 
     <footer class="site-footer"><span>Neura Lumi-Exam</span><span>Belajar selangkah demi selangkah</span></footer>
+  </div>
+
+  <div class="slider" id="slider-kecerahan" role="slider" tabindex="0" aria-label="Kecerahan tema" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90">
+    <div class="pill" id="slider-pil">
+      <div class="icon base"></div>
+      <div class="fill" id="slider-isi"><div class="icon cover"></div></div>
+    </div>
   </div>
 
   <script src="js/penyimpanan.js"></script>

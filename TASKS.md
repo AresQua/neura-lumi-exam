@@ -42,7 +42,7 @@
   - Hasil: Tombol Ekspor mengunduh JSON cadangan. Tombol Impor memilih berkas, memvalidasinya, lalu menggabungkan sesi (id yang sudah ada dilewati). Ada pesan jelas untuk berkas salah dan peringatan cache di panel.
   - Cara cek: Klik Ekspor, berkas JSON terunduh. Hapus riwayat lewat tombol di panel (dengan konfirmasi), Riwayat kosong. Klik Impor lalu pilih berkas tadi, riwayat kembali lengkap. Klik Impor sekali lagi dengan berkas yang sama, jumlah sesi tidak bertambah. Impor berkas teks biasa, muncul pesan "Berkas cadangan tidak valid" dan riwayat tidak berubah.
 
-- [ ] **T11: Gaya liquid glass dan animasi**
+- [x] **T11: Gaya liquid glass dan animasi**
   - Hasil: Gaya kaca ala iOS 26 (blur, transparansi, pantulan tipis) berpalet netral di semua layar, animasi transisi layar, kartu, dan opsi jawaban yang halus, fallback tanpa blur, dan dukungan prefers-reduced-motion.
   - Cara cek: Buka Beranda, sesi, Laporan, dan Riwayat, semuanya bergaya kaca dan transisinya mulus. Buka di HP, tetap lancar tanpa patah-patah. Aktifkan "kurangi gerakan" di pengaturan perangkat, animasi hilang tetapi semua fungsi tetap jalan.
 
