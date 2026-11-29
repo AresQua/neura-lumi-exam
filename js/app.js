@@ -683,7 +683,7 @@
 
   window.addEventListener("hashchange", tampilkanHalaman);
   document.addEventListener("click", (event) => {
-    const tombol = event.target.closest("button:not(:disabled), a.button, .main-nav a");
+    const tombol = event.target.closest("button:not(:disabled), a.button, .main-nav a, .answer-option");
     if (!tombol) return;
     tombol.classList.remove("is-liquid");
     void tombol.offsetWidth;
