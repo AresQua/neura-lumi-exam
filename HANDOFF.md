@@ -3,14 +3,14 @@
 > Diperbarui agent di AWAL dan AKHIR setiap tugas. Sesi baru (alat, akun, atau model lain) mulai dari file ini. Jangan dihapus.
 
 ## Status
-- Tugas aktif: (belum ada)
-- Terakhir selesai: T11 — Gaya liquid glass dan animasi
-- Tugas berikutnya: T12
+- Tugas aktif: T11 — Menunggu tinjauan visual pemilik
+- Terakhir selesai: T10 — Ekspor dan impor cadangan
+- Tugas berikutnya: T11 (menunggu persetujuan tampilan)
 
 ## Sedang dikerjakan (diisi di awal tugas)
-- Tugas: (belum ada)
-- Rencana singkat:
-- File yang akan disentuh:
+- Tugas: T11 — Penyempurnaan liquid glass sesuai referensi pemilik
+- Rencana singkat: Membuat permukaan kapsul kaca dengan tepi/pantulan lebih nyata dan animasi gelembung pada interaksi menggunakan CSS dan JavaScript; menunggu tinjauan pemilik sebelum T12.
+- File yang akan disentuh: HANDOFF.md, TASKS.md, css/gaya.css, js/app.js.
 
 ## Keputusan yang sudah diambil
 - Data BMP dan tautan Pustaka UT diisi persis dari daftar yang diberikan pemilik pada 2026-11-29. Kode MK dan kode BMP tetap menjadi kolom terpisah.
@@ -20,11 +20,13 @@
 - Tampilan belum diklik langsung di browser pada sesi ini; pemeriksaan yang dilakukan mencakup sintaks JavaScript dan kebersihan diff.
 - Topik dan rujukan soal T3 bersifat perkiraan dan perlu ditinjau pemilik sebelum dianggap rujukan BMP terverifikasi.
 - Timer T7 belum diuji dengan klik langsung dan menunggu habis di browser; lingkungan ini tidak menyediakan DOM/browser otomatis.
+- Penyempurnaan visual T11 sudah diterapkan dan menunggu tinjauan/persetujuan pemilik; T12 belum dimulai.
 
 ## Cara menjalankan dan mengetes
 Buka index.html di browser. Kalau modul JavaScript diblokir browser, jalankan server lokal sederhana di folder proyek (misalnya python3 -m http.server) lalu buka alamat yang ditampilkan.
 
 ## Riwayat sesi (terbaru di atas)
+- 2026-11-29, Codex: T11 disempurnakan mengikuti referensi kapsul liquid glass dengan tepi/pantulan bertingkat, latar ambient lembut, dan partikel gelembung pada interaksi. Sintaks JS dan diff lolos; menunggu tinjauan pemilik sebelum T12.
 - 2026-11-29, Codex: T11 selesai; efek kaca netral, blur terbatas dengan fallback solid, animasi layar/kartu/opsi berbasis transform-opacity, dan dukungan kurangi gerakan ditambahkan. Pemeriksaan kode statis lolos.
 - 2026-11-29, Codex: T10 selesai; ekspor JSON, validasi/impor gabung, skip sesi duplikat atau sesi aktif impor, peringatan cache, dan hapus riwayat berkonfirmasi tersedia. Pemeriksaan modul cadangan lolos.
 - 2026-11-29, Codex: T9 selesai; Riwayat mendukung pencarian, filter mode/MK, urutan tanggal/nilai, membuka Laporan untuk sesi selesai, dan melanjutkan sesi berjalan. Sintaks dan diff lolos.
