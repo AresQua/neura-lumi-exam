@@ -49,6 +49,52 @@
     perbaruiStatus();
   }
 
+  function aturCadangan() {
+    const status = document.getElementById("status-cadangan");
+    const inputBerkas = document.getElementById("berkas-cadangan");
+    document.getElementById("ekspor-cadangan").addEventListener("click", () => {
+      try {
+        const json = JSON.stringify(penyimpanan.buatCadangan(), null, 2);
+        const berkas = new Blob([json], { type: "application/json" });
+        const tautan = document.createElement("a");
+        tautan.href = URL.createObjectURL(berkas);
+        tautan.download = `neura-lumi-exam-cadangan-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(tautan); tautan.click(); tautan.remove();
+        window.setTimeout(() => URL.revokeObjectURL(tautan.href), 1000);
+        status.textContent = "Cadangan berhasil diekspor.";
+      } catch (galat) { status.textContent = galat.message; }
+    });
+    document.getElementById("buka-impor").addEventListener("click", () => inputBerkas.click());
+    inputBerkas.addEventListener("change", async () => {
+      const berkas = inputBerkas.files && inputBerkas.files[0];
+      if (!berkas) return;
+      try {
+        const cadangan = JSON.parse(await berkas.text());
+        const hasil = penyimpanan.imporCadangan(cadangan);
+        status.textContent = `Impor selesai: ${hasil.sesi_diimpor} sesi ditambahkan, ${hasil.sesi_dilewati} dilewati.`;
+        pilihan.sesiBerjalan = penyimpanan.bacaSesi().find((sesi) => sesi.waktu_selesai == null) || null;
+        perbaruiBannerSesi();
+        mulaiPenghitung();
+      } catch (galat) {
+        status.textContent = galat && galat.message === "Berkas cadangan tidak valid."
+          ? galat.message
+          : galat instanceof SyntaxError ? "Berkas cadangan tidak valid." : galat.message;
+      }
+      inputBerkas.value = "";
+    });
+    document.getElementById("hapus-riwayat").addEventListener("click", () => {
+      const siap = window.confirm("Hapus semua sesi dan jawaban dari perangkat ini? Tindakan ini tidak dapat dibatalkan.");
+      if (!siap) return;
+      try {
+        penyimpanan.hapusSemuaRiwayat();
+        pilihan.sesiBerjalan = null;
+        if (timerInterval !== null) { window.clearInterval(timerInterval); timerInterval = null; }
+        perbaruiBannerSesi();
+        status.textContent = "Riwayat dan jawaban telah dihapus.";
+      } catch (galat) { status.textContent = galat.message; }
+    });
+  }
+
   function tampilkanStatusBank() {
     const panel = document.getElementById("status-bank-soal");
     if (!panel || !window.PemeriksaSoal) return;
@@ -617,6 +663,7 @@
   renderPilihanMataKuliah();
   siapkanPembuatSesi();
   aturTombolContoh();
+  aturCadangan();
   tampilkanStatusBank();
   tampilkanHalaman();
 })();

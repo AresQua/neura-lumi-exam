@@ -91,10 +91,80 @@
   function hapusContoh() {
     const data = bacaSemua(); data.contoh_tersimpan = false; simpanSemua(data);
   }
+  function buatCadangan() {
+    const data = bacaSemua();
+    return {
+      versi_skema: VERSI_SKEMA,
+      tanggal_ekspor: new Date().toISOString(),
+      daftar_sesi: data.sesi,
+      daftar_jawaban: data.jawaban
+    };
+  }
+  function cadanganValid(cadangan) {
+    if (!cadangan || typeof cadangan !== "object" || cadangan.versi_skema !== VERSI_SKEMA ||
+        typeof cadangan.tanggal_ekspor !== "string" || !Array.isArray(cadangan.daftar_sesi) ||
+        !Array.isArray(cadangan.daftar_jawaban)) return false;
+    const sesiById = new Map();
+    for (const sesi of cadangan.daftar_sesi) {
+      if (!sesi || typeof sesi.id !== "string" || !sesi.id || sesiById.has(sesi.id) ||
+          !["latihan", "simulasi"].includes(sesi.mode) || !["satu_mk", "campuran"].includes(sesi.cakupan) ||
+          typeof sesi.kode_mk !== "string" || !Array.isArray(sesi.urutan_soal) || sesi.urutan_soal.length === 0 ||
+          new Set(sesi.urutan_soal).size !== sesi.urutan_soal.length ||
+          !Number.isFinite(sesi.waktu_mulai) || !Number.isInteger(sesi.posisi_aktif) ||
+          sesi.posisi_aktif < 0 || sesi.posisi_aktif >= sesi.urutan_soal.length ||
+          !(sesi.waktu_selesai === null || Number.isFinite(sesi.waktu_selesai)) ||
+          !(sesi.skor === null || (Number.isFinite(sesi.skor) && sesi.skor >= 0 && sesi.skor <= 100))) return false;
+      if (sesi.mode === "latihan" && (sesi.durasi_menit !== null || sesi.batas_akhir !== null)) return false;
+      if (sesi.mode === "simulasi") {
+        const durasiNormal = Number.isInteger(sesi.durasi_menit) && sesi.durasi_menit >= 5 && sesi.durasi_menit <= 90 && sesi.durasi_menit % 5 === 0;
+        const durasiUji = sesi.uji_cepat === true && sesi.durasi_menit === null;
+        if ((!durasiNormal && !durasiUji) || !Number.isFinite(sesi.batas_akhir)) return false;
+      }
+      sesiById.set(sesi.id, sesi);
+    }
+    if (cadangan.daftar_sesi.filter((sesi) => sesi.waktu_selesai === null).length > 1) return false;
+    const pasangan = new Set();
+    for (const jawaban of cadangan.daftar_jawaban) {
+      if (!jawaban || typeof jawaban.id_sesi !== "string" || typeof jawaban.id_soal !== "string" ||
+          !sesiById.has(jawaban.id_sesi) || !sesiById.get(jawaban.id_sesi).urutan_soal.includes(jawaban.id_soal) ||
+          !(jawaban.pilihan === null || (Number.isInteger(jawaban.pilihan) && jawaban.pilihan >= 0 && jawaban.pilihan <= 3)) ||
+          typeof jawaban.sudah_diperiksa !== "boolean") return false;
+      const kunci = `${jawaban.id_sesi}|${jawaban.id_soal}`;
+      if (pasangan.has(kunci)) return false;
+      pasangan.add(kunci);
+    }
+    return true;
+  }
+  function imporCadangan(cadangan) {
+    if (!cadanganValid(cadangan)) throw new Error("Berkas cadangan tidak valid.");
+    const data = bacaSemua();
+    const idsLokal = new Set(data.sesi.map((sesi) => sesi.id));
+    const adaSesiBerjalan = data.sesi.some((sesi) => sesi.waktu_selesai === null);
+    let sesiDiimpor = 0;
+    let sesiDilewati = 0;
+    let sesiAktifDilewati = 0;
+    const idsBaru = new Set();
+    cadangan.daftar_sesi.forEach((sesi) => {
+      if (idsLokal.has(sesi.id)) { sesiDilewati += 1; return; }
+      if (sesi.waktu_selesai === null && adaSesiBerjalan) { sesiDilewati += 1; sesiAktifDilewati += 1; return; }
+      data.sesi.push(sesi); idsBaru.add(sesi.id); sesiDiimpor += 1;
+    });
+    const pasanganLokal = new Set(data.jawaban.map((jawaban) => `${jawaban.id_sesi}|${jawaban.id_soal}`));
+    cadangan.daftar_jawaban.forEach((jawaban) => {
+      if (!idsBaru.has(jawaban.id_sesi)) return;
+      const kunci = `${jawaban.id_sesi}|${jawaban.id_soal}`;
+      if (!pasanganLokal.has(kunci)) data.jawaban.push(jawaban);
+    });
+    if (sesiDiimpor > 0) simpanSemua(data);
+    return { sesi_diimpor: sesiDiimpor, sesi_dilewati: sesiDilewati, sesi_aktif_dilewati: sesiAktifDilewati };
+  }
+  function hapusSemuaRiwayat() {
+    const data = bacaSemua(); data.sesi = []; data.jawaban = []; simpanSemua(data);
+  }
 
   global.NeuraPenyimpanan = Object.freeze({
     bacaSemua, bacaSesi, simpanSesi, hapusSesi,
     bacaJawaban, simpanJawaban, hapusJawaban, buatSesi, simpanProgres,
-    simpanContoh, hapusContoh
+    simpanContoh, hapusContoh, buatCadangan, imporCadangan, hapusSemuaRiwayat
   });
 })(window);

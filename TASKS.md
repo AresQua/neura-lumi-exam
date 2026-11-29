@@ -38,7 +38,7 @@
   - Hasil: Daftar semua sesi dengan tanggal, mata kuliah atau paket, mode, durasi (simulasi), skor, dan status, dilengkapi cari, filter mode dan mata kuliah, urut tanggal atau skor, buka Laporan dari baris sesi, dan Lanjutkan untuk sesi berjalan.
   - Cara cek: Selesaikan minimal tiga sesi berbeda lewat #uji-cepat. Di Riwayat, klik filter "Simulasi", hanya simulasi tampil. Klik urut "Skor tertinggi", urutan berubah. Ketik "Sistem" di kolom cari, daftar menyempit. Klik satu baris, Laporan sesi itu terbuka.
 
-- [ ] **T10: Ekspor dan impor cadangan**
+- [x] **T10: Ekspor dan impor cadangan**
   - Hasil: Tombol Ekspor mengunduh JSON cadangan. Tombol Impor memilih berkas, memvalidasinya, lalu menggabungkan sesi (id yang sudah ada dilewati). Ada pesan jelas untuk berkas salah dan peringatan cache di panel.
   - Cara cek: Klik Ekspor, berkas JSON terunduh. Hapus riwayat lewat tombol di panel (dengan konfirmasi), Riwayat kosong. Klik Impor lalu pilih berkas tadi, riwayat kembali lengkap. Klik Impor sekali lagi dengan berkas yang sama, jumlah sesi tidak bertambah. Impor berkas teks biasa, muncul pesan "Berkas cadangan tidak valid" dan riwayat tidak berubah.
 
