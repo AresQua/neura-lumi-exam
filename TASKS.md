@@ -22,7 +22,7 @@
   - Hasil: Kartu enam mata kuliah dan Paket Campuran, pilihan mode, pemilih durasi simulasi (5 sampai 90 menit, kelipatan 5, bawaan 75), info jumlah soal dan durasi, serta fungsi yang mengambil 50 soal acak tanpa duplikat (kuota merata untuk paket campuran) lalu menyimpan sesi dan jawaban kosong lewat modul data. Tombol Mulai aktif hanya bila pilihan lengkap.
   - Cara cek: Klik kartu "Sistem Operasi" dan pilih Simulasi, pemilih durasi muncul dan tertulis "50 soal, 75 menit". Buka pemilih durasi, pilihannya 5, 10, 15, sampai 90 menit dan tidak ada angka di luar kelipatan 5. Pilih 30 menit, tertulis "50 soal, 30 menit". Pilih Latihan, pemilih durasi hilang dan tertulis "50 soal, tanpa batas waktu". Tombol Mulai nonaktif sebelum mata kuliah atau mode dipilih. Tekan Mulai, muncul banner "Sesi berjalan" dengan tombol Lanjutkan dan tombol Mulai berhenti aktif. Tutup tab lalu buka lagi, banner masih ada.
 
-- [ ] **T6: Layar sesi mode latihan**
+- [x] **T6: Layar sesi mode latihan**
   - Hasil: Satu soal dengan empat opsi, peta nomor soal, tombol Sebelumnya dan Berikutnya, "Periksa Jawaban" (benar atau salah, kunci, pembahasan, topik, tautan Pustaka UT), penyimpanan otomatis progres, dan tombol "Kumpulkan" dengan konfirmasi yang menyebut jumlah soal kosong.
   - Cara cek: Mulai latihan, pilih jawaban, klik "Periksa Jawaban", pembahasan dan tautan tampil. Tutup tab lalu buka lagi, klik Lanjutkan, soal dan jawaban yang sama masih ada. Klik Kumpulkan, muncul konfirmasi lalu sesi selesai dan banner hilang. Mulai latihan baru dengan mata kuliah sama, soal pertamanya berbeda dan tidak ada soal muncul dua kali.
 

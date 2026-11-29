@@ -86,8 +86,26 @@
       </section>
 
       <section class="page placeholder-page" id="halaman-sesi" aria-label="Sesi mengerjakan soal" hidden>
-        <p class="eyebrow">Sesi belajar</p><h1>Sesi mengerjakan soal</h1>
-        <p class="lead">Soal dan kendali sesi akan tampil di sini.</p>
+        <a class="back-link" href="#beranda">← Kembali ke Beranda</a>
+        <div class="session-topline"><div><p class="eyebrow" id="label-sesi">Sesi belajar</p><h1 class="session-title" id="judul-sesi">Mengerjakan soal</h1></div><p id="progres-sesi" class="session-progress"></p></div>
+        <div class="question-layout">
+          <article class="question-card" aria-live="polite">
+            <p class="question-number" id="nomor-soal"></p>
+            <h2 id="teks-soal"></h2>
+            <div id="pilihan-jawaban" class="answer-list" role="radiogroup" aria-labelledby="teks-soal"></div>
+            <p id="pesan-jawaban" class="inline-message" role="status" aria-live="polite"></p>
+            <section id="hasil-pemeriksaan" class="answer-feedback" aria-live="polite" hidden></section>
+            <div class="question-controls">
+              <button id="soal-sebelumnya" class="button" type="button">Sebelumnya</button>
+              <button id="periksa-jawaban" class="button button-primary" type="button">Periksa Jawaban</button>
+              <button id="soal-berikutnya" class="button" type="button">Berikutnya</button>
+            </div>
+          </article>
+          <aside class="question-sidebar">
+            <div class="map-card"><h2>Peta soal</h2><p class="map-legend">Terjawab ditandai warna gelap.</p><div id="peta-soal" class="question-map" aria-label="Pilih nomor soal"></div></div>
+            <button id="kumpulkan-sesi" class="button collect-button" type="button">Kumpulkan</button>
+          </aside>
+        </div>
       </section>
 
       <section class="page placeholder-page" id="halaman-laporan" aria-label="Laporan hasil sesi" hidden>

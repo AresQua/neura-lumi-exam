@@ -4,8 +4,8 @@
 
 ## Status
 - Tugas aktif: (belum ada)
-- Terakhir selesai: T5 — Beranda dan pembuat sesi
-- Tugas berikutnya: T6
+- Terakhir selesai: T6 — Layar sesi mode latihan
+- Tugas berikutnya: T7
 
 ## Sedang dikerjakan (diisi di awal tugas)
 - Tugas: (belum ada)
@@ -24,6 +24,7 @@
 Buka index.html di browser. Kalau modul JavaScript diblokir browser, jalankan server lokal sederhana di folder proyek (misalnya python3 -m http.server) lalu buka alamat yang ditampilkan.
 
 ## Riwayat sesi (terbaru di atas)
+- 2026-11-29, Codex: T6 selesai; layar latihan mendukung navigasi soal, peta, autosimpan pilihan/posisi, pemeriksaan terkunci beserta pembahasan dan tautan, serta konfirmasi kumpul yang menghitung soal kosong. Sintaks dan pemeriksaan simpan progres lolos.
 - 2026-11-29, Codex: T5 selesai; dashboard kini memilih mata kuliah/paket, mode, dan durasi 5–90 menit, serta membuat sesi acak dan jawaban kosong lewat penyimpanan terpusat. Sintaks dan pemeriksaan data sesi 50 soal lolos.
 - 2026-11-29, Codex: T4 selesai; tiga bank soal tambahan dibuat dan pemeriksa kini mencakup enam mata kuliah. Validasi lokal menghasilkan 600 soal, 100 per MK, tanpa kesalahan atau peringatan, dan sebaran kunci 25 per indeks.
 - 2026-11-29, Codex: T3 selesai; pemeriksa otomatis dan 300 soal untuk tiga mata kuliah dibuat. Pemeriksaan lokal menghasilkan 100 soal per MK, tanpa duplikasi/kesalahan, dan sebaran kunci 25 per indeks.

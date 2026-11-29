@@ -72,6 +72,19 @@
     data.jawaban.push(...jawabanBaru);
     simpanSemua(data);
   }
+  function simpanProgres(sesi, jawaban) {
+    if (!sesi || !sesi.id || !jawaban || jawaban.id_sesi !== sesi.id || !jawaban.id_soal) {
+      throw new Error("Progres jawaban tidak lengkap dan belum disimpan.");
+    }
+    const data = bacaSemua();
+    const indeks = data.sesi.findIndex((item) => item.id === sesi.id);
+    if (indeks < 0) throw new Error("Sesi tidak ditemukan. Progres belum disimpan.");
+    data.sesi[indeks] = sesi;
+    const posisiJawaban = data.jawaban.findIndex((item) => item.id_sesi === sesi.id && item.id_soal === jawaban.id_soal);
+    if (posisiJawaban < 0) data.jawaban.push(jawaban);
+    else data.jawaban[posisiJawaban] = jawaban;
+    simpanSemua(data);
+  }
   function simpanContoh() {
     const data = bacaSemua(); data.contoh_tersimpan = true; simpanSemua(data);
   }
@@ -81,7 +94,7 @@
 
   global.NeuraPenyimpanan = Object.freeze({
     bacaSemua, bacaSesi, simpanSesi, hapusSesi,
-    bacaJawaban, simpanJawaban, hapusJawaban, buatSesi,
+    bacaJawaban, simpanJawaban, hapusJawaban, buatSesi, simpanProgres,
     simpanContoh, hapusContoh
   });
 })(window);

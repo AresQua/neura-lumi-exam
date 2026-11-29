@@ -218,6 +218,142 @@
     perbaruiBannerSesi();
   }
 
+  function simpanProgresAktif(jawaban) {
+    try { penyimpanan.simpanProgres(pilihan.sesiBerjalan, jawaban); return true; }
+    catch (galat) {
+      document.getElementById("pesan-jawaban").textContent = galat.message;
+      return false;
+    }
+  }
+
+  function tampilkanPemeriksaan(soal, jawaban) {
+    const panel = document.getElementById("hasil-pemeriksaan");
+    panel.replaceChildren();
+    if (!jawaban.sudah_diperiksa) { panel.hidden = true; return; }
+    const benar = jawaban.pilihan === soal.indeks_kunci;
+    panel.hidden = false;
+    panel.className = `answer-feedback${benar ? "" : " is-wrong"}`;
+    const judul = document.createElement("strong");
+    judul.textContent = benar ? "Jawaban benar" : "Jawaban belum tepat";
+    const kunci = document.createElement("p");
+    kunci.textContent = `Kunci: ${String.fromCharCode(65 + soal.indeks_kunci)}. ${soal.opsi[soal.indeks_kunci]}`;
+    const pembahasan = document.createElement("p"); pembahasan.textContent = soal.pembahasan;
+    const topik = document.createElement("p"); topik.textContent = `Topik: ${soal.topik}`;
+    const tautan = document.createElement("a");
+    const mk = window.MATA_KULIAH.find((item) => item.kode_mk === soal.kode_mk);
+    tautan.href = mk ? mk.tautan_pustaka : "#";
+    tautan.target = "_blank"; tautan.rel = "noopener noreferrer";
+    tautan.textContent = "Buka Pustaka UT";
+    panel.append(judul, kunci, pembahasan, topik, tautan);
+  }
+
+  function gambarPetaSoal(sesi, jawabanSemua, posisi) {
+    const peta = document.getElementById("peta-soal");
+    peta.replaceChildren();
+    sesi.urutan_soal.forEach((idSoal, indeks) => {
+      const jawaban = jawabanSemua.find((item) => item.id_soal === idSoal);
+      const tombol = document.createElement("button");
+      tombol.type = "button"; tombol.className = "map-number";
+      tombol.textContent = String(indeks + 1);
+      tombol.setAttribute("aria-label", `Soal ${indeks + 1}${jawaban && jawaban.pilihan !== null ? ", terjawab" : ", belum dijawab"}`);
+      if (jawaban && jawaban.pilihan !== null) tombol.classList.add("is-answered");
+      if (indeks === posisi) tombol.classList.add("is-current");
+      tombol.addEventListener("click", () => {
+        sesi.posisi_aktif = indeks;
+        try { penyimpanan.simpanSesi(penyimpanan.bacaSesi().map((item) => item.id === sesi.id ? sesi : item)); }
+        catch (galat) { document.getElementById("pesan-jawaban").textContent = galat.message; }
+        tampilkanSesi();
+      });
+      peta.appendChild(tombol);
+    });
+  }
+
+  function tampilkanSesi() {
+    const layout = document.querySelector(".question-layout");
+    const pesan = document.getElementById("pesan-jawaban");
+    const sesi = pilihan.sesiBerjalan;
+    if (!layout) return;
+    if (!sesi) {
+      layout.hidden = true;
+      pesan.textContent = "Tidak ada sesi yang sedang berjalan. Kembali ke Beranda untuk memulai.";
+      return;
+    }
+    layout.hidden = false; pesan.textContent = "";
+    const soal = (window.SOAL_BANK || []).find((item) => item.id === sesi.urutan_soal[sesi.posisi_aktif]);
+    if (!soal) { pesan.textContent = "Soal sesi ini tidak ditemukan di bank soal."; return; }
+    const semua = penyimpanan.bacaJawaban(sesi.id);
+    let jawaban = semua.find((item) => item.id_soal === soal.id);
+    if (!jawaban) jawaban = { id_sesi: sesi.id, id_soal: soal.id, pilihan: null, sudah_diperiksa: false };
+    const mk = window.MATA_KULIAH.find((item) => item.kode_mk === soal.kode_mk);
+    document.getElementById("label-sesi").textContent = sesi.mode === "latihan" ? "Latihan mandiri" : "Simulasi ujian";
+    document.getElementById("judul-sesi").textContent = mk ? mk.nama : "Paket Campuran";
+    document.getElementById("progres-sesi").textContent = `Soal ${sesi.posisi_aktif + 1} dari ${sesi.urutan_soal.length}`;
+    document.getElementById("nomor-soal").textContent = `Pertanyaan ${sesi.posisi_aktif + 1}`;
+    document.getElementById("teks-soal").textContent = soal.pertanyaan;
+    const pilihanJawaban = document.getElementById("pilihan-jawaban");
+    pilihanJawaban.replaceChildren();
+    soal.opsi.forEach((teks, indeks) => {
+      const label = document.createElement("label"); label.className = "answer-option";
+      const radio = document.createElement("input"); radio.type = "radio"; radio.name = "jawaban-soal"; radio.value = String(indeks);
+      radio.checked = jawaban.pilihan === indeks;
+      radio.disabled = jawaban.sudah_diperiksa;
+      radio.addEventListener("change", () => {
+        jawaban.pilihan = indeks;
+        if (simpanProgresAktif(jawaban)) {
+          document.getElementById("periksa-jawaban").disabled = jawaban.sudah_diperiksa;
+          document.getElementById("pesan-jawaban").textContent = "Jawaban tersimpan.";
+          gambarPetaSoal(sesi, penyimpanan.bacaJawaban(sesi.id), sesi.posisi_aktif);
+        }
+      });
+      const teksOpsi = document.createElement("span"); teksOpsi.textContent = `${String.fromCharCode(65 + indeks)}. ${teks}`;
+      label.append(radio, teksOpsi); pilihanJawaban.appendChild(label);
+    });
+    const tombolPeriksa = document.getElementById("periksa-jawaban");
+    tombolPeriksa.hidden = sesi.mode !== "latihan";
+    tombolPeriksa.disabled = jawaban.pilihan === null || jawaban.sudah_diperiksa;
+    tombolPeriksa.onclick = () => {
+      if (jawaban.pilihan === null) { pesan.textContent = "Pilih jawaban terlebih dahulu."; return; }
+      jawaban.sudah_diperiksa = true;
+      if (simpanProgresAktif(jawaban)) tampilkanSesi();
+    };
+    document.getElementById("soal-sebelumnya").disabled = sesi.posisi_aktif === 0;
+    document.getElementById("soal-berikutnya").disabled = sesi.posisi_aktif >= sesi.urutan_soal.length - 1;
+    document.getElementById("soal-sebelumnya").onclick = () => pindahSoal(-1);
+    document.getElementById("soal-berikutnya").onclick = () => pindahSoal(1);
+    document.getElementById("kumpulkan-sesi").onclick = kumpulkanSesi;
+    tampilkanPemeriksaan(soal, jawaban);
+    gambarPetaSoal(sesi, semua, sesi.posisi_aktif);
+  }
+
+  function pindahSoal(perubahan) {
+    const sesi = pilihan.sesiBerjalan;
+    const berikut = sesi.posisi_aktif + perubahan;
+    if (berikut < 0 || berikut >= sesi.urutan_soal.length) return;
+    sesi.posisi_aktif = berikut;
+    try {
+      penyimpanan.simpanSesi(penyimpanan.bacaSesi().map((item) => item.id === sesi.id ? sesi : item));
+      tampilkanSesi();
+    } catch (galat) { document.getElementById("pesan-jawaban").textContent = galat.message; }
+  }
+
+  function kumpulkanSesi() {
+    const sesi = pilihan.sesiBerjalan;
+    const jawaban = penyimpanan.bacaJawaban(sesi.id);
+    const jumlahKosong = sesi.urutan_soal.filter((idSoal) => {
+      const item = jawaban.find((baris) => baris.id_soal === idSoal);
+      return !item || item.pilihan === null;
+    }).length;
+    const siap = window.confirm(`Kumpulkan sesi sekarang? ${jumlahKosong} dari ${sesi.urutan_soal.length} soal masih kosong.`);
+    if (!siap) return;
+    sesi.waktu_selesai = Date.now();
+    try {
+      penyimpanan.simpanSesi(penyimpanan.bacaSesi().map((item) => item.id === sesi.id ? sesi : item));
+      pilihan.sesiBerjalan = null;
+      perbaruiBannerSesi();
+      window.location.hash = "#beranda";
+    } catch (galat) { document.getElementById("pesan-jawaban").textContent = galat.message; }
+  }
+
   function namaHalaman(hash) {
     const nama = (hash || "").replace(/^#\/?/, "").split("/")[0];
     return Object.hasOwn(halaman, nama) ? nama : "beranda";
@@ -235,6 +371,7 @@
         tautan.removeAttribute("aria-current");
       }
     });
+    if (aktif === "sesi") tampilkanSesi();
   }
 
   window.addEventListener("hashchange", tampilkanHalaman);
