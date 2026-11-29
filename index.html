@@ -30,6 +30,26 @@
           <h2>Latihan berikutnya dimulai di sini</h2>
           <p>Daftar mata kuliah dan pilihan sesi akan tersedia setelah bank soal disiapkan.</p>
         </div>
+        <section class="data-panel" aria-labelledby="judul-mata-kuliah">
+          <div class="panel-heading">
+            <div><p class="eyebrow">Paket semester 1 · 17 SKS</p><h2 id="judul-mata-kuliah">Mata Kuliah</h2></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Kode MK</th><th>Mata kuliah</th><th>SKS</th><th>Kode BMP</th><th>Judul BMP</th></tr></thead>
+              <tbody id="daftar-mata-kuliah"></tbody>
+              <tfoot><tr><th colspan="2">Total</th><th id="total-sks">0</th><td colspan="2"></td></tr></tfoot>
+            </table>
+          </div>
+        </section>
+        <section class="data-panel test-panel" aria-labelledby="judul-uji-data">
+          <div><p class="eyebrow">Pemeriksaan penyimpanan</p><h2 id="judul-uji-data">Uji data browser</h2></div>
+          <p id="status-data" class="storage-status" role="status" aria-live="polite">Belum ada data contoh tersimpan.</p>
+          <div class="button-row">
+            <button class="button button-primary" id="simpan-contoh" type="button">Simpan contoh</button>
+            <button class="button" id="hapus-contoh" type="button">Hapus contoh</button>
+          </div>
+        </section>
       </section>
 
       <section class="page" id="halaman-riwayat" aria-labelledby="judul-riwayat" hidden>
@@ -58,6 +78,7 @@
   </div>
 
   <script src="js/penyimpanan.js"></script>
+  <script src="data/mata_kuliah.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

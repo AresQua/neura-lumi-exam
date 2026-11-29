@@ -8,6 +8,44 @@
     laporan: document.getElementById("halaman-laporan")
   };
   const tautanNavigasi = document.querySelectorAll("[data-nav]");
+  const penyimpanan = window.NeuraPenyimpanan;
+
+  function tampilkanMataKuliah() {
+    const daftar = document.getElementById("daftar-mata-kuliah");
+    const total = document.getElementById("total-sks");
+    if (!daftar || !Array.isArray(window.MATA_KULIAH)) return;
+    window.MATA_KULIAH.forEach((mk) => {
+      const baris = document.createElement("tr");
+      [mk.kode_mk, mk.nama, String(mk.sks), mk.kode_bmp, mk.judul_bmp].forEach((nilai) => {
+        const sel = document.createElement("td"); sel.textContent = nilai; baris.appendChild(sel);
+      });
+      daftar.appendChild(baris);
+    });
+    total.textContent = String(window.MATA_KULIAH.reduce((jumlah, mk) => jumlah + mk.sks, 0));
+  }
+
+  function aturTombolContoh() {
+    const status = document.getElementById("status-data");
+    const tombolSimpan = document.getElementById("simpan-contoh");
+    const tombolHapus = document.getElementById("hapus-contoh");
+    if (!status || !penyimpanan) return;
+    function perbaruiStatus() {
+      try {
+        status.textContent = penyimpanan.bacaSemua().contoh_tersimpan
+          ? "Data contoh tersimpan."
+          : "Belum ada data contoh tersimpan.";
+      } catch (galat) { status.textContent = galat.message; }
+    }
+    tombolSimpan.addEventListener("click", () => {
+      try { penyimpanan.simpanContoh(); perbaruiStatus(); }
+      catch (galat) { status.textContent = galat.message; }
+    });
+    tombolHapus.addEventListener("click", () => {
+      try { penyimpanan.hapusContoh(); perbaruiStatus(); }
+      catch (galat) { status.textContent = galat.message; }
+    });
+    perbaruiStatus();
+  }
 
   function namaHalaman(hash) {
     const nama = (hash || "").replace(/^#\/?/, "").split("/")[0];
@@ -29,5 +67,7 @@
   }
 
   window.addEventListener("hashchange", tampilkanHalaman);
+  tampilkanMataKuliah();
+  aturTombolContoh();
   tampilkanHalaman();
 })();

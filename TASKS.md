@@ -6,7 +6,7 @@
   - Hasil: Berkas index.html, css/gaya.css, js/app.js, js/penyimpanan.js, dan folder data/ dimuat lewat tag script biasa (bukan ES module dan bukan fetch). Ada navigasi hash untuk Beranda dan Riwayat, kerangka kosong untuk layar sesi dan Laporan, serta tata letak responsif.
   - Cara cek: Klik dua kali index.html, halaman terbuka tanpa pesan error. Klik menu Beranda dan Riwayat bergantian, tampilan berganti. Kecilkan lebar jendela atau buka di HP, tata letak menyesuaikan.
 
-- [ ] **T2: Modul data terpusat dan data mata kuliah**
+- [x] **T2: Modul data terpusat dan data mata kuliah**
   - Hasil: js/penyimpanan.js (simpan, baca, hapus sesi dan jawaban, kunci berversi skema, pesan ramah bila penyimpanan penuh atau diblokir) dan data/mata_kuliah.js berisi enam mata kuliah dengan kode_mk, sks, kode_bmp, judul_bmp, dan tautan_pustaka terpisah.
   - Cara cek: Di Beranda tekan tombol uji "Simpan contoh", tutup tab lalu buka lagi, teks "Data contoh tersimpan" masih tampil. Tekan "Hapus contoh", teks hilang. Panel "Mata Kuliah" menampilkan enam baris dengan total 17 SKS, dan kode MK serta kode BMP berada di kolom berbeda. Tombol uji ini dihapus di T12.
 
