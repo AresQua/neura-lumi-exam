@@ -26,7 +26,7 @@
   - Hasil: Satu soal dengan empat opsi, peta nomor soal, tombol Sebelumnya dan Berikutnya, "Periksa Jawaban" (benar atau salah, kunci, pembahasan, topik, tautan Pustaka UT), penyimpanan otomatis progres, dan tombol "Kumpulkan" dengan konfirmasi yang menyebut jumlah soal kosong.
   - Cara cek: Mulai latihan, pilih jawaban, klik "Periksa Jawaban", pembahasan dan tautan tampil. Tutup tab lalu buka lagi, klik Lanjutkan, soal dan jawaban yang sama masih ada. Klik Kumpulkan, muncul konfirmasi lalu sesi selesai dan banner hilang. Mulai latihan baru dengan mata kuliah sama, soal pertamanya berbeda dan tidak ada soal muncul dua kali.
 
-- [ ] **T7: Mode simulasi berbatas waktu**
+- [x] **T7: Mode simulasi berbatas waktu**
   - Hasil: Penghitung mundur sesuai durasi_menit yang dipilih untuk seluruh sesi, jawaban bisa diubah sampai kumpul, tanpa pembahasan saat mengerjakan, dan selesai otomatis saat waktu habis termasuk setelah halaman dimuat ulang. Tautan khusus index.html#uji-cepat membuat sesi hanya 5 soal dengan durasi total 20 detik untuk pengujian.
   - Cara cek: Mulai simulasi 5 menit, penghitung mundur dimulai dari 05:00. Buka index.html#uji-cepat, mulai simulasi dan jangan klik apa pun sampai waktu habis, sesi otomatis selesai. Ulangi, jawab satu soal lalu muat ulang halaman, waktu tetap berjalan dari posisi yang benar. Ulangi lagi, tutup tab dan buka setelah waktu lewat, sesi langsung berstatus selesai.
 

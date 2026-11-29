@@ -43,6 +43,7 @@
             <button id="mulai-sesi" class="button button-primary start-button" type="button" disabled>Mulai sesi</button>
           </div>
           <p id="pesan-sesi" class="inline-message" role="status" aria-live="polite"></p>
+          <p id="pesan-uji-cepat" class="quick-test-note" hidden>Mode uji cepat aktif: 5 soal dengan batas waktu 20 detik.</p>
         </section>
         <section id="banner-sesi-berjalan" class="running-banner" aria-live="polite" hidden>
           <div><p class="eyebrow">Sesi berjalan</p><h2 id="ringkasan-sesi-berjalan">Selesaikan latihanmu</h2></div>
@@ -87,7 +88,7 @@
 
       <section class="page placeholder-page" id="halaman-sesi" aria-label="Sesi mengerjakan soal" hidden>
         <a class="back-link" href="#beranda">← Kembali ke Beranda</a>
-        <div class="session-topline"><div><p class="eyebrow" id="label-sesi">Sesi belajar</p><h1 class="session-title" id="judul-sesi">Mengerjakan soal</h1></div><p id="progres-sesi" class="session-progress"></p></div>
+        <div class="session-topline"><div><p class="eyebrow" id="label-sesi">Sesi belajar</p><h1 class="session-title" id="judul-sesi">Mengerjakan soal</h1></div><div class="session-meta"><p id="progres-sesi" class="session-progress"></p><p id="waktu-tersisa" class="timer-display" hidden aria-live="off"></p></div></div>
         <div class="question-layout">
           <article class="question-card" aria-live="polite">
             <p class="question-number" id="nomor-soal"></p>

@@ -9,7 +9,8 @@
   };
   const tautanNavigasi = document.querySelectorAll("[data-nav]");
   const penyimpanan = window.NeuraPenyimpanan;
-  const pilihan = { cakupan: "", kodeMk: "", mode: "", durasi: 75, sesiBerjalan: null };
+  const pilihan = { cakupan: "", kodeMk: "", mode: "", durasi: 75, sesiBerjalan: null, ujiCepat: false };
+  let timerInterval = null;
 
   function tampilkanMataKuliah() {
     const daftar = document.getElementById("daftar-mata-kuliah");
@@ -85,8 +86,8 @@
     return bank;
   }
 
-  function pilihUrutanSoal(cakupan, kodeMk) {
-    const target = Math.min(50, kumpulkanSoal(cakupan, kodeMk).length);
+  function pilihUrutanSoal(cakupan, kodeMk, batasJumlah) {
+    const target = Math.min(batasJumlah || 50, kumpulkanSoal(cakupan, kodeMk).length);
     if (cakupan === "satu_mk") return acak(kumpulkanSoal(cakupan, kodeMk)).slice(0, target);
 
     const kelompok = window.MATA_KULIAH.map((mk) =>
@@ -101,11 +102,13 @@
   }
 
   function tampilkanJumlahSesi() {
-    const jumlah = pilihan.cakupan ? Math.min(50, kumpulkanSoal(pilihan.cakupan, pilihan.kodeMk).length) : 0;
+    const jumlah = pilihan.cakupan ? Math.min(pilihan.ujiCepat ? 5 : 50, kumpulkanSoal(pilihan.cakupan, pilihan.kodeMk).length) : 0;
     const info = document.getElementById("info-sesi");
     const mulai = document.getElementById("mulai-sesi");
     if (pilihan.cakupan && pilihan.mode) {
-      info.textContent = pilihan.mode === "simulasi"
+      info.textContent = pilihan.ujiCepat
+        ? `${jumlah} soal, 20 detik (uji cepat)`
+        : pilihan.mode === "simulasi"
         ? `${jumlah} soal, ${pilihan.durasi} menit`
         : `${jumlah} soal, tanpa batas waktu`;
     } else info.textContent = "Pilih mata kuliah dan mode untuk melihat ringkasan sesi.";
@@ -177,6 +180,7 @@
     });
     document.querySelectorAll("[data-mode]").forEach((tombol) => {
       tombol.addEventListener("click", () => {
+        if (pilihan.ujiCepat) return;
         pilihan.mode = tombol.dataset.mode;
         document.querySelectorAll("[data-mode]").forEach((item) => item.setAttribute("aria-pressed", String(item === tombol)));
         labelDurasi.hidden = pilihan.mode !== "simulasi";
@@ -185,7 +189,7 @@
     });
     tombolMulai.addEventListener("click", () => {
       if (!pilihan.cakupan || !pilihan.mode || pilihan.sesiBerjalan) return;
-      const soal = pilihUrutanSoal(pilihan.cakupan, pilihan.kodeMk);
+      const soal = pilihUrutanSoal(pilihan.cakupan, pilihan.kodeMk, pilihan.ujiCepat ? 5 : 50);
       if (soal.length === 0) { pesan.textContent = "Belum ada soal tersedia untuk pilihan ini."; return; }
       const waktuMulai = Date.now();
       const idSesi = `sesi-${waktuMulai}-${Math.random().toString(36).slice(2, 8)}`;
@@ -196,12 +200,13 @@
         cakupan: pilihan.cakupan,
         kode_mk: pilihan.cakupan === "satu_mk" ? pilihan.kodeMk : "",
         urutan_soal: soal.map((item) => item.id),
-        durasi_menit: simulasi ? pilihan.durasi : null,
+        durasi_menit: simulasi && !pilihan.ujiCepat ? pilihan.durasi : null,
         waktu_mulai: waktuMulai,
-        batas_akhir: simulasi ? waktuMulai + pilihan.durasi * 60 * 1000 : null,
+        batas_akhir: simulasi ? waktuMulai + (pilihan.ujiCepat ? 20 * 1000 : pilihan.durasi * 60 * 1000) : null,
         posisi_aktif: 0,
         waktu_selesai: null,
-        skor: null
+        skor: null,
+        uji_cepat: pilihan.ujiCepat
       };
       const jawaban = soal.map((item) => ({ id_sesi: idSesi, id_soal: item.id, pilihan: null, sudah_diperiksa: false }));
       try {
@@ -209,13 +214,16 @@
         pilihan.sesiBerjalan = sesi;
         pesan.textContent = "";
         perbaruiBannerSesi();
+        mulaiPenghitung();
+        window.location.hash = "#sesi";
       } catch (galat) { pesan.textContent = galat.message; }
     });
     tombolLanjutkan.addEventListener("click", () => { window.location.hash = "#sesi"; });
     try {
-      pilihan.sesiBerjalan = penyimpanan.bacaSesi().find((sesi) => sesi.waktu_selesai === null) || null;
+      pilihan.sesiBerjalan = penyimpanan.bacaSesi().find((sesi) => sesi.waktu_selesai == null) || null;
     } catch (galat) { pesan.textContent = galat.message; }
     perbaruiBannerSesi();
+    mulaiPenghitung();
   }
 
   function simpanProgresAktif(jawaban) {
@@ -286,6 +294,8 @@
     if (!jawaban) jawaban = { id_sesi: sesi.id, id_soal: soal.id, pilihan: null, sudah_diperiksa: false };
     const mk = window.MATA_KULIAH.find((item) => item.kode_mk === soal.kode_mk);
     document.getElementById("label-sesi").textContent = sesi.mode === "latihan" ? "Latihan mandiri" : "Simulasi ujian";
+    const timer = document.getElementById("waktu-tersisa");
+    timer.hidden = sesi.mode !== "simulasi";
     document.getElementById("judul-sesi").textContent = mk ? mk.nama : "Paket Campuran";
     document.getElementById("progres-sesi").textContent = `Soal ${sesi.posisi_aktif + 1} dari ${sesi.urutan_soal.length}`;
     document.getElementById("nomor-soal").textContent = `Pertanyaan ${sesi.posisi_aktif + 1}`;
@@ -321,7 +331,8 @@
     document.getElementById("soal-sebelumnya").onclick = () => pindahSoal(-1);
     document.getElementById("soal-berikutnya").onclick = () => pindahSoal(1);
     document.getElementById("kumpulkan-sesi").onclick = kumpulkanSesi;
-    tampilkanPemeriksaan(soal, jawaban);
+    if (sesi.mode === "latihan") tampilkanPemeriksaan(soal, jawaban);
+    else document.getElementById("hasil-pemeriksaan").hidden = true;
     gambarPetaSoal(sesi, semua, sesi.posisi_aktif);
   }
 
@@ -345,13 +356,65 @@
     }).length;
     const siap = window.confirm(`Kumpulkan sesi sekarang? ${jumlahKosong} dari ${sesi.urutan_soal.length} soal masih kosong.`);
     if (!siap) return;
-    sesi.waktu_selesai = Date.now();
+    const waktuSekarang = Date.now();
+    const waktuSelesai = sesi.mode === "simulasi" && waktuSekarang >= sesi.batas_akhir
+      ? sesi.batas_akhir
+      : waktuSekarang;
+    selesaikanSesi(sesi, waktuSelesai);
+  }
+
+  function selesaikanSesi(sesi, waktuSelesai) {
+    sesi.waktu_selesai = waktuSelesai;
     try {
       penyimpanan.simpanSesi(penyimpanan.bacaSesi().map((item) => item.id === sesi.id ? sesi : item));
       pilihan.sesiBerjalan = null;
+      if (timerInterval !== null) { window.clearInterval(timerInterval); timerInterval = null; }
       perbaruiBannerSesi();
       window.location.hash = "#beranda";
     } catch (galat) { document.getElementById("pesan-jawaban").textContent = galat.message; }
+  }
+
+  function perbaruiPenghitung() {
+    const sesi = pilihan.sesiBerjalan;
+    const timer = document.getElementById("waktu-tersisa");
+    if (!sesi || sesi.mode !== "simulasi" || !sesi.batas_akhir) return;
+    const sisa = sesi.batas_akhir - Date.now();
+    if (sisa <= 0) { selesaikanSesi(sesi, sesi.batas_akhir); return; }
+    const detik = Math.ceil(sisa / 1000);
+    const menitTampil = String(Math.floor(detik / 60)).padStart(2, "0");
+    const detikTampil = String(detik % 60).padStart(2, "0");
+    timer.textContent = `${menitTampil}:${detikTampil}`;
+    timer.classList.toggle("is-urgent", detik <= 60);
+  }
+
+  function mulaiPenghitung() {
+    if (timerInterval !== null) { window.clearInterval(timerInterval); timerInterval = null; }
+    if (pilihan.sesiBerjalan && pilihan.sesiBerjalan.mode === "simulasi") {
+      perbaruiPenghitung();
+      if (pilihan.sesiBerjalan) timerInterval = window.setInterval(perbaruiPenghitung, 1000);
+    }
+  }
+
+  function aturModeUjiCepat() {
+    const aktif = window.location.hash === "#uji-cepat" && !pilihan.sesiBerjalan;
+    const builder = document.querySelector(".session-builder");
+    const catatan = document.getElementById("pesan-uji-cepat");
+    if (!builder || !catatan) return;
+    pilihan.ujiCepat = aktif;
+    builder.classList.toggle("quick-mode", aktif);
+    catatan.hidden = !aktif;
+    if (!aktif) return;
+    pilihan.cakupan = "satu_mk";
+    pilihan.kodeMk = "STSI4101";
+    pilihan.mode = "simulasi";
+    document.querySelectorAll(".course-card").forEach((kartu) => {
+      kartu.setAttribute("aria-pressed", String(kartu.dataset.kodeMk === pilihan.kodeMk && kartu.dataset.cakupan === "satu_mk"));
+    });
+    document.querySelectorAll("[data-mode]").forEach((tombol) => {
+      tombol.setAttribute("aria-pressed", String(tombol.dataset.mode === "simulasi"));
+    });
+    document.getElementById("label-durasi").hidden = true;
+    tampilkanJumlahSesi();
   }
 
   function namaHalaman(hash) {
@@ -360,6 +423,7 @@
   }
 
   function tampilkanHalaman() {
+    aturModeUjiCepat();
     const aktif = namaHalaman(window.location.hash);
     Object.entries(halaman).forEach(([nama, elemen]) => {
       elemen.hidden = nama !== aktif;
