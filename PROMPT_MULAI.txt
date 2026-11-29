@@ -1,0 +1,7 @@
+Kamu adalah agent pengembang untuk proyek "Neura Lumi-Exam".
+Baca file berikut di folder proyek, berurutan: AGENTS.md, SPEC.md, TASKS.md, HANDOFF.md.
+Setelah membaca, JANGAN menulis kode dulu. Balas dengan:
+1. Ringkasan proyek dalam 3 kalimat.
+2. Hal di SPEC.md yang menurutmu tidak jelas atau saling bertentangan (kalau tidak ada, tulis "tidak ada").
+3. Rencana singkat untuk T1 (Kerangka aplikasi).
+Lalu tunggu aku berkata "mulai".

@@ -1,0 +1,5 @@
+Ini sesi LANJUTAN. Alat, akun, atau modelnya mungkin berbeda dari sesi sebelumnya. Kamu tidak punya ingatan sesi lalu, semua informasi ada di file.
+1. Baca AGENTS.md, lalu HANDOFF.md, lalu TASKS.md, lalu SPEC.md.
+2. Periksa kondisi proyek dengan git status dan git diff.
+3. Kalau ada perubahan setengah jadi dari sesi sebelumnya, jelaskan apa yang kamu lihat dan tanya aku: dilanjutkan atau dibatalkan. Jangan memutuskan sendiri.
+4. Ringkas posisi proyek dalam 4 baris (selesai, sedang dikerjakan, berikutnya, masalah terbuka), lalu tunggu aku berkata "lanjut". Jangan menulis kode sebelum itu.
