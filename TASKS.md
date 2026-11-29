@@ -2,7 +2,7 @@
 
 > Kerjakan berurutan, satu per satu. Tandai [x] setelah "Cara cek" lolos. Jangan menghapus tugas yang sudah selesai.
 
-- [ ] **T1: Kerangka aplikasi**
+- [x] **T1: Kerangka aplikasi**
   - Hasil: Berkas index.html, css/gaya.css, js/app.js, js/penyimpanan.js, dan folder data/ dimuat lewat tag script biasa (bukan ES module dan bukan fetch). Ada navigasi hash untuk Beranda dan Riwayat, kerangka kosong untuk layar sesi dan Laporan, serta tata letak responsif.
   - Cara cek: Klik dua kali index.html, halaman terbuka tanpa pesan error. Klik menu Beranda dan Riwayat bergantian, tampilan berganti. Kecilkan lebar jendela atau buka di HP, tata letak menyesuaikan.
 

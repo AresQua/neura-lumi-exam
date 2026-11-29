@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f4f2">
+  <title>Neura Lumi-Exam</title>
+  <link rel="stylesheet" href="css/gaya.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <a class="brand" href="#beranda" aria-label="Neura Lumi-Exam, Beranda">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>Neura Lumi-Exam</span>
+      </a>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="#beranda" data-nav="beranda">Beranda</a>
+        <a href="#riwayat" data-nav="riwayat">Riwayat</a>
+      </nav>
+    </header>
+
+    <main id="konten-utama" tabindex="-1">
+      <section class="page" id="halaman-beranda" aria-labelledby="judul-beranda">
+        <p class="eyebrow">Ruang belajar pribadi</p>
+        <h1 id="judul-beranda">Belajar dengan tenang.</h1>
+        <p class="lead">Pilih mata kuliah dan mulai latihan kapan saja.</p>
+        <div class="empty-card">
+          <span class="card-icon" aria-hidden="true">✦</span>
+          <h2>Latihan berikutnya dimulai di sini</h2>
+          <p>Daftar mata kuliah dan pilihan sesi akan tersedia setelah bank soal disiapkan.</p>
+        </div>
+      </section>
+
+      <section class="page" id="halaman-riwayat" aria-labelledby="judul-riwayat" hidden>
+        <p class="eyebrow">Perjalanan belajarmu</p>
+        <h1 id="judul-riwayat">Riwayat sesi</h1>
+        <p class="lead">Sesi yang sudah kamu kerjakan akan tercatat di sini.</p>
+        <div class="empty-card">
+          <span class="card-icon" aria-hidden="true">◷</span>
+          <h2>Belum ada sesi</h2>
+          <p>Setelah menyelesaikan latihan, hasilnya akan muncul di halaman ini.</p>
+        </div>
+      </section>
+
+      <section class="page placeholder-page" id="halaman-sesi" aria-label="Sesi mengerjakan soal" hidden>
+        <p class="eyebrow">Sesi belajar</p><h1>Sesi mengerjakan soal</h1>
+        <p class="lead">Soal dan kendali sesi akan tampil di sini.</p>
+      </section>
+
+      <section class="page placeholder-page" id="halaman-laporan" aria-label="Laporan hasil sesi" hidden>
+        <p class="eyebrow">Ringkasan sesi</p><h1>Laporan hasil</h1>
+        <p class="lead">Skor, jawaban, dan pembahasan akan tampil di sini.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer"><span>Neura Lumi-Exam</span><span>Belajar selangkah demi selangkah</span></footer>
+  </div>
+
+  <script src="js/penyimpanan.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -4,11 +4,11 @@
 
 ## Status
 - Tugas aktif: (belum ada)
-- Terakhir selesai: (belum ada)
-- Tugas berikutnya: T1
+- Terakhir selesai: T1 — Kerangka aplikasi
+- Tugas berikutnya: T2
 
 ## Sedang dikerjakan (diisi di awal tugas)
-- Tugas:
+- Tugas: (belum ada)
 - Rencana singkat:
 - File yang akan disentuh:
 
@@ -16,10 +16,10 @@
 (tulis keputusan dan alasan singkatnya, jangan dihapus)
 
 ## Masalah terbuka dan bug yang diketahui
-(kosong)
+- Tampilan belum diklik langsung di browser pada sesi ini; pemeriksaan yang dilakukan mencakup sintaks JavaScript dan kebersihan diff.
 
 ## Cara menjalankan dan mengetes
 Buka index.html di browser. Kalau modul JavaScript diblokir browser, jalankan server lokal sederhana di folder proyek (misalnya python3 -m http.server) lalu buka alamat yang ditampilkan.
 
 ## Riwayat sesi (terbaru di atas)
-- (belum ada. Format: tanggal, alat dan model, ringkasan 1 sampai 2 baris)
+- 2026-11-29, Codex: Dibuat kerangka responsif dengan navigasi hash Beranda/Riwayat serta halaman sesi dan Laporan. Sintaks JavaScript dan `git diff --check` lolos.
