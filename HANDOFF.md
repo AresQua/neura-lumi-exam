@@ -9,7 +9,7 @@
 
 ## Sedang dikerjakan (diisi di awal tugas)
 - Tugas: T11 — Penyempurnaan liquid glass sesuai referensi pemilik
-- Rencana singkat: Revisi lensa navigasi berbasis posisi elemen sudah diterapkan; menunggu pemilik mengevaluasi bentuk lingkaran di titik tengah dan penyatuannya pada tab tujuan.
+- Rencana singkat: Adaptasi pola demo: lensa tab bergerak dengan pegas dan distorsi karakter, kursor kaca untuk pointer desktop, serta satu bahasa visual kaca pada seluruh kontrol dan panel. Tanpa dependensi baru; tetap hormati reduce motion dan fallback browser.
 - File yang akan disentuh: HANDOFF.md, css/gaya.css, js/app.js.
 
 ## Keputusan yang sudah diambil
