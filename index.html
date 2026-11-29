@@ -79,11 +79,14 @@
         <p class="eyebrow">Perjalanan belajarmu</p>
         <h1 id="judul-riwayat">Riwayat sesi</h1>
         <p class="lead">Sesi yang sudah kamu kerjakan akan tercatat di sini.</p>
-        <div class="empty-card">
-          <span class="card-icon" aria-hidden="true">◷</span>
-          <h2>Belum ada sesi</h2>
-          <p>Setelah menyelesaikan latihan, hasilnya akan muncul di halaman ini.</p>
-        </div>
+        <section class="history-toolbar" aria-label="Cari dan saring riwayat">
+          <label>Cari riwayat<input id="cari-riwayat" type="search" placeholder="Mata kuliah atau status"></label>
+          <label>Mode<select id="filter-mode-riwayat"><option value="semua">Semua mode</option><option value="latihan">Latihan</option><option value="simulasi">Simulasi</option></select></label>
+          <label>Mata kuliah<select id="filter-mk-riwayat"><option value="semua">Semua mata kuliah</option></select></label>
+          <label>Urutkan<select id="urut-riwayat"><option value="tanggal_baru">Tanggal terbaru</option><option value="tanggal_lama">Tanggal terlama</option><option value="skor_tinggi">Skor tertinggi</option><option value="skor_rendah">Skor terendah</option></select></label>
+        </section>
+        <div id="daftar-riwayat" class="history-list"></div>
+        <p id="riwayat-kosong" class="empty-card history-empty" hidden>Belum ada sesi yang cocok dengan pilihan ini.</p>
       </section>
 
       <section class="page placeholder-page" id="halaman-sesi" aria-label="Sesi mengerjakan soal" hidden>

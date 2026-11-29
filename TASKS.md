@@ -34,7 +34,7 @@
   - Hasil: Perhitungan skor, benar, salah, kosong, serta layar Laporan berisi skor, kunci dan pembahasan per soal, daftar topik yang perlu diulang dengan tautan Pustaka UT, cari, filter (benar, salah, kosong), dan urut (nomor, topik).
   - Cara cek: Buka index.html#uji-cepat, mulai latihan, jawab 4 soal dan biarkan 1 kosong, lalu kumpulkan. Hitungan benar, salah, kosong berjumlah 5 dan skor sama dengan 20 kali jumlah benar (contoh 3 benar, 1 salah, 1 kosong menghasilkan 60). Klik filter "Salah", hanya soal salah tampil. Ketik sebagian nama topik di kolom cari, daftar menyempit. Klik tautan Pustaka UT, tab baru terbuka.
 
-- [ ] **T9: Riwayat sesi**
+- [x] **T9: Riwayat sesi**
   - Hasil: Daftar semua sesi dengan tanggal, mata kuliah atau paket, mode, durasi (simulasi), skor, dan status, dilengkapi cari, filter mode dan mata kuliah, urut tanggal atau skor, buka Laporan dari baris sesi, dan Lanjutkan untuk sesi berjalan.
   - Cara cek: Selesaikan minimal tiga sesi berbeda lewat #uji-cepat. Di Riwayat, klik filter "Simulasi", hanya simulasi tampil. Klik urut "Skor tertinggi", urutan berubah. Ketik "Sistem" di kolom cari, daftar menyempit. Klik satu baris, Laporan sesi itu terbuka.
 

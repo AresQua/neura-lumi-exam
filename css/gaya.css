@@ -117,6 +117,15 @@ h1 { max-width: 720px; margin: 0; font-size: clamp(38px, 7vw, 68px); line-height
 .report-empty { padding: 22px; border: 1px dashed var(--line); border-radius: 16px; color: var(--muted); text-align: center; }
 .report-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
 .report-actions a { display: inline-flex; align-items: center; min-height: 42px; text-decoration: none; }
+.history-toolbar { display: grid; grid-template-columns: minmax(190px, 1.5fr) repeat(3, minmax(140px, 1fr)); gap: 10px; margin-top: 34px; padding: 18px; border: 1px solid rgba(255,255,255,.9); border-radius: 18px; background: var(--surface); }
+.history-toolbar label { display: grid; gap: 7px; color: var(--muted); font-size: 11px; }
+.history-toolbar input, .history-toolbar select { min-width: 0; height: 42px; padding: 0 12px; border: 1px solid var(--line); border-radius: 11px; background: rgba(255,255,255,.88); color: #242421; font: inherit; font-size: 12px; }
+.history-list { display: grid; gap: 11px; margin-top: 16px; }
+.history-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 18px; padding: 20px 22px; border: 1px solid rgba(255,255,255,.9); border-radius: 18px; background: var(--surface); box-shadow: inset 0 1px rgba(255,255,255,.8); }
+.history-card h2 { margin: 0; font-size: 17px; letter-spacing: -.025em; }
+.history-card p { margin: 7px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.history-card-actions { display: flex; align-items: center; gap: 8px; }
+.history-empty { margin: 16px 0 0; max-width: none; color: var(--muted); }
 .card-icon { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 14px; background: #eeefeb; color: #555650; font-size: 20px; }
 .empty-card h2 { margin: 22px 0 8px; font-size: 20px; letter-spacing: -.03em; }
 .empty-card p { max-width: 470px; margin: 0; color: var(--muted); line-height: 1.65; }
@@ -173,6 +182,10 @@ tfoot th, tfoot td { border-bottom: 0; padding-top: 15px; }
   .report-filters { display: grid; grid-template-columns: 1fr 1fr; }
   .report-filters label:first-child { grid-column: 1 / -1; }
   .report-filters input, .report-filters select { min-width: 0; width: 100%; }
+  .history-toolbar { grid-template-columns: 1fr 1fr; padding: 14px; }
+  .history-toolbar label:first-child { grid-column: 1 / -1; }
+  .history-card { grid-template-columns: 1fr; padding: 18px; }
+  .history-card-actions { flex-wrap: wrap; }
   .data-panel { border-radius: 20px; }
   .test-panel { grid-template-columns: 1fr; }
   .button-row { flex-wrap: wrap; }

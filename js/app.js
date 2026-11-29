@@ -522,6 +522,73 @@
     gambarDaftar();
   }
 
+  function tampilkanRiwayat() {
+    const daftarWadah = document.getElementById("daftar-riwayat");
+    const kosong = document.getElementById("riwayat-kosong");
+    const cari = document.getElementById("cari-riwayat");
+    const mode = document.getElementById("filter-mode-riwayat");
+    const mk = document.getElementById("filter-mk-riwayat");
+    const urut = document.getElementById("urut-riwayat");
+    if (mk.options.length === 1) {
+      window.MATA_KULIAH.forEach((mataKuliah) => {
+        const opsi = document.createElement("option");
+        opsi.value = mataKuliah.kode_mk; opsi.textContent = mataKuliah.nama;
+        mk.appendChild(opsi);
+      });
+      const campuran = document.createElement("option"); campuran.value = "campuran"; campuran.textContent = "Paket Campuran";
+      mk.appendChild(campuran);
+    }
+    const sesiSemua = penyimpanan.bacaSesi();
+    function gambarRiwayat() {
+      const teks = cari.value.trim().toLocaleLowerCase("id");
+      const saringMode = mode.value;
+      const saringMk = mk.value;
+      const sesiTampil = sesiSemua.filter((sesi) => {
+        const mataKuliah = window.MATA_KULIAH.find((item) => item.kode_mk === sesi.kode_mk);
+        const nama = mataKuliah ? mataKuliah.nama : "Paket Campuran";
+        const status = sesi.waktu_selesai == null ? "berjalan" : "selesai";
+        const cocokTeks = `${nama} ${sesi.mode} ${status} ${sesi.durasi_menit || ""}`.toLocaleLowerCase("id");
+        const cocokMk = saringMk === "semua" ||
+          (saringMk === "campuran" ? sesi.cakupan === "campuran" : sesi.kode_mk === saringMk);
+        return cocokMk && (saringMode === "semua" || sesi.mode === saringMode) && (!teks || cocokTeks.includes(teks));
+      });
+      if (urut.value === "tanggal_lama") sesiTampil.sort((a, b) => a.waktu_mulai - b.waktu_mulai);
+      else if (urut.value === "skor_tinggi") sesiTampil.sort((a, b) => (b.skor ?? -1) - (a.skor ?? -1));
+      else if (urut.value === "skor_rendah") sesiTampil.sort((a, b) => (a.skor ?? 101) - (b.skor ?? 101));
+      else sesiTampil.sort((a, b) => b.waktu_mulai - a.waktu_mulai);
+      daftarWadah.replaceChildren();
+      kosong.hidden = sesiTampil.length > 0;
+      sesiTampil.forEach((sesi) => {
+        const mataKuliah = window.MATA_KULIAH.find((item) => item.kode_mk === sesi.kode_mk);
+        const nama = mataKuliah ? mataKuliah.nama : "Paket Campuran";
+        const berjalan = sesi.waktu_selesai == null;
+        const kartu = document.createElement("article"); kartu.className = "history-card";
+        const isi = document.createElement("div");
+        const judul = document.createElement("h2"); judul.textContent = nama;
+        const rincian = document.createElement("p");
+        const tanggal = new Date(sesi.waktu_mulai).toLocaleString("id-ID");
+        const modeLabel = sesi.mode === "latihan" ? "Latihan" : "Simulasi";
+        const durasi = sesi.mode === "simulasi" ? ` · ${sesi.durasi_menit ? `${sesi.durasi_menit} menit` : "Uji cepat"}` : "";
+        const skor = berjalan ? "Belum ada nilai" : `Nilai ${sesi.skor ?? 0}`;
+        rincian.textContent = `${tanggal} · ${modeLabel}${durasi} · ${skor} · ${berjalan ? "Berjalan" : "Selesai"}`;
+        isi.append(judul, rincian);
+        const aksi = document.createElement("div"); aksi.className = "history-card-actions";
+        const tombol = document.createElement("button"); tombol.type = "button"; tombol.className = berjalan ? "button button-primary" : "button";
+        tombol.textContent = berjalan ? "Lanjutkan" : "Lihat Laporan";
+        tombol.addEventListener("click", () => {
+          if (berjalan) {
+            pilihan.sesiBerjalan = sesi;
+            mulaiPenghitung();
+            window.location.hash = "#sesi";
+          } else window.location.hash = `#laporan/${encodeURIComponent(sesi.id)}`;
+        });
+        aksi.appendChild(tombol); kartu.append(isi, aksi); daftarWadah.appendChild(kartu);
+      });
+    }
+    cari.oninput = gambarRiwayat; mode.onchange = gambarRiwayat; mk.onchange = gambarRiwayat; urut.onchange = gambarRiwayat;
+    gambarRiwayat();
+  }
+
   function namaHalaman(hash) {
     const nama = (hash || "").replace(/^#\/?/, "").split("/")[0];
     return Object.hasOwn(halaman, nama) ? nama : "beranda";
@@ -542,6 +609,7 @@
     });
     if (aktif === "sesi") tampilkanSesi();
     if (aktif === "laporan") tampilkanLaporan();
+    if (aktif === "riwayat") tampilkanRiwayat();
   }
 
   window.addEventListener("hashchange", tampilkanHalaman);
