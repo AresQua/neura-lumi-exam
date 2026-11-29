@@ -8,7 +8,7 @@
       const semuaId = new Set();
       const ringkasan = [];
       const mataKuliah = global.MATA_KULIAH || [];
-      const kodeDiharapkan = ["STSI4101", "STSI4102", "STSI4103"];
+      const kodeDiharapkan = ["STSI4101", "STSI4102", "STSI4103", "STMA4112", "MKWN4109", "MKWN4101"];
       if (daftar.length === 0) kesalahan.push("Bank soal belum memuat data.");
       mataKuliah.forEach((mk) => {
         if (!kodeDiharapkan.includes(mk.kode_mk)) return;

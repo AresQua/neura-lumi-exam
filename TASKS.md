@@ -14,7 +14,7 @@
   - Hasil: Pemeriksa otomatis (empat opsi, kunci 0 sampai 3, id unik, pertanyaan tidak kembar, topik dan rujukan terisi, sebaran kunci) serta berkas data/soal_stsi4101.js, data/soal_stsi4102.js, dan data/soal_stsi4103.js masing-masing 100 soal orisinal.
   - Cara cek: Buka Beranda, panel "Bank Soal" menampilkan 100 soal untuk Pengantar Sistem Informasi, Algoritma dan Pemrograman, dan Sistem Operasi, disertai tulisan "Bank soal valid" tanpa peringatan merah.
 
-- [ ] **T4: Bank soal batch 2**
+- [x] **T4: Bank soal batch 2**
   - Hasil: Berkas data/soal_stma4112.js, data/soal_mkwn4109.js, dan data/soal_mkwn4101.js masing-masing 100 soal orisinal, dengan format dan aturan yang sama seperti batch 1.
   - Cara cek: Buka Beranda, panel "Bank Soal" menampilkan 100 soal untuk keenam mata kuliah, total 600 soal, dan tulisan "Bank soal valid" tanpa peringatan merah.
 
