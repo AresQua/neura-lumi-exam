@@ -4,8 +4,8 @@
 
 ## Status
 - Tugas aktif: (belum ada)
-- Terakhir selesai: T7 — Mode simulasi berbatas waktu
-- Tugas berikutnya: T8
+- Terakhir selesai: T8 — Penilaian dan Laporan hasil
+- Tugas berikutnya: T9
 
 ## Sedang dikerjakan (diisi di awal tugas)
 - Tugas: (belum ada)
@@ -25,6 +25,7 @@
 Buka index.html di browser. Kalau modul JavaScript diblokir browser, jalankan server lokal sederhana di folder proyek (misalnya python3 -m http.server) lalu buka alamat yang ditampilkan.
 
 ## Riwayat sesi (terbaru di atas)
+- 2026-11-29, Codex: T8 selesai; skor dan hitungan benar/salah/kosong dihitung saat sesi selesai. Laporan menampilkan kunci, pembahasan, topik ulang, tautan Pustaka UT, pencarian/filter/urut; sintaks dan contoh rumus skor lolos.
 - 2026-11-29, Codex: T7 selesai; simulasi memakai countdown dari batas_akhir dan otomatis dikumpulkan saat habis, termasuk saat sesi dibuka ulang. Rute #uji-cepat menyiapkan 5 soal/20 detik; sintaks lolos.
 - 2026-11-29, Codex: T6 selesai; layar latihan mendukung navigasi soal, peta, autosimpan pilihan/posisi, pemeriksaan terkunci beserta pembahasan dan tautan, serta konfirmasi kumpul yang menghitung soal kosong. Sintaks dan pemeriksaan simpan progres lolos.
 - 2026-11-29, Codex: T5 selesai; dashboard kini memilih mata kuliah/paket, mode, dan durasi 5–90 menit, serta membuat sesi acak dan jawaban kosong lewat penyimpanan terpusat. Sintaks dan pemeriksaan data sesi 50 soal lolos.

@@ -30,7 +30,7 @@
   - Hasil: Penghitung mundur sesuai durasi_menit yang dipilih untuk seluruh sesi, jawaban bisa diubah sampai kumpul, tanpa pembahasan saat mengerjakan, dan selesai otomatis saat waktu habis termasuk setelah halaman dimuat ulang. Tautan khusus index.html#uji-cepat membuat sesi hanya 5 soal dengan durasi total 20 detik untuk pengujian.
   - Cara cek: Mulai simulasi 5 menit, penghitung mundur dimulai dari 05:00. Buka index.html#uji-cepat, mulai simulasi dan jangan klik apa pun sampai waktu habis, sesi otomatis selesai. Ulangi, jawab satu soal lalu muat ulang halaman, waktu tetap berjalan dari posisi yang benar. Ulangi lagi, tutup tab dan buka setelah waktu lewat, sesi langsung berstatus selesai.
 
-- [ ] **T8: Penilaian dan Laporan hasil**
+- [x] **T8: Penilaian dan Laporan hasil**
   - Hasil: Perhitungan skor, benar, salah, kosong, serta layar Laporan berisi skor, kunci dan pembahasan per soal, daftar topik yang perlu diulang dengan tautan Pustaka UT, cari, filter (benar, salah, kosong), dan urut (nomor, topik).
   - Cara cek: Buka index.html#uji-cepat, mulai latihan, jawab 4 soal dan biarkan 1 kosong, lalu kumpulkan. Hitungan benar, salah, kosong berjumlah 5 dan skor sama dengan 20 kali jumlah benar (contoh 3 benar, 1 salah, 1 kosong menghasilkan 60). Klik filter "Salah", hanya soal salah tampil. Ketik sebagian nama topik di kolom cari, daftar menyempit. Klik tautan Pustaka UT, tab baru terbuka.
 

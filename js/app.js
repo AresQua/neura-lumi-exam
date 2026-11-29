@@ -365,12 +365,22 @@
 
   function selesaikanSesi(sesi, waktuSelesai) {
     sesi.waktu_selesai = waktuSelesai;
+    const jawabanSesi = penyimpanan.bacaJawaban(sesi.id);
+    const hitung = sesi.urutan_soal.reduce((hasil, idSoal) => {
+      const soal = (window.SOAL_BANK || []).find((item) => item.id === idSoal);
+      const jawaban = jawabanSesi.find((item) => item.id_soal === idSoal);
+      if (!jawaban || jawaban.pilihan === null) hasil.kosong += 1;
+      else if (soal && jawaban.pilihan === soal.indeks_kunci) hasil.benar += 1;
+      else hasil.salah += 1;
+      return hasil;
+    }, { benar: 0, salah: 0, kosong: 0 });
+    sesi.skor = Math.round(100 * hitung.benar / sesi.urutan_soal.length);
     try {
       penyimpanan.simpanSesi(penyimpanan.bacaSesi().map((item) => item.id === sesi.id ? sesi : item));
       pilihan.sesiBerjalan = null;
       if (timerInterval !== null) { window.clearInterval(timerInterval); timerInterval = null; }
       perbaruiBannerSesi();
-      window.location.hash = "#beranda";
+      window.location.hash = `#laporan/${encodeURIComponent(sesi.id)}`;
     } catch (galat) { document.getElementById("pesan-jawaban").textContent = galat.message; }
   }
 
@@ -417,6 +427,101 @@
     tampilkanJumlahSesi();
   }
 
+  function buatTautanPustaka(mk) {
+    const link = document.createElement("a");
+    link.href = mk.tautan_pustaka; link.target = "_blank"; link.rel = "noopener noreferrer";
+    link.textContent = "Buka Pustaka UT";
+    return link;
+  }
+
+  function tampilkanLaporan() {
+    const hashBagian = window.location.hash.replace(/^#laporan\/?/, "").split("/")[0];
+    let idSesi = hashBagian;
+    try { idSesi = decodeURIComponent(hashBagian); } catch (_) { /* Pakai nilai hash apa adanya. */ }
+    const sesiDaftar = penyimpanan.bacaSesi();
+    const sesi = sesiDaftar.find((item) => item.id === idSesi) ||
+      (idSesi ? null : sesiDaftar.filter((item) => item.waktu_selesai != null).slice(-1)[0]);
+    const daftar = document.getElementById("daftar-laporan");
+    const topikWadah = document.getElementById("topik-diulang");
+    if (!sesi) {
+      document.getElementById("judul-laporan").textContent = "Laporan belum tersedia";
+      document.getElementById("deskripsi-laporan").textContent = "Selesaikan sesi untuk melihat hasil dan pembahasan.";
+      daftar.replaceChildren(); topikWadah.replaceChildren();
+      return;
+    }
+    const jawabanSesi = penyimpanan.bacaJawaban(sesi.id);
+    const entri = sesi.urutan_soal.map((idSoal, indeks) => {
+      const soal = (window.SOAL_BANK || []).find((item) => item.id === idSoal);
+      const jawaban = jawabanSesi.find((item) => item.id_soal === idSoal);
+      const kosong = !jawaban || jawaban.pilihan === null;
+      const benar = !kosong && soal && jawaban.pilihan === soal.indeks_kunci;
+      return { soal, jawaban, indeks, status: kosong ? "kosong" : benar ? "benar" : "salah" };
+    }).filter((entri) => entri.soal);
+    const hasil = entri.reduce((jumlah, item) => { jumlah[item.status] += 1; return jumlah; }, { benar: 0, salah: 0, kosong: 0 });
+    const mkUtama = window.MATA_KULIAH.find((item) => item.kode_mk === sesi.kode_mk);
+    document.getElementById("judul-laporan").textContent = mkUtama ? mkUtama.nama : "Paket Campuran";
+    document.getElementById("deskripsi-laporan").textContent = `${sesi.mode === "latihan" ? "Latihan mandiri" : "Simulasi ujian"} · ${new Date(sesi.waktu_mulai).toLocaleString("id-ID")}`;
+    document.getElementById("nilai-laporan").textContent = `${Math.round(100 * hasil.benar / entri.length)}`;
+    document.getElementById("jumlah-benar").textContent = String(hasil.benar);
+    document.getElementById("jumlah-salah").textContent = String(hasil.salah);
+    document.getElementById("jumlah-kosong").textContent = String(hasil.kosong);
+
+    topikWadah.replaceChildren();
+    const topikPerluUlang = new Map();
+    entri.filter((item) => item.status !== "benar").forEach((item) => {
+      const kunciTopik = `${item.soal.kode_mk}|${item.soal.topik}`;
+      if (!topikPerluUlang.has(kunciTopik)) topikPerluUlang.set(kunciTopik, { topik: item.soal.topik, kode: item.soal.kode_mk, jumlah: 0 });
+      topikPerluUlang.get(kunciTopik).jumlah += 1;
+    });
+    if (topikPerluUlang.size === 0) {
+      const baik = document.createElement("p"); baik.className = "report-empty"; baik.textContent = "Semua soal dijawab benar. Pertahankan!"; topikWadah.appendChild(baik);
+    } else topikPerluUlang.forEach((item) => {
+      const kartu = document.createElement("article"); kartu.className = "topic-review-item";
+      const judul = document.createElement("strong"); judul.textContent = item.topik;
+      const count = document.createElement("span"); count.textContent = `${item.jumlah} soal perlu ditinjau`;
+      const mk = window.MATA_KULIAH.find((mata) => mata.kode_mk === item.kode);
+      kartu.append(judul, count);
+      if (mk) kartu.appendChild(buatTautanPustaka(mk));
+      topikWadah.appendChild(kartu);
+    });
+
+    const cari = document.getElementById("cari-laporan");
+    const filter = document.getElementById("filter-laporan");
+    const urut = document.getElementById("urut-laporan");
+    function gambarDaftar() {
+      const teksCari = cari.value.trim().toLocaleLowerCase("id");
+      const statusFilter = filter.value;
+      const daftarTampil = entri.filter((item) => {
+        const teks = `${item.soal.pertanyaan} ${item.soal.topik}`.toLocaleLowerCase("id");
+        return (statusFilter === "semua" || item.status === statusFilter) && (!teksCari || teks.includes(teksCari));
+      });
+      if (urut.value === "topik") daftarTampil.sort((a, b) => a.soal.topik.localeCompare(b.soal.topik, "id") || a.indeks - b.indeks);
+      daftar.replaceChildren();
+      if (daftarTampil.length === 0) {
+        const kosong = document.createElement("p"); kosong.className = "report-empty"; kosong.textContent = "Tidak ada soal yang cocok dengan pencarian dan filter."; daftar.appendChild(kosong); return;
+      }
+      daftarTampil.forEach((item) => {
+        const soal = item.soal; const kartu = document.createElement("article"); kartu.className = "report-question";
+        const header = document.createElement("div"); header.className = "report-question-header";
+        const label = document.createElement("span"); label.textContent = `Soal ${item.indeks + 1} · ${soal.topik}`;
+        const tag = document.createElement("span"); tag.className = `result-tag${item.status === "benar" ? "" : item.status === "salah" ? " is-wrong" : " is-empty"}`;
+        tag.textContent = item.status === "benar" ? "Benar" : item.status === "salah" ? "Salah" : "Kosong";
+        header.append(label, tag);
+        const pertanyaan = document.createElement("h3"); pertanyaan.textContent = soal.pertanyaan;
+        const jawabanPemilik = document.createElement("p");
+        jawabanPemilik.textContent = item.status === "kosong" ? "Jawabanmu: Belum dijawab" : `Jawabanmu: ${String.fromCharCode(65 + item.jawaban.pilihan)}. ${soal.opsi[item.jawaban.pilihan]}`;
+        const kunci = document.createElement("p"); kunci.textContent = `Kunci: ${String.fromCharCode(65 + soal.indeks_kunci)}. ${soal.opsi[soal.indeks_kunci]}`;
+        const pembahasan = document.createElement("p"); pembahasan.textContent = soal.pembahasan;
+        kartu.append(header, pertanyaan, jawabanPemilik, kunci, pembahasan);
+        const mk = window.MATA_KULIAH.find((mata) => mata.kode_mk === soal.kode_mk);
+        if (mk) kartu.appendChild(buatTautanPustaka(mk));
+        daftar.appendChild(kartu);
+      });
+    }
+    cari.oninput = gambarDaftar; filter.onchange = gambarDaftar; urut.onchange = gambarDaftar;
+    gambarDaftar();
+  }
+
   function namaHalaman(hash) {
     const nama = (hash || "").replace(/^#\/?/, "").split("/")[0];
     return Object.hasOwn(halaman, nama) ? nama : "beranda";
@@ -436,6 +541,7 @@
       }
     });
     if (aktif === "sesi") tampilkanSesi();
+    if (aktif === "laporan") tampilkanLaporan();
   }
 
   window.addEventListener("hashchange", tampilkanHalaman);

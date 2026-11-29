@@ -88,6 +88,35 @@ h1 { max-width: 720px; margin: 0; font-size: clamp(38px, 7vw, 68px); line-height
 .map-number.is-answered { border-color: #353631; background: #353631; color: white; }
 .map-number.is-current { outline: 2px solid #9b9c94; outline-offset: 2px; }
 .collect-button { min-height: 46px; }
+.report-title { font-size: clamp(38px, 7vw, 62px); }
+.score-grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 10px; margin-top: 28px; }
+.score-card { display: grid; gap: 10px; padding: 20px; border: 1px solid rgba(255,255,255,.9); border-radius: 18px; background: var(--surface); box-shadow: inset 0 1px rgba(255,255,255,.85); }
+.score-card span { color: var(--muted); font-size: 12px; }
+.score-card strong { font-size: 29px; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.score-main strong { font-size: 38px; }
+.topic-review-panel { margin-top: 20px; }
+.topic-review-panel h2, .report-toolbar h2 { margin: 0; font-size: 23px; letter-spacing: -.04em; }
+.topic-review-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 18px; }
+.topic-review-item { padding: 15px; border-radius: 15px; background: rgba(255,255,255,.62); }
+.topic-review-item strong { display: block; font-size: 14px; }
+.topic-review-item span { display: block; margin-top: 5px; color: var(--muted); font-size: 12px; }
+.topic-review-item a { display: inline-block; margin-top: 10px; font-size: 12px; font-weight: 600; }
+.report-detail-section { margin-top: 42px; }
+.report-toolbar { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
+.report-filters { display: flex; align-items: end; gap: 9px; }
+.report-filters label { display: grid; gap: 6px; color: var(--muted); font-size: 11px; }
+.report-filters input, .report-filters select { min-width: 128px; height: 40px; padding: 0 11px; border: 1px solid var(--line); border-radius: 11px; background: rgba(255,255,255,.8); color: #242421; font: inherit; font-size: 12px; }
+.report-filters input { min-width: 205px; }
+.report-question-list { display: grid; gap: 11px; margin-top: 18px; }
+.report-question { padding: 21px; border: 1px solid rgba(255,255,255,.9); border-radius: 18px; background: var(--surface); }
+.report-question-header { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 11px; }
+.report-question h3 { margin: 13px 0; font-size: 17px; line-height: 1.5; letter-spacing: -.02em; }
+.report-question p { margin: 7px 0 0; color: #565751; font-size: 13px; line-height: 1.6; }
+.result-tag { align-self: start; padding: 5px 9px; border-radius: 999px; background: #eef4ef; color: #286243; white-space: nowrap; }
+.result-tag.is-wrong, .result-tag.is-empty { background: #fff1ef; color: #873d36; }
+.report-empty { padding: 22px; border: 1px dashed var(--line); border-radius: 16px; color: var(--muted); text-align: center; }
+.report-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.report-actions a { display: inline-flex; align-items: center; min-height: 42px; text-decoration: none; }
 .card-icon { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 14px; background: #eeefeb; color: #555650; font-size: 20px; }
 .empty-card h2 { margin: 22px 0 8px; font-size: 20px; letter-spacing: -.03em; }
 .empty-card p { max-width: 470px; margin: 0; color: var(--muted); line-height: 1.65; }
@@ -138,6 +167,12 @@ tfoot th, tfoot td { border-bottom: 0; padding-top: 15px; }
   .question-map { grid-template-columns: repeat(10, minmax(0, 1fr)); max-height: 190px; }
   .question-controls { display: grid; grid-template-columns: 1fr 1fr; }
   #periksa-jawaban { grid-column: 1 / -1; grid-row: 1; }
+  .score-grid { grid-template-columns: repeat(3, 1fr); }
+  .score-main { grid-column: 1 / -1; }
+  .report-toolbar { align-items: stretch; flex-direction: column; }
+  .report-filters { display: grid; grid-template-columns: 1fr 1fr; }
+  .report-filters label:first-child { grid-column: 1 / -1; }
+  .report-filters input, .report-filters select { min-width: 0; width: 100%; }
   .data-panel { border-radius: 20px; }
   .test-panel { grid-template-columns: 1fr; }
   .button-row { flex-wrap: wrap; }

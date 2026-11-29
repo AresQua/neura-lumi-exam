@@ -110,8 +110,32 @@
       </section>
 
       <section class="page placeholder-page" id="halaman-laporan" aria-label="Laporan hasil sesi" hidden>
-        <p class="eyebrow">Ringkasan sesi</p><h1>Laporan hasil</h1>
-        <p class="lead">Skor, jawaban, dan pembahasan akan tampil di sini.</p>
+        <a class="back-link" href="#riwayat">← Kembali ke Riwayat</a>
+        <p class="eyebrow">Ringkasan sesi</p>
+        <h1 class="report-title" id="judul-laporan">Laporan hasil</h1>
+        <p class="lead" id="deskripsi-laporan"></p>
+        <section class="score-grid" aria-label="Ringkasan nilai">
+          <article class="score-card score-main"><span>Nilai</span><strong id="nilai-laporan">—</strong></article>
+          <article class="score-card"><span>Benar</span><strong id="jumlah-benar">0</strong></article>
+          <article class="score-card"><span>Salah</span><strong id="jumlah-salah">0</strong></article>
+          <article class="score-card"><span>Kosong</span><strong id="jumlah-kosong">0</strong></article>
+        </section>
+        <section class="data-panel topic-review-panel">
+          <p class="eyebrow">Bahan untuk diulang</p><h2>Topik yang perlu dipelajari lagi</h2>
+          <div id="topik-diulang" class="topic-review-list"></div>
+        </section>
+        <section class="report-detail-section">
+          <div class="report-toolbar">
+            <div><p class="eyebrow">Rincian pengerjaan</p><h2>Semua soal</h2></div>
+            <div class="report-filters">
+              <label>Cari soal atau topik<input id="cari-laporan" type="search" placeholder="Contoh: data dan informasi"></label>
+              <label>Hasil<select id="filter-laporan"><option value="semua">Semua</option><option value="benar">Benar</option><option value="salah">Salah</option><option value="kosong">Kosong</option></select></label>
+              <label>Urutkan<select id="urut-laporan"><option value="nomor">Nomor soal</option><option value="topik">Topik</option></select></label>
+            </div>
+          </div>
+          <div id="daftar-laporan" class="report-question-list"></div>
+        </section>
+        <div class="report-actions"><a class="button button-primary" href="#beranda">Mulai sesi baru</a><a class="button" href="#riwayat">Kembali ke Riwayat</a></div>
       </section>
     </main>
 
