@@ -25,11 +25,29 @@
         <p class="eyebrow">Ruang belajar pribadi</p>
         <h1 id="judul-beranda">Belajar dengan tenang.</h1>
         <p class="lead">Pilih mata kuliah dan mulai latihan kapan saja.</p>
-        <div class="empty-card">
-          <span class="card-icon" aria-hidden="true">✦</span>
-          <h2>Latihan berikutnya dimulai di sini</h2>
-          <p>Daftar mata kuliah dan pilihan sesi akan tersedia setelah bank soal disiapkan.</p>
-        </div>
+        <section class="session-builder" aria-labelledby="judul-pilih-mk">
+          <div class="section-heading"><div><p class="eyebrow">Mulai dari sini</p><h2 id="judul-pilih-mk">Pilih mata kuliah</h2></div></div>
+          <div id="pilihan-mata-kuliah" class="course-grid" role="group" aria-label="Pilih cakupan latihan"></div>
+          <div class="builder-options">
+            <fieldset class="mode-picker">
+              <legend>Mode belajar</legend>
+              <button type="button" class="choice-card" data-mode="latihan" aria-pressed="false"><strong>Latihan mandiri</strong><span>Belajar tanpa batas waktu, dengan pembahasan.</span></button>
+              <button type="button" class="choice-card" data-mode="simulasi" aria-pressed="false"><strong>Simulasi ujian</strong><span>Kerjakan dalam batas waktu pilihanmu.</span></button>
+            </fieldset>
+            <label id="label-durasi" class="duration-picker" hidden for="pilih-durasi">Durasi simulasi
+              <select id="pilih-durasi"></select>
+            </label>
+          </div>
+          <div class="start-row">
+            <p id="info-sesi" class="session-info">Pilih mata kuliah dan mode untuk melihat ringkasan sesi.</p>
+            <button id="mulai-sesi" class="button button-primary start-button" type="button" disabled>Mulai sesi</button>
+          </div>
+          <p id="pesan-sesi" class="inline-message" role="status" aria-live="polite"></p>
+        </section>
+        <section id="banner-sesi-berjalan" class="running-banner" aria-live="polite" hidden>
+          <div><p class="eyebrow">Sesi berjalan</p><h2 id="ringkasan-sesi-berjalan">Selesaikan latihanmu</h2></div>
+          <button id="lanjutkan-sesi" class="button button-primary" type="button">Lanjutkan</button>
+        </section>
         <section class="data-panel" aria-labelledby="judul-mata-kuliah">
           <div class="panel-heading">
             <div><p class="eyebrow">Paket semester 1 · 17 SKS</p><h2 id="judul-mata-kuliah">Mata Kuliah</h2></div>

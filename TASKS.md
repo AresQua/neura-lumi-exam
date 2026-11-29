@@ -18,7 +18,7 @@
   - Hasil: Berkas data/soal_stma4112.js, data/soal_mkwn4109.js, dan data/soal_mkwn4101.js masing-masing 100 soal orisinal, dengan format dan aturan yang sama seperti batch 1.
   - Cara cek: Buka Beranda, panel "Bank Soal" menampilkan 100 soal untuk keenam mata kuliah, total 600 soal, dan tulisan "Bank soal valid" tanpa peringatan merah.
 
-- [ ] **T5: Beranda dan pembuat sesi**
+- [x] **T5: Beranda dan pembuat sesi**
   - Hasil: Kartu enam mata kuliah dan Paket Campuran, pilihan mode, pemilih durasi simulasi (5 sampai 90 menit, kelipatan 5, bawaan 75), info jumlah soal dan durasi, serta fungsi yang mengambil 50 soal acak tanpa duplikat (kuota merata untuk paket campuran) lalu menyimpan sesi dan jawaban kosong lewat modul data. Tombol Mulai aktif hanya bila pilihan lengkap.
   - Cara cek: Klik kartu "Sistem Operasi" dan pilih Simulasi, pemilih durasi muncul dan tertulis "50 soal, 75 menit". Buka pemilih durasi, pilihannya 5, 10, 15, sampai 90 menit dan tidak ada angka di luar kelipatan 5. Pilih 30 menit, tertulis "50 soal, 30 menit". Pilih Latihan, pemilih durasi hilang dan tertulis "50 soal, tanpa batas waktu". Tombol Mulai nonaktif sebelum mata kuliah atau mode dipilih. Tekan Mulai, muncul banner "Sesi berjalan" dengan tombol Lanjutkan dan tombol Mulai berhenti aktif. Tutup tab lalu buka lagi, banner masih ada.
 

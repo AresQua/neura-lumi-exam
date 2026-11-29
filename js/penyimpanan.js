@@ -62,6 +62,16 @@
     );
     simpanSemua(data);
   }
+  function buatSesi(sesi, jawabanBaru) {
+    if (!sesi || typeof sesi.id !== "string" || !Array.isArray(sesi.urutan_soal) || !Array.isArray(jawabanBaru)) {
+      throw new Error("Data sesi tidak lengkap dan belum disimpan.");
+    }
+    const data = bacaSemua();
+    if (data.sesi.some((item) => item.id === sesi.id)) throw new Error("ID sesi sudah digunakan. Silakan coba lagi.");
+    data.sesi.push(sesi);
+    data.jawaban.push(...jawabanBaru);
+    simpanSemua(data);
+  }
   function simpanContoh() {
     const data = bacaSemua(); data.contoh_tersimpan = true; simpanSemua(data);
   }
@@ -71,7 +81,7 @@
 
   global.NeuraPenyimpanan = Object.freeze({
     bacaSemua, bacaSesi, simpanSesi, hapusSesi,
-    bacaJawaban, simpanJawaban, hapusJawaban,
+    bacaJawaban, simpanJawaban, hapusJawaban, buatSesi,
     simpanContoh, hapusContoh
   });
 })(window);

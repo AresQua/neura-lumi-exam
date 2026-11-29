@@ -26,6 +26,34 @@ main { flex: 1; padding: clamp(56px, 10vw, 112px) 0 72px; }
 h1 { max-width: 720px; margin: 0; font-size: clamp(38px, 7vw, 68px); line-height: 1.04; letter-spacing: -.065em; font-weight: 650; }
 .lead { max-width: 560px; margin: 18px 0 0; color: var(--muted); font-size: clamp(16px, 2vw, 19px); line-height: 1.6; }
 .empty-card { max-width: 650px; margin-top: 58px; padding: clamp(24px, 5vw, 40px); border: 1px solid rgba(255,255,255,.9); border-radius: 24px; background: var(--surface); box-shadow: 0 18px 55px rgba(30,30,25,.045), inset 0 1px rgba(255,255,255,.9); }
+.session-builder { margin-top: 52px; }
+.session-builder.builder-disabled { opacity: .5; pointer-events: none; }
+.section-heading h2 { margin: 0; font-size: clamp(23px, 4vw, 30px); letter-spacing: -.045em; }
+.course-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+.course-card { min-height: 112px; padding: 18px; border: 1px solid rgba(255,255,255,.9); border-radius: 20px; background: var(--surface); color: inherit; text-align: left; cursor: pointer; box-shadow: inset 0 1px rgba(255,255,255,.8); transition: transform .18s ease, border-color .18s ease, background .18s ease; }
+.course-card:hover { transform: translateY(-2px); }
+.course-card[aria-pressed="true"] { border-color: #4a4b45; background: #fff; box-shadow: 0 0 0 1px #4a4b45, 0 12px 25px rgba(30,30,25,.06); }
+.course-card strong, .course-card span, .choice-card strong, .choice-card span { display: block; }
+.course-card strong { margin-bottom: 7px; font-size: 15px; line-height: 1.35; letter-spacing: -.02em; }
+.course-card span { color: var(--muted); font-size: 12px; }
+.course-card .course-code { margin-bottom: 7px; font-size: 10px; letter-spacing: .08em; }
+.builder-options { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-top: 30px; }
+.mode-picker { display: grid; grid-template-columns: repeat(2, minmax(190px, 1fr)); gap: 10px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.mode-picker legend, .duration-picker { grid-column: 1 / -1; margin-bottom: 2px; color: var(--muted); font-size: 13px; }
+.choice-card { min-height: 82px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.52); color: inherit; text-align: left; cursor: pointer; }
+.choice-card[aria-pressed="true"] { border-color: #4a4b45; background: #fff; box-shadow: inset 0 0 0 1px #4a4b45; }
+.choice-card strong { margin-bottom: 5px; font-size: 13px; }
+.choice-card span { color: var(--muted); font-size: 11px; line-height: 1.45; }
+.duration-picker { display: grid; gap: 8px; min-width: 150px; }
+.duration-picker select { width: 100%; height: 43px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.85); color: inherit; font: inherit; }
+.start-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); }
+.session-info, .inline-message { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.start-button { min-width: 132px; min-height: 44px; }
+.start-button:disabled { opacity: .42; cursor: not-allowed; }
+.inline-message { margin-top: 8px; color: #873d36; }
+.running-banner { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 24px; padding: 22px 25px; border: 1px solid rgba(255,255,255,.9); border-radius: 20px; background: rgba(255,255,255,.78); box-shadow: 0 14px 35px rgba(30,30,25,.05); }
+.running-banner h2 { margin: 0; font-size: 19px; letter-spacing: -.03em; }
+.running-banner .eyebrow { margin-bottom: 6px; }
 .card-icon { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 14px; background: #eeefeb; color: #555650; font-size: 20px; }
 .empty-card h2 { margin: 22px 0 8px; font-size: 20px; letter-spacing: -.03em; }
 .empty-card p { max-width: 470px; margin: 0; color: var(--muted); line-height: 1.65; }
@@ -60,6 +88,15 @@ tfoot th, tfoot td { border-bottom: 0; padding-top: 15px; }
   .main-nav a { flex: 1; text-align: center; }
   main { padding-top: 58px; }
   .empty-card { margin-top: 42px; border-radius: 20px; }
+  .session-builder { margin-top: 42px; }
+  .course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .course-card { min-height: 104px; padding: 14px; border-radius: 16px; }
+  .builder-options { align-items: stretch; flex-direction: column; gap: 18px; }
+  .mode-picker { grid-template-columns: 1fr 1fr; }
+  .duration-picker { max-width: none; }
+  .start-row { align-items: stretch; flex-direction: column; }
+  .start-button { width: 100%; }
+  .running-banner { align-items: stretch; flex-direction: column; }
   .data-panel { border-radius: 20px; }
   .test-panel { grid-template-columns: 1fr; }
   .button-row { flex-wrap: wrap; }
