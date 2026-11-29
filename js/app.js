@@ -10,8 +10,24 @@
   const tautanNavigasi = document.querySelectorAll("[data-nav]");
   const navigasiUtama = document.querySelector(".main-nav");
   const lensaNavigasi = document.createElement("span");
+  const salinanNavigasi = document.createElement("span");
   lensaNavigasi.className = "nav-liquid-lens";
   lensaNavigasi.setAttribute("aria-hidden", "true");
+  salinanNavigasi.className = "nav-liquid-clone";
+  lensaNavigasi.appendChild(salinanNavigasi);
+  const tabSalinan = new Map();
+  tautanNavigasi.forEach((tautan) => {
+    const salinanTab = document.createElement("span");
+    salinanTab.className = "nav-liquid-clone-tab";
+    Array.from(tautan.textContent.trim()).forEach((karakter) => {
+      const huruf = document.createElement("span");
+      huruf.className = "nav-liquid-char";
+      huruf.textContent = karakter === " " ? "\u00a0" : karakter;
+      salinanTab.appendChild(huruf);
+    });
+    salinanNavigasi.appendChild(salinanTab);
+    tabSalinan.set(tautan.dataset.nav, salinanTab);
+  });
   navigasiUtama.prepend(lensaNavigasi);
   const penyimpanan = window.NeuraPenyimpanan;
   const pilihan = { cakupan: "", kodeMk: "", mode: "", durasi: 75, sesiBerjalan: null, ujiCepat: false };
@@ -20,64 +36,227 @@
   let routeTimer = null;
   let nomorTransisi = 0;
   let tabLensaAktif = "";
+  let ukuranLensa = null;
+  let animasiLensaId = 0;
+
+  function ukurLensaNavigasi() {
+    const batasNavigasi = navigasiUtama.getBoundingClientRect();
+    const gayaNavigasi = window.getComputedStyle(navigasiUtama);
+    const asalX = batasNavigasi.left + parseFloat(gayaNavigasi.borderLeftWidth);
+    const asalY = batasNavigasi.top + parseFloat(gayaNavigasi.borderTopWidth);
+    const tinggiDalam = batasNavigasi.height - parseFloat(gayaNavigasi.borderTopWidth) - parseFloat(gayaNavigasi.borderBottomWidth);
+    const batasTab = Array.from(tautanNavigasi, (tautan) => {
+      const batas = tautan.getBoundingClientRect();
+      return { nama: tautan.dataset.nav, kiri: batas.left - asalX, atas: batas.top - asalY, lebar: batas.width, tinggi: batas.height };
+    });
+    const diameter = Math.max(...batasTab.map((tab) => tab.tinggi)) + 2;
+
+    lensaNavigasi.style.transform = "none";
+    lensaNavigasi.style.width = `${diameter}px`;
+    lensaNavigasi.style.height = `${diameter}px`;
+    salinanNavigasi.style.transform = "none";
+    batasTab.forEach((tab) => {
+      const tautan = navigasiUtama.querySelector(`[data-nav="${tab.nama}"]`);
+      const salinan = tabSalinan.get(tab.nama);
+      const gaya = window.getComputedStyle(tautan);
+      Object.assign(salinan.style, {
+        left: `${tab.kiri}px`, top: `${tab.atas}px`, width: `${tab.lebar}px`, height: `${tab.tinggi}px`,
+        fontFamily: gaya.fontFamily, fontSize: gaya.fontSize, letterSpacing: gaya.letterSpacing, lineHeight: gaya.lineHeight
+      });
+    });
+    const huruf = hurufLensaNavigasi;
+    huruf.forEach((elemen) => {
+      const batas = elemen.getBoundingClientRect();
+      elemen.dataset.pusat = String(batas.left - asalX + batas.width / 2);
+      elemen.style.transform = "none";
+    });
+    ukuranLensa = { diameter, tinggiNavigasi: tinggiDalam };
+    return batasTab;
+  }
+
+  function gambarLensaNavigasi(pusatX, skalaX, kecepatan = 0, fase = 0) {
+    const { diameter, tinggiNavigasi } = ukuranLensa;
+    const skalaY = 1;
+    const pusatY = tinggiNavigasi / 2;
+    const kiri = pusatX - diameter / 2;
+    const atas = pusatY - diameter / 2;
+    lensaNavigasi.style.transform = `translate3d(${kiri}px, ${atas}px, 0) scale(${skalaX}, ${skalaY})`;
+    salinanNavigasi.style.transform = `translate3d(${diameter / 2 - pusatX / skalaX}px, ${diameter / 2 - pusatY / skalaY}px, 0) scale(${1 / skalaX}, ${1 / skalaY})`;
+
+    const lebarCairan = diameter * skalaX;
+    const setengahLebar = lebarCairan / 2;
+    const amplitudo = Math.min(2.5, kecepatan * 0.3);
+    hurufLensaNavigasi.forEach((huruf) => {
+      const jarak = Number(huruf.dataset.pusat) - pusatX;
+      const posisi = jarak / setengahLebar;
+      const pengaruh = Math.max(0, 1 - posisi * posisi);
+      const geserX = jarak * 0.12 * pengaruh;
+      const geserY = Math.sin(Number(huruf.dataset.pusat) * 0.09 + fase) * amplitudo * pengaruh;
+      const skalaHuruf = 1 + 0.1 * pengaruh;
+      huruf.style.transform = `translate3d(${geserX.toFixed(2)}px, ${geserY.toFixed(2)}px, 0) scale(${skalaHuruf.toFixed(3)}) skewX(${(-kecepatan * 0.35 * pengaruh).toFixed(2)}deg)`;
+    });
+  }
+
+  const hurufLensaNavigasi = Array.from(salinanNavigasi.querySelectorAll(".nav-liquid-char"));
 
   function pindahkanLensaNavigasi(tabTujuan) {
+    if (!ukuranLensa) ukurLensaNavigasi();
     const tautanTujuan = navigasiUtama.querySelector(`[data-nav="${tabTujuan}"]`);
     if (!tautanTujuan) return;
 
     const batasNavigasi = navigasiUtama.getBoundingClientRect();
+    const gayaNavigasi = window.getComputedStyle(navigasiUtama);
+    const asalX = batasNavigasi.left + parseFloat(gayaNavigasi.borderLeftWidth);
     const batasTujuan = tautanTujuan.getBoundingClientRect();
-    const lebar = Math.max(1, batasTujuan.width);
-    const tinggi = Math.max(1, batasTujuan.height + 2);
-    const xTujuan = batasTujuan.left - batasNavigasi.left + batasTujuan.width / 2;
-    const yTujuan = batasTujuan.top - batasNavigasi.top + batasTujuan.height / 2;
-    const transformTujuan = `translate3d(${xTujuan - lebar / 2}px, ${yTujuan - tinggi / 2}px, 0) scale(1, 1)`;
+    const pusatTujuan = batasTujuan.left - asalX + batasTujuan.width / 2;
+    const batasLensa = lensaNavigasi.getBoundingClientRect();
+    const pusatSaatIni = batasLensa.left - asalX + batasLensa.width / 2;
+    const skalaSaatIni = batasLensa.width / ukuranLensa.diameter;
+    const skalaTujuan = batasTujuan.width / ukuranLensa.diameter;
+    if (animasiLensaId) cancelAnimationFrame(animasiLensaId);
 
-    if (!tabLensaAktif || tabLensaAktif === tabTujuan) {
-      lensaNavigasi.getAnimations().forEach((animasi) => animasi.cancel());
-      lensaNavigasi.style.width = `${lebar}px`;
-      lensaNavigasi.style.height = `${tinggi}px`;
-      lensaNavigasi.style.transform = transformTujuan;
+    if (!tabLensaAktif || tabLensaAktif === tabTujuan || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      gambarLensaNavigasi(pusatTujuan, skalaTujuan);
       tabLensaAktif = tabTujuan;
       return;
     }
 
-    const batasLensa = lensaNavigasi.getBoundingClientRect();
-    lensaNavigasi.getAnimations().forEach((animasi) => animasi.cancel());
-    const xAwal = batasLensa.left - batasNavigasi.left + batasLensa.width / 2;
-    const yAwal = batasLensa.top - batasNavigasi.top + batasLensa.height / 2;
-    const skalaAwalX = batasLensa.width / lebar;
-    const skalaAwalY = batasLensa.height / tinggi;
-    const xTengah = (xAwal + xTujuan) / 2;
-    const yTengah = (yAwal + yTujuan) / 2;
-    const skalaBulat = tinggi / lebar;
+    const pusatAwal = pusatSaatIni;
+    const jarakLintasan = Math.max(1, Math.abs(pusatTujuan - pusatAwal));
+    let pusat = pusatAwal;
+    let kecepatan = 0;
+    let kecepatanHalus = 0;
+    let fase = 0;
+    function bingkai() {
+      const sebelumnya = pusat;
+      pusat += (pusatTujuan - pusat) * 0.14;
+      kecepatan = pusat - sebelumnya;
+      kecepatanHalus = kecepatanHalus * 0.8 + Math.abs(kecepatan) * 0.2;
+      fase += 0.06 + kecepatanHalus * 0.02;
+      const progres = Math.max(0, Math.min(1, 1 - Math.abs(pusatTujuan - pusat) / jarakLintasan));
+      const puncakCair = Math.pow(Math.sin(Math.PI * progres), 1.2);
+      const tarikan = Math.min(0.07, kecepatanHalus * 0.004) * (1 - puncakCair);
+      const skalaDasar = skalaSaatIni + (skalaTujuan - skalaSaatIni) * progres;
+      const skalaX = skalaDasar + (1 - skalaDasar) * puncakCair + tarikan;
+      gambarLensaNavigasi(pusat, skalaX, kecepatanHalus, fase);
 
-    function bentukDi(x, y, skalaX, skalaY) {
-      return `translate3d(${x - lebar / 2}px, ${y - tinggi / 2}px, 0) scale(${skalaX}, ${skalaY})`;
+      if (Math.abs(pusatTujuan - pusat) < 0.15 && kecepatanHalus < 0.1) {
+        gambarLensaNavigasi(pusatTujuan, skalaTujuan);
+        animasiLensaId = 0;
+        return;
+      }
+      animasiLensaId = requestAnimationFrame(bingkai);
     }
-
-    lensaNavigasi.style.width = `${lebar}px`;
-    lensaNavigasi.style.height = `${tinggi}px`;
-    const transformAwal = bentukDi(xAwal, yAwal, skalaAwalX, skalaAwalY);
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || typeof lensaNavigasi.animate !== "function") {
-      lensaNavigasi.style.transform = transformTujuan;
-    } else {
-      const animasi = lensaNavigasi.animate([
-        { offset: 0, transform: transformAwal },
-        { offset: 0.32, transform: bentukDi(xAwal + (xTujuan - xAwal) * 0.28, yAwal + (yTujuan - yAwal) * 0.28, 1.04, 0.98) },
-        { offset: 0.5, transform: bentukDi(xTengah, yTengah, skalaBulat, 1) },
-        { offset: 0.68, transform: bentukDi(xAwal + (xTujuan - xAwal) * 0.7, yAwal + (yTujuan - yAwal) * 0.7, 0.62, 1.02) },
-        { offset: 0.88, transform: bentukDi(xAwal + (xTujuan - xAwal) * 0.96, yAwal + (yTujuan - yAwal) * 0.96, 1.04, 0.98) },
-        { offset: 1, transform: transformTujuan }
-      ], { duration: 820, easing: "cubic-bezier(.22,.75,.25,1)", fill: "forwards" });
-      animasi.onfinish = () => {
-        lensaNavigasi.style.transform = transformTujuan;
-        animasi.cancel();
-      };
-    }
+    gambarLensaNavigasi(pusatAwal, skalaSaatIni);
+    animasiLensaId = requestAnimationFrame(bingkai);
     tabLensaAktif = tabTujuan;
   }
+
+  function siapkanKursorKaca() {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const kursor = document.createElement("span");
+    kursor.className = "liquid-cursor";
+    kursor.setAttribute("aria-hidden", "true");
+    document.body.appendChild(kursor);
+
+    const ruangSvg = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ruangSvg, "svg");
+    const filter = document.createElementNS(ruangSvg, "filter");
+    const peta = document.createElementNS(ruangSvg, "feImage");
+    const bias = document.createElementNS(ruangSvg, "feDisplacementMap");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("width", "0"); svg.setAttribute("height", "0");
+    svg.style.position = "absolute";
+    filter.setAttribute("id", "neura-cursor-lens");
+    filter.setAttribute("x", "0"); filter.setAttribute("y", "0");
+    filter.setAttribute("width", "1"); filter.setAttribute("height", "1");
+    filter.setAttribute("color-interpolation-filters", "sRGB");
+    peta.setAttribute("preserveAspectRatio", "none");
+    peta.setAttribute("result", "peta");
+    bias.setAttribute("in", "SourceGraphic"); bias.setAttribute("in2", "peta");
+    bias.setAttribute("scale", "20"); bias.setAttribute("xChannelSelector", "R"); bias.setAttribute("yChannelSelector", "G");
+    filter.append(peta, bias); svg.appendChild(filter); document.body.appendChild(svg);
+
+    const kanvas = document.createElement("canvas");
+    kanvas.width = 128; kanvas.height = 128;
+    const konteks = kanvas.getContext("2d");
+    if (konteks) {
+      const gambar = konteks.createImageData(128, 128);
+      for (let y = 0; y < 128; y += 1) for (let x = 0; x < 128; x += 1) {
+        const ux = (x + 0.5) / 128 * 2 - 1;
+        const uy = (y + 0.5) / 128 * 2 - 1;
+        const radius = Math.hypot(ux, uy);
+        const lengkung = radius < 1 ? 0.45 * (1 - radius * radius) : 0;
+        const indeks = (y * 128 + x) * 4;
+        gambar.data[indeks] = Math.round(255 * (0.5 - 0.5 * ux * lengkung));
+        gambar.data[indeks + 1] = Math.round(255 * (0.5 - 0.5 * uy * lengkung));
+        gambar.data[indeks + 2] = 128; gambar.data[indeks + 3] = 255;
+      }
+      konteks.putImageData(gambar, 0, 0);
+      peta.setAttribute("href", kanvas.toDataURL("image/png"));
+      document.documentElement.classList.add("liquid-cursor-lens");
+    }
+
+    const akar = document.documentElement;
+    const kurangiGerak = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let xTarget = 0; let yTarget = 0; let x = 0; let y = 0;
+    let siap = false; let diKontrolTeks = false; let sedangHover = false; let sedangTekan = false; let skalaKursor = 1; let skalaTarget = 1; let idBingkai = 0;
+
+    function aturKursorTarget(target) {
+      diKontrolTeks = !!target.closest("input, textarea, select, [contenteditable='true']");
+      sedangHover = !!target.closest("button, a, .course-card, .choice-card, .answer-option, .map-number");
+      skalaTarget = sedangTekan ? 0.85 : sedangHover ? 1.55 : 1;
+      if (!idBingkai) idBingkai = requestAnimationFrame(bingkaiKursor);
+      if (diKontrolTeks) {
+        akar.classList.remove("liquid-cursor-active");
+        kursor.classList.remove("is-visible");
+      } else if (siap) {
+        akar.classList.add("liquid-cursor-active");
+        kursor.classList.add("is-visible");
+      }
+    }
+
+    function bingkaiKursor() {
+      idBingkai = 0;
+      if (kurangiGerak.matches) { x = xTarget; y = yTarget; }
+      else { x += (xTarget - x) * 0.2; y += (yTarget - y) * 0.2; }
+      skalaKursor += (skalaTarget - skalaKursor) * (kurangiGerak.matches ? 1 : 0.2);
+      const kecepatanX = xTarget - x;
+      const kecepatanY = yTarget - y;
+      const cepat = Math.hypot(kecepatanX, kecepatanY);
+      const sudut = cepat > 0.2 ? Math.atan2(kecepatanY, kecepatanX) * 180 / Math.PI : 0;
+      const tarik = Math.min(0.32, cepat * 0.025);
+      kursor.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) rotate(${sudut}deg) scale(${(1 + tarik) * skalaKursor}, ${(1 - tarik * 0.45) * skalaKursor})`;
+      if (cepat > 0.35 || Math.abs(skalaTarget - skalaKursor) > 0.01) idBingkai = requestAnimationFrame(bingkaiKursor);
+    }
+
+    window.addEventListener("pointermove", (event) => {
+      if (event.pointerType === "touch" || diKontrolTeks) return;
+      xTarget = event.clientX; yTarget = event.clientY;
+      if (!siap) { siap = true; x = xTarget; y = yTarget; }
+      akar.classList.add("liquid-cursor-active");
+      kursor.classList.add("is-visible");
+      if (!idBingkai) idBingkai = requestAnimationFrame(bingkaiKursor);
+    }, { passive: true });
+    document.addEventListener("pointerover", (event) => {
+      if (!(event.target instanceof Element)) return;
+      aturKursorTarget(event.target);
+    }, { passive: true });
+    document.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "touch") return;
+      sedangTekan = true; skalaTarget = 0.85;
+      if (!idBingkai) idBingkai = requestAnimationFrame(bingkaiKursor);
+    }, { passive: true });
+    window.addEventListener("pointerup", () => {
+      sedangTekan = false;
+      skalaTarget = sedangHover ? 1.55 : 1;
+      if (!idBingkai) idBingkai = requestAnimationFrame(bingkaiKursor);
+    });
+    document.documentElement.addEventListener("pointerleave", () => kursor.classList.remove("is-visible"));
+    document.documentElement.addEventListener("pointerenter", () => { if (siap && !diKontrolTeks) kursor.classList.add("is-visible"); });
+  }
+
+  ukurLensaNavigasi();
 
   function tampilkanMataKuliah() {
     const daftar = document.getElementById("daftar-mata-kuliah");
@@ -754,5 +933,11 @@
   aturCadangan();
   tampilkanStatusBank();
   tampilkanHalaman();
-  window.addEventListener("resize", () => pindahkanLensaNavigasi(tabLensaAktif), { passive: true });
+  siapkanKursorKaca();
+  window.addEventListener("resize", () => {
+    if (animasiLensaId) cancelAnimationFrame(animasiLensaId);
+    animasiLensaId = 0;
+    ukurLensaNavigasi();
+    pindahkanLensaNavigasi(tabLensaAktif);
+  }, { passive: true });
 })();

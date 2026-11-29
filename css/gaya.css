@@ -23,8 +23,11 @@ a { color: inherit; }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-size: 15px; font-weight: 650; letter-spacing: -.02em; }
 .brand-mark { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 10px; color: white; background: #353631; font-size: 14px; }
 .main-nav { position: relative; display: flex; align-items: center; gap: 5px; padding: 5px; border: 1px solid rgba(255,255,255,.88); border-radius: 999px; background: linear-gradient(155deg, rgba(255,255,255,.75), rgba(214,218,230,.38)); box-shadow: 0 4px 13px rgba(45,49,65,.1), inset 0 1px rgba(255,255,255,.98), inset 0 -1px rgba(112,120,141,.1); isolation: isolate; }
-.nav-liquid-lens { position: absolute; z-index: 0; top: 0; left: 0; border: 1px solid rgba(255,255,255,.98); border-radius: 999px; background: linear-gradient(150deg, rgba(255,255,255,.98), rgba(226,231,243,.7)); box-shadow: 0 3px 9px rgba(42,48,66,.14), inset 0 1.5px white, inset 0 -1px rgba(103,115,143,.18); pointer-events: none; transform-origin: center; will-change: transform; }
-.nav-liquid-lens::after { position: absolute; inset: 1px 10% 52%; border-radius: inherit; background: linear-gradient(90deg, transparent, rgba(255,255,255,.62), transparent); content: ""; opacity: .72; }
+.nav-liquid-lens { position: absolute; z-index: 2; top: 0; left: 0; overflow: hidden; border-radius: 50%; background: rgba(255,255,255,.32); box-shadow: inset 0 1.5px 1px rgba(255,255,255,.96), inset 0 -2px 6px rgba(255,255,255,.38), 0 6px 18px rgba(42,48,66,.15); pointer-events: none; transform-origin: center; will-change: transform; }
+.nav-liquid-lens::after { position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(110% 80% at 25% 0%, rgba(255,255,255,.6), transparent 60%); content: ""; pointer-events: none; }
+.nav-liquid-clone { position: absolute; z-index: 1; top: 0; left: 0; transform-origin: 0 0; pointer-events: none; will-change: transform; }
+.nav-liquid-clone-tab { position: absolute; display: flex; align-items: center; justify-content: center; color: #17181c; font-weight: 600; white-space: nowrap; }
+.nav-liquid-char { display: inline-block; transform-origin: 50% 50%; will-change: transform; }
 .main-nav a { position: relative; z-index: 1; display: block; min-width: 100px; padding: 9px 17px; overflow: visible; border: 1px solid transparent; border-radius: 999px; color: var(--muted); text-align: center; text-decoration: none; font-size: 14px; }
 .main-nav a:hover, .main-nav a[aria-current="page"] { color: #242421; background: transparent; box-shadow: none; }
 main { flex: 1; padding: clamp(56px, 10vw, 112px) 0 72px; }
@@ -198,6 +201,61 @@ button:not(:disabled):active, a.button:active, .answer-option:active { transform
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .site-header, .main-nav, .data-panel, .question-card, .map-card, .history-toolbar, .running-banner { background: #f8f9fb; }
 }
+/* Satu bahasa permukaan kaca untuk kontrol, kartu, dan panel aplikasi. */
+.button, .course-card, .choice-card, .answer-option, .map-number,
+.empty-card, .score-card, .topic-review-item, .report-question, .history-card,
+.timer-display, .duration-picker select, .history-toolbar input, .history-toolbar select,
+.report-filters input, .report-filters select {
+  border-color: rgba(255,255,255,.76);
+  background: linear-gradient(145deg, rgba(255,255,255,.66), rgba(224,228,238,.4));
+  box-shadow: inset 0 1.5px rgba(255,255,255,.88), inset 0 -1px rgba(104,114,139,.1), 0 8px 22px rgba(48,55,75,.055);
+}
+.button-primary { color: #252833; background: linear-gradient(145deg, rgba(255,255,255,.78), rgba(218,224,238,.45)); }
+.button-primary:hover:not(:disabled) { color: #252833; background: linear-gradient(145deg, rgba(255,255,255,.9), rgba(221,226,238,.56)); }
+.button:hover:not(:disabled), .course-card:hover, .choice-card:hover, .answer-option:hover,
+.map-number:hover { opacity: .94; }
+.data-panel, .question-card, .map-card, .history-toolbar, .running-banner, .site-header, .main-nav {
+  border-color: rgba(255,255,255,.72);
+  background: linear-gradient(145deg, rgba(255,255,255,.48), rgba(229,232,241,.26));
+  box-shadow: 0 14px 38px rgba(48,55,75,.085), inset 0 1.5px rgba(255,255,255,.9), inset 0 -1px rgba(112,121,143,.09);
+}
+.backup-warning, .answer-feedback { border: 1px solid rgba(255,255,255,.65); background: linear-gradient(145deg, rgba(255,255,255,.56), rgba(228,231,238,.38)); box-shadow: inset 0 1px rgba(255,255,255,.8); }
+.card-icon, .brand-mark { border: 1px solid rgba(255,255,255,.64); box-shadow: inset 0 1px rgba(255,255,255,.75), 0 5px 14px rgba(48,55,75,.1); }
+.bank-status p, .report-empty { border: 1px solid rgba(255,255,255,.68); background: linear-gradient(145deg, rgba(255,255,255,.54), rgba(229,232,239,.32)); }
+.table-wrap { border: 1px solid rgba(255,255,255,.62); border-radius: 16px; background: rgba(255,255,255,.2); }
+tbody tr:hover { background: rgba(255,255,255,.35); }
+.main-nav a, .back-link, .report-actions a { transition: color .24s ease, opacity .24s ease, transform .24s ease; }
+.main-nav a:hover, .back-link:hover, .report-actions a:hover { transform: translateY(-1px); }
+.button, .course-card, .choice-card, .answer-option, .map-number { -webkit-tap-highlight-color: transparent; }
+.liquid-cursor {
+  position: fixed; z-index: 9999; top: 0; left: 0; width: 40px; height: 40px;
+  border: 1px solid rgba(255,255,255,.38); border-radius: 50%; opacity: 0;
+  background: rgba(255,255,255,.12); box-shadow: inset 0 1.5px 1px rgba(255,255,255,.95), inset 0 -2px 5px rgba(255,255,255,.4), inset 0 0 0 1px rgba(255,255,255,.28), 0 0 0 1px rgba(35,40,55,.18), 0 8px 20px rgba(35,40,55,.2);
+  pointer-events: none; transform: translate3d(-100px,-100px,0) translate(-50%,-50%); transform-origin: center;
+  transition: opacity .2s ease; will-change: transform;
+}
+.liquid-cursor::before { position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(90% 70% at 28% 6%, rgba(255,255,255,.58), transparent 62%); content: ""; }
+.liquid-cursor::after { position: absolute; top: 50%; left: 50%; width: 4px; height: 4px; border-radius: 50%; background: #17181c; content: ""; opacity: .58; transform: translate(-50%,-50%); }
+.liquid-cursor.is-visible { opacity: 1; }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nav-liquid-lens { -webkit-backdrop-filter: blur(3px) saturate(1.8) brightness(1.06); backdrop-filter: blur(3px) saturate(1.8) brightness(1.06); }
+  .liquid-cursor { -webkit-backdrop-filter: blur(1.5px) saturate(1.8) brightness(1.08); backdrop-filter: blur(1.5px) saturate(1.8) brightness(1.08); }
+  .button, .choice-card, .answer-option { -webkit-backdrop-filter: blur(5px) saturate(1.18); backdrop-filter: blur(5px) saturate(1.18); }
+  .data-panel, .question-card, .map-card, .history-toolbar, .running-banner, .site-header, .main-nav { -webkit-backdrop-filter: blur(18px) saturate(1.25); backdrop-filter: blur(18px) saturate(1.25); }
+  .liquid-cursor-lens .liquid-cursor { -webkit-backdrop-filter: url(#neura-cursor-lens) blur(.4px) saturate(1.8) brightness(1.08); backdrop-filter: url(#neura-cursor-lens) blur(.4px) saturate(1.8) brightness(1.08); }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .liquid-cursor { background: rgba(248,249,251,.84); }
+  .site-header, .main-nav, .data-panel, .question-card, .map-card, .history-toolbar, .running-banner,
+  .empty-card, .score-card, .topic-review-item, .report-question, .history-card { background: #f5f6f9; }
+  .button, .course-card, .choice-card, .answer-option, .map-number, .duration-picker select,
+  .history-toolbar input, .history-toolbar select, .report-filters input, .report-filters select { background: #eef0f5; }
+  .button-primary { color: #252833; background: #e0e4ed; }
+}
+@media (hover: hover) and (pointer: fine) {
+  html.liquid-cursor-active, html.liquid-cursor-active *:not(input):not(textarea):not(select) { cursor: none !important; }
+}
+@media (hover: none), (pointer: coarse) { .liquid-cursor { display: none; } }
 @keyframes ambient-drift { from { transform: translate3d(0,0,0) scale(.94); opacity: .32; } to { transform: translate3d(5vw,4vh,0) scale(1.08); opacity: .52; } }
 @media (max-width: 560px) {
   .app-shell { width: min(100% - 32px, 1080px); }

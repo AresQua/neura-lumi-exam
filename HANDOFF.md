@@ -9,7 +9,7 @@
 
 ## Sedang dikerjakan (diisi di awal tugas)
 - Tugas: T11 — Penyempurnaan liquid glass sesuai referensi pemilik
-- Rencana singkat: Adaptasi pola demo: lensa tab bergerak dengan pegas dan distorsi karakter, kursor kaca untuk pointer desktop, serta satu bahasa visual kaca pada seluruh kontrol dan panel. Tanpa dependensi baru; tetap hormati reduce motion dan fallback browser.
+- Rencana singkat: Adaptasi file Liquid_Glass_Nav.html diterapkan pada navigasi, kursor desktop, dan tampilan semua kontrol/panel. T11 tetap menunggu evaluasi visual pemilik; T12 belum dimulai.
 - File yang akan disentuh: HANDOFF.md, css/gaya.css, js/app.js.
 
 ## Keputusan yang sudah diambil
@@ -20,12 +20,13 @@
 - Tampilan belum diklik langsung di browser pada sesi ini; pemeriksaan yang dilakukan mencakup sintaks JavaScript dan kebersihan diff.
 - Topik dan rujukan soal T3 bersifat perkiraan dan perlu ditinjau pemilik sebelum dianggap rujukan BMP terverifikasi.
 - Timer T7 belum diuji dengan klik langsung dan menunggu habis di browser; lingkungan ini tidak menyediakan DOM/browser otomatis.
-- Penyempurnaan visual T11 sudah diterapkan dan menunggu tinjauan/persetujuan pemilik; T12 belum dimulai.
+- Tema liquid glass hasil adaptasi referensi sudah diterapkan, tetapi belum diklik langsung di browser; menunggu pemilik menilai nav, kursor, dan tampilan seluruh layar. T12 belum dimulai.
 
 ## Cara menjalankan dan mengetes
 Buka index.html di browser. Kalau modul JavaScript diblokir browser, jalankan server lokal sederhana di folder proyek (misalnya python3 -m http.server) lalu buka alamat yang ditampilkan.
 
 ## Riwayat sesi (terbaru di atas)
+- 2026-11-29, Codex: Tema referensi Liquid_Glass_Nav diadaptasi ke lensa nav berbasis pegas dengan huruf terdeformasi, kursor kaca desktop (SVG displacement bila didukung), serta permukaan kaca untuk kontrol/panel. Tanpa dependensi; sintaks JS dan diff lolos; menunggu evaluasi pemilik.
 - 2026-11-29, Codex: Slider T11 kini lensa DOM yang bergerak dari koordinat nyata tab sumber ke tujuan, menjadi bulat di pusat lintasan, lalu melebar kembali. Mendukung resize, navigasi cepat, dan reduce motion. Sintaks JS dan diff lolos; menunggu evaluasi visual pemilik.
 - 2026-11-29, Codex: Revisi T11 lanjutan diterapkan di CSS/JS: halaman fade, lensa tab menyempit bulat tepat di tengah lintasan, efek tekan satu kali tanpa handler berulang, dan bayangan bertransisi opacity. Pemeriksaan sintaks dan diff lolos; tinjauan visual pemilik masih diperlukan.
 - 2026-11-29, Codex: Revisi T11: pantulan tombol disederhanakan menjadi satu squash/recover pendek; lensa tab menyempit hampir bulat di tengah lalu mengembang dan menempel ke target. Pilihan Beranda dan opsi jawaban memakai respons yang sama. Sintaks dan diff lolos; menunggu penilaian pemilik.
