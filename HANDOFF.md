@@ -9,7 +9,7 @@
 
 ## Sedang dikerjakan (diisi di awal tugas)
 - Tugas: T11 — Penyempurnaan liquid glass sesuai referensi pemilik
-- Rencana singkat: Melunakkan lintasan lensa tab dengan bentuk hampir bulat di tengah, mengganti gerak layar menjadi fade, membatasi respons tekan menjadi sekali, dan memudarkan bayangan kontrol.
+- Rencana singkat: Revisi diterapkan; menunggu pemilik memeriksa animasi fade halaman, lensa tab berbentuk hampir bulat di tengah, respons tekan sekali, serta fade bayangan kontrol.
 - File yang akan disentuh: HANDOFF.md, TASKS.md, css/gaya.css, js/app.js.
 
 ## Keputusan yang sudah diambil
@@ -26,7 +26,7 @@
 Buka index.html di browser. Kalau modul JavaScript diblokir browser, jalankan server lokal sederhana di folder proyek (misalnya python3 -m http.server) lalu buka alamat yang ditampilkan.
 
 ## Riwayat sesi (terbaru di atas)
-- 2026-11-29, Codex: Revisi T11 lanjutan: sesuai tinjauan terakhir, layar beralih dengan fade, tombol memakai respons tekan sekali tanpa keyframe berulang, lensa tab membulat lebih jelas di tengah, dan lapisan bayangan diberi transisi opacity. Menunggu tinjauan pemilik.
+- 2026-11-29, Codex: Revisi T11 lanjutan diterapkan di CSS/JS: halaman fade, lensa tab menyempit bulat tepat di tengah lintasan, efek tekan satu kali tanpa handler berulang, dan bayangan bertransisi opacity. Pemeriksaan sintaks dan diff lolos; tinjauan visual pemilik masih diperlukan.
 - 2026-11-29, Codex: Revisi T11: pantulan tombol disederhanakan menjadi satu squash/recover pendek; lensa tab menyempit hampir bulat di tengah lalu mengembang dan menempel ke target. Pilihan Beranda dan opsi jawaban memakai respons yang sama. Sintaks dan diff lolos; menunggu penilaian pemilik.
 - 2026-11-29, Codex: Revisi T11 berikutnya: semua layar kini menjalani transisi keluar/masuk dengan efek lentur, lensa tab meregang saat pindah, dan seluruh tombol mendapat animasi tekan elastis; tombol peta soal juga mendapat gaya kaca. Sintaks JS dan diff lolos; menunggu penilaian pemilik.
 - 2026-11-29, Codex: Revisi T11: lensa kaca kini meluncur elastis antara Beranda/Riwayat, efek partikel klik dihapus dan diganti gerakan spring pada layar/pilihan, scrollbar disembunyikan tanpa mematikan scroll. Menunggu persetujuan pemilik.
