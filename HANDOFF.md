@@ -9,8 +9,8 @@
 
 ## Sedang dikerjakan (diisi di awal tugas)
 - Tugas: T11 — Penyempurnaan liquid glass sesuai referensi pemilik
-- Rencana singkat: Revisi diterapkan; menunggu pemilik memeriksa animasi fade halaman, lensa tab berbentuk hampir bulat di tengah, respons tekan sekali, serta fade bayangan kontrol.
-- File yang akan disentuh: HANDOFF.md, TASKS.md, css/gaya.css, js/app.js.
+- Rencana singkat: Ganti kapsul stretch dengan lensa bulat yang bergerak pada pusat lintasan terukur dari posisi kedua tab, lalu melebur ke bentuk tab tujuan; batasi perubahan pada navigasi Beranda/Riwayat.
+- File yang akan disentuh: HANDOFF.md, css/gaya.css, js/app.js.
 
 ## Keputusan yang sudah diambil
 - Data BMP dan tautan Pustaka UT diisi persis dari daftar yang diberikan pemilik pada 2026-11-29. Kode MK dan kode BMP tetap menjadi kolom terpisah.
