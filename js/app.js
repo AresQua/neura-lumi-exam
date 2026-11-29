@@ -8,12 +8,76 @@
     laporan: document.getElementById("halaman-laporan")
   };
   const tautanNavigasi = document.querySelectorAll("[data-nav]");
+  const navigasiUtama = document.querySelector(".main-nav");
+  const lensaNavigasi = document.createElement("span");
+  lensaNavigasi.className = "nav-liquid-lens";
+  lensaNavigasi.setAttribute("aria-hidden", "true");
+  navigasiUtama.prepend(lensaNavigasi);
   const penyimpanan = window.NeuraPenyimpanan;
   const pilihan = { cakupan: "", kodeMk: "", mode: "", durasi: 75, sesiBerjalan: null, ujiCepat: false };
   let timerInterval = null;
   let halamanAktif = "";
   let routeTimer = null;
   let nomorTransisi = 0;
+  let tabLensaAktif = "";
+
+  function pindahkanLensaNavigasi(tabTujuan) {
+    const tautanTujuan = navigasiUtama.querySelector(`[data-nav="${tabTujuan}"]`);
+    if (!tautanTujuan) return;
+
+    const batasNavigasi = navigasiUtama.getBoundingClientRect();
+    const batasTujuan = tautanTujuan.getBoundingClientRect();
+    const lebar = Math.max(1, batasTujuan.width);
+    const tinggi = Math.max(1, batasTujuan.height + 2);
+    const xTujuan = batasTujuan.left - batasNavigasi.left + batasTujuan.width / 2;
+    const yTujuan = batasTujuan.top - batasNavigasi.top + batasTujuan.height / 2;
+    const transformTujuan = `translate3d(${xTujuan - lebar / 2}px, ${yTujuan - tinggi / 2}px, 0) scale(1, 1)`;
+
+    if (!tabLensaAktif || tabLensaAktif === tabTujuan) {
+      lensaNavigasi.getAnimations().forEach((animasi) => animasi.cancel());
+      lensaNavigasi.style.width = `${lebar}px`;
+      lensaNavigasi.style.height = `${tinggi}px`;
+      lensaNavigasi.style.transform = transformTujuan;
+      tabLensaAktif = tabTujuan;
+      return;
+    }
+
+    const batasLensa = lensaNavigasi.getBoundingClientRect();
+    lensaNavigasi.getAnimations().forEach((animasi) => animasi.cancel());
+    const xAwal = batasLensa.left - batasNavigasi.left + batasLensa.width / 2;
+    const yAwal = batasLensa.top - batasNavigasi.top + batasLensa.height / 2;
+    const skalaAwalX = batasLensa.width / lebar;
+    const skalaAwalY = batasLensa.height / tinggi;
+    const xTengah = (xAwal + xTujuan) / 2;
+    const yTengah = (yAwal + yTujuan) / 2;
+    const skalaBulat = tinggi / lebar;
+
+    function bentukDi(x, y, skalaX, skalaY) {
+      return `translate3d(${x - lebar / 2}px, ${y - tinggi / 2}px, 0) scale(${skalaX}, ${skalaY})`;
+    }
+
+    lensaNavigasi.style.width = `${lebar}px`;
+    lensaNavigasi.style.height = `${tinggi}px`;
+    const transformAwal = bentukDi(xAwal, yAwal, skalaAwalX, skalaAwalY);
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || typeof lensaNavigasi.animate !== "function") {
+      lensaNavigasi.style.transform = transformTujuan;
+    } else {
+      const animasi = lensaNavigasi.animate([
+        { offset: 0, transform: transformAwal },
+        { offset: 0.32, transform: bentukDi(xAwal + (xTujuan - xAwal) * 0.28, yAwal + (yTujuan - yAwal) * 0.28, 1.04, 0.98) },
+        { offset: 0.5, transform: bentukDi(xTengah, yTengah, skalaBulat, 1) },
+        { offset: 0.68, transform: bentukDi(xAwal + (xTujuan - xAwal) * 0.7, yAwal + (yTujuan - yAwal) * 0.7, 0.62, 1.02) },
+        { offset: 0.88, transform: bentukDi(xAwal + (xTujuan - xAwal) * 0.96, yAwal + (yTujuan - yAwal) * 0.96, 1.04, 0.98) },
+        { offset: 1, transform: transformTujuan }
+      ], { duration: 820, easing: "cubic-bezier(.22,.75,.25,1)", fill: "forwards" });
+      animasi.onfinish = () => {
+        lensaNavigasi.style.transform = transformTujuan;
+        animasi.cancel();
+      };
+    }
+    tabLensaAktif = tabTujuan;
+  }
 
   function tampilkanMataKuliah() {
     const daftar = document.getElementById("daftar-mata-kuliah");
@@ -647,7 +711,7 @@
     aturModeUjiCepat();
     const aktif = namaHalaman(window.location.hash);
     const tabAktif = aktif === "riwayat" || aktif === "laporan" ? "riwayat" : "beranda";
-    document.querySelector(".main-nav").dataset.active = tabAktif;
+    pindahkanLensaNavigasi(tabAktif);
     tautanNavigasi.forEach((tautan) => {
       if (tautan.dataset.nav === tabAktif) {
         tautan.setAttribute("aria-current", "page");
@@ -690,4 +754,5 @@
   aturCadangan();
   tampilkanStatusBank();
   tampilkanHalaman();
+  window.addEventListener("resize", () => pindahkanLensaNavigasi(tabLensaAktif), { passive: true });
 })();

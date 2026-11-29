@@ -9,7 +9,7 @@
 
 ## Sedang dikerjakan (diisi di awal tugas)
 - Tugas: T11 — Penyempurnaan liquid glass sesuai referensi pemilik
-- Rencana singkat: Ganti kapsul stretch dengan lensa bulat yang bergerak pada pusat lintasan terukur dari posisi kedua tab, lalu melebur ke bentuk tab tujuan; batasi perubahan pada navigasi Beranda/Riwayat.
+- Rencana singkat: Revisi lensa navigasi berbasis posisi elemen sudah diterapkan; menunggu pemilik mengevaluasi bentuk lingkaran di titik tengah dan penyatuannya pada tab tujuan.
 - File yang akan disentuh: HANDOFF.md, css/gaya.css, js/app.js.
 
 ## Keputusan yang sudah diambil
@@ -26,6 +26,7 @@
 Buka index.html di browser. Kalau modul JavaScript diblokir browser, jalankan server lokal sederhana di folder proyek (misalnya python3 -m http.server) lalu buka alamat yang ditampilkan.
 
 ## Riwayat sesi (terbaru di atas)
+- 2026-11-29, Codex: Slider T11 kini lensa DOM yang bergerak dari koordinat nyata tab sumber ke tujuan, menjadi bulat di pusat lintasan, lalu melebar kembali. Mendukung resize, navigasi cepat, dan reduce motion. Sintaks JS dan diff lolos; menunggu evaluasi visual pemilik.
 - 2026-11-29, Codex: Revisi T11 lanjutan diterapkan di CSS/JS: halaman fade, lensa tab menyempit bulat tepat di tengah lintasan, efek tekan satu kali tanpa handler berulang, dan bayangan bertransisi opacity. Pemeriksaan sintaks dan diff lolos; tinjauan visual pemilik masih diperlukan.
 - 2026-11-29, Codex: Revisi T11: pantulan tombol disederhanakan menjadi satu squash/recover pendek; lensa tab menyempit hampir bulat di tengah lalu mengembang dan menempel ke target. Pilihan Beranda dan opsi jawaban memakai respons yang sama. Sintaks dan diff lolos; menunggu penilaian pemilik.
 - 2026-11-29, Codex: Revisi T11 berikutnya: semua layar kini menjalani transisi keluar/masuk dengan efek lentur, lensa tab meregang saat pindah, dan seluruh tombol mendapat animasi tekan elastis; tombol peta soal juga mendapat gaya kaca. Sintaks JS dan diff lolos; menunggu penilaian pemilik.
