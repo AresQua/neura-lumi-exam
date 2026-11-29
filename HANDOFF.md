@@ -3,14 +3,14 @@
 > Diperbarui agent di AWAL dan AKHIR setiap tugas. Sesi baru (alat, akun, atau model lain) mulai dari file ini. Jangan dihapus.
 
 ## Status
-- Tugas aktif: T11 ? Selesai; T12 berikutnya
-- Terakhir selesai: T11 ? Gaya liquid glass dan animasi
-- Tugas berikutnya: T12 ? Uji akhir
+- Tugas aktif: T12 - Uji akhir
+- Terakhir selesai: T11 - Gaya liquid glass dan animasi
+- Tugas berikutnya: Tidak ada setelah T12
 
 ## Sedang dikerjakan (diisi di awal tugas)
-- Tugas: T11 ? Gaya liquid glass dan animasi (selesai)
-- Rencana singkat: Tema, navigasi cair, kursor kaca, kontrol pilihan, dan tema kecerahan diterapkan; pemilik mengonfirmasi pemeriksaan browser dan menerima T11.
-- File yang disentuh: css/gaya.css, index.html, js/app.js, js/penyimpanan.js, TASKS.md, HANDOFF.md.
+- Tugas: T12 - Uji akhir
+- Rencana singkat: Hapus panel tombol uji T2 beserta handler antarmukanya, pertahankan data sesi dan cadangan, lalu jalankan pemeriksaan akhir yang tersedia.
+- File yang akan disentuh: index.html, js/app.js, css/gaya.css, TASKS.md, HANDOFF.md.
 
 ## Keputusan yang sudah diambil
 - Data BMP dan tautan Pustaka UT diisi persis dari daftar yang diberikan pemilik pada 2026-11-29. Kode MK dan kode BMP tetap menjadi kolom terpisah.
@@ -20,7 +20,7 @@
 - Tampilan belum diklik langsung di browser pada sesi ini; pemeriksaan yang dilakukan mencakup sintaks JavaScript dan kebersihan diff.
 - Topik dan rujukan soal T3 bersifat perkiraan dan perlu ditinjau pemilik sebelum dianggap rujukan BMP terverifikasi.
 - Timer T7 belum diuji dengan klik langsung dan menunggu habis di browser; lingkungan ini tidak menyediakan DOM/browser otomatis.
-- T11 diterima pemilik setelah pemeriksaan browser pada 2026-11-30; T12 belum dimulai.
+- T11 diterima pemilik setelah pemeriksaan browser pada 2026-11-30.
 
 ## Cara menjalankan dan mengetes
 Buka index.html di browser. Kalau modul JavaScript diblokir browser, jalankan server lokal sederhana di folder proyek (misalnya python3 -m http.server) lalu buka alamat yang ditampilkan.
