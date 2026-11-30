@@ -3,30 +3,32 @@
 > Diperbarui agent di AWAL dan AKHIR setiap tugas. Sesi baru (alat, akun, atau model lain) mulai dari file ini. Jangan dihapus.
 
 ## Status
-- Tugas aktif: Publikasi GitHub Pages (menunggu sumber Pages diaktifkan)
+- Tugas aktif: Tidak ada
 - Terakhir selesai: T12 - Uji akhir
-- Tugas berikutnya: Aktifkan GitHub Actions sebagai sumber Pages, jalankan ulang workflow, verifikasi URL situs
+- Tugas berikutnya: Tidak ada
 
 ## Sedang dikerjakan (diisi di awal tugas)
-- Tugas: Publikasi GitHub Pages
-- Rencana singkat: Push sudah berhasil ke origin/master; workflow pertama gagal sebelum deploy karena GitHub Pages belum terkonfigurasi. Tunggu pemilik memilih GitHub Actions sebagai sumber Pages lalu jalankan ulang workflow.
+- Tugas: Publikasi GitHub Pages selesai
+- Rencana singkat: Branch master sudah di-push, aturan environment diperbarui agar menerima master, dan situs live sudah diverifikasi.
 - File yang disentuh: .github/workflows/deploy-pages.yml, HANDOFF.md.
 
 ## Keputusan yang sudah diambil
 - Data BMP dan tautan Pustaka UT diisi persis dari daftar yang diberikan pemilik pada 2026-11-29. Kode MK dan kode BMP tetap menjadi kolom terpisah.
 - Penyimpanan menggunakan satu kunci localStorage berversi (`neura_lumi_exam_v1`) dan menyertakan penanda data contoh untuk pemeriksaan T2.
 - Workflow GitHub Pages hanya mengunggah index.html, css/, js/, dan data/; riwayat belajar tetap tersimpan lokal pada browser dan tidak tersinkron antarperangkat.
+- Repository: https://github.com/AresQua/neura-lumi-exam. Situs live: https://aresqua.github.io/neura-lumi-exam/.
 
 ## Masalah terbuka dan bug yang diketahui
 - Topik dan rujukan soal T3 bersifat perkiraan dan perlu ditinjau pemilik sebelum dianggap rujukan BMP terverifikasi.
 - Timer simulasi 5 menit diuji dengan browser headless dengan memajukan waktu browser; sesi dikumpulkan otomatis dan hitungan laporan sesuai.
 - T11 diterima pemilik setelah pemeriksaan browser pada 2026-11-30.
-- Branch master sudah di-push ke https://github.com/AresQua/neura-lumi-exam.git. Workflow terpicu tetapi job berhenti sebelum langkah-langkah deploy; endpoint Pages masih 404, sehingga sumber Pages perlu diaktifkan dari Settings > Pages > Build and deployment > Source: GitHub Actions. GitHub CLI tidak tersedia di lingkungan ini.
+- Deploy pertama ditolak karena environment github-pages hanya mengizinkan main; branch master ditambahkan sambil mempertahankan izin main. Deploy berikutnya sukses dan situs serta js/app.js merespons HTTP 200.
 
 ## Cara menjalankan dan mengetes
 Buka index.html di browser. Kalau modul JavaScript diblokir browser, jalankan server lokal sederhana di folder proyek (misalnya python3 -m http.server) lalu buka alamat yang ditampilkan.
 
 ## Riwayat sesi (terbaru di atas)
+- 2026-11-30, Codex: Anotasi workflow menunjukkan branch master ditolak oleh proteksi environment github-pages (bukan pengaturan Pages). Izin master ditambahkan; workflow berhasil dan situs https://aresqua.github.io/neura-lumi-exam/ beserta js/app.js merespons HTTP 200.
 - 2026-11-30, Codex: Branch master berhasil di-push ke repository AresQua/neura-lumi-exam. Workflow berjalan tetapi Pages belum diaktifkan (API 404); menunggu pemilik memilih GitHub Actions sebagai sumber, kemudian workflow akan dijalankan ulang.
 - 2026-11-30, Codex: Pemilik mengonfirmasi alur T12 telah diperiksa di laptop dan HP dan memuaskan; T12 ditandai selesai.
 - 2026-11-30, Codex: T12 sebagian diverifikasi di Chrome headless: latihan campuran 50/0/0 nilai 100, simulasi 5 menit timeout 0/0/50 nilai 0, riwayat dua sesi, ekspor/impor UI memulihkan dua sesi, viewport 390 px tanpa overflow horizontal, tidak ada error JS atau permintaan jaringan eksternal. Kontrol uji T2 dihapus. T12 masih menunggu alur penuh pada ponsel fisik.
