@@ -46,6 +46,6 @@
   - Hasil: Gaya kaca ala iOS 26 (blur, transparansi, pantulan tipis) berpalet netral di semua layar, animasi transisi layar, kartu, dan opsi jawaban yang halus, fallback tanpa blur, dan dukungan prefers-reduced-motion.
   - Cara cek: Buka Beranda, sesi, Laporan, dan Riwayat, semuanya bergaya kaca dan transisinya mulus. Buka di HP, tetap lancar tanpa patah-patah. Aktifkan "kurangi gerakan" di pengaturan perangkat, animasi hilang tetapi semua fungsi tetap jalan.
 
-- [ ] **T12: Uji akhir**
+- [x] **T12: Uji akhir**
   - Hasil: Seluruh alur dijalankan dari awal sampai akhir di HP dan laptop, tombol uji dari T2 dihapus, dan dipastikan tidak ada error maupun permintaan jaringan selain tautan rujukan.
   - Cara cek: Ikuti alur utama di laptop lalu di HP: pilih Paket Campuran, mulai latihan dan selesaikan, mulai simulasi 5 menit dan biarkan waktu habis, buka Laporan keduanya, cek Riwayat, lalu ekspor dan impor. Semuanya berjalan tanpa error, jumlah benar, salah, dan kosong selalu berjumlah 50, dan skor sama dengan 2 kali jumlah benar.

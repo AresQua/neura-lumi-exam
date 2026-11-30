@@ -3,21 +3,20 @@
 > Diperbarui agent di AWAL dan AKHIR setiap tugas. Sesi baru (alat, akun, atau model lain) mulai dari file ini. Jangan dihapus.
 
 ## Status
-- Tugas aktif: T12 - Uji akhir
-- Terakhir selesai: T11 - Gaya liquid glass dan animasi
-- Tugas berikutnya: Tidak ada setelah T12
+- Tugas aktif: Tidak ada
+- Terakhir selesai: T12 - Uji akhir
+- Tugas berikutnya: Publikasi GitHub Pages atas permintaan pemilik
 
 ## Sedang dikerjakan (diisi di awal tugas)
-- Tugas: T12 - Uji akhir
-- Rencana singkat: Hapus panel tombol uji T2 beserta handler antarmukanya, pertahankan data sesi dan cadangan, lalu jalankan pemeriksaan akhir yang tersedia.
-- File yang akan disentuh: index.html, js/app.js, css/gaya.css, TASKS.md, HANDOFF.md.
+- Tugas: T12 - Uji akhir selesai
+- Rencana singkat: Tidak ada. Pemilik telah mengonfirmasi pemeriksaan pada laptop dan HP memuaskan.
+- File yang disentuh: index.html, js/app.js, css/gaya.css, TASKS.md, HANDOFF.md.
 
 ## Keputusan yang sudah diambil
 - Data BMP dan tautan Pustaka UT diisi persis dari daftar yang diberikan pemilik pada 2026-11-29. Kode MK dan kode BMP tetap menjadi kolom terpisah.
 - Penyimpanan menggunakan satu kunci localStorage berversi (`neura_lumi_exam_v1`) dan menyertakan penanda data contoh untuk pemeriksaan T2.
 
 ## Masalah terbuka dan bug yang diketahui
-- T12: alur lengkap dijalankan di Chrome headless pada viewport desktop. Viewport ponsel 390 px diperiksa untuk overflow horizontal, tetapi seluruh alur belum dijalankan pada ponsel fisik.
 - Topik dan rujukan soal T3 bersifat perkiraan dan perlu ditinjau pemilik sebelum dianggap rujukan BMP terverifikasi.
 - Timer simulasi 5 menit diuji dengan browser headless dengan memajukan waktu browser; sesi dikumpulkan otomatis dan hitungan laporan sesuai.
 - T11 diterima pemilik setelah pemeriksaan browser pada 2026-11-30.
@@ -26,6 +25,7 @@
 Buka index.html di browser. Kalau modul JavaScript diblokir browser, jalankan server lokal sederhana di folder proyek (misalnya python3 -m http.server) lalu buka alamat yang ditampilkan.
 
 ## Riwayat sesi (terbaru di atas)
+- 2026-11-30, Codex: Pemilik mengonfirmasi alur T12 telah diperiksa di laptop dan HP dan memuaskan; T12 ditandai selesai.
 - 2026-11-30, Codex: T12 sebagian diverifikasi di Chrome headless: latihan campuran 50/0/0 nilai 100, simulasi 5 menit timeout 0/0/50 nilai 0, riwayat dua sesi, ekspor/impor UI memulihkan dua sesi, viewport 390 px tanpa overflow horizontal, tidak ada error JS atau permintaan jaringan eksternal. Kontrol uji T2 dihapus. T12 masih menunggu alur penuh pada ponsel fisik.
 - 2026-11-30, Codex: Pemilik menyatakan T11 selesai dan pemeriksaan browser telah dilakukan. Seluruh perubahan T11 yang belum di-commit akan disimpan; pemeriksaan sintaks JS dan diff lolos. T12 berikutnya.
 - 2026-11-29, Codex: Tema referensi Liquid_Glass_Nav diadaptasi ke lensa nav berbasis pegas dengan huruf terdeformasi, kursor kaca desktop (SVG displacement bila didukung), serta permukaan kaca untuk kontrol/panel. Tanpa dependensi; sintaks JS dan diff lolos; menunggu evaluasi pemilik.
