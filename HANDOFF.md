@@ -3,13 +3,13 @@
 > Diperbarui agent di AWAL dan AKHIR setiap tugas. Sesi baru (alat, akun, atau model lain) mulai dari file ini. Jangan dihapus.
 
 ## Status
-- Tugas aktif: T14 - Transparansi latar logo
-- Terakhir selesai: T13 - Ikon logo aplikasi
-- Tugas berikutnya: Tidak ada setelah T14
+- Tugas aktif: Tidak ada
+- Terakhir selesai: T14 - Transparansi latar logo
+- Tugas berikutnya: Tidak ada
 
 ## Sedang dikerjakan (diisi di awal tugas)
-- Tugas: T14 - Transparansi latar logo
-- Rencana singkat: `logo.png` dan `logo-icon.png` kini transparan di luar bentuk; highlight internal tetap. Latar terang/gelap dan Chrome lokal lolos; commit, deploy, dan periksa live.
+- Tugas: T14 - Transparansi latar logo selesai
+- Rencana singkat: Latar luar transparan, highlight terjaga; Chrome lokal/live dan workflow Pages lolos.
 - File yang akan disentuh: logo.png, logo-icon.png, css/gaya.css, TASKS.md, HANDOFF.md.
 
 ## Keputusan yang sudah diambil
@@ -30,7 +30,7 @@
 Buka index.html di browser. Kalau modul JavaScript diblokir browser, jalankan server lokal sederhana di folder proyek (misalnya python3 -m http.server) lalu buka alamat yang ditampilkan.
 
 ## Riwayat sesi (terbaru di atas)
-- 2026-11-30, Codex: T14 diterapkan secara lokal. Latar putih tersambung di tepi dihapus dengan flood-fill, highlight internal dijaga; preview terang/gelap dan Chrome lokal lolos tanpa error. Menunggu deploy Pages.
+- 2026-11-30, Codex: T14 selesai. PNG transparan diperiksa pada latar terang/gelap; Chrome lokal/live memuat ikon tanpa error dan computed background header transparan. Workflow 46332970716 sukses, halaman dan aset merespons HTTP 200.
 - 2026-11-30, Codex: Memulai T14 setelah pemilik meminta latar putih logo diganti transparan. Uji crop awal menunjukkan halo putih tipis, sehingga ambang pembuangan latar luar diperketat sambil mempertahankan highlight internal.
 - 2026-11-30, Codex: T13 selesai. Logo tampil di header dan favicon pada Chrome lokal dan Pages; workflow 46332012815 sukses; halaman dan aset logo merespons HTTP 200.
 - 2026-11-30, Codex: Pemilik menaruh `logo.png` di root. Dibuat crop persegi `logo-icon.png` agar simbol tidak mengecil karena margin putih; referensi tab/header dan workflow Pages diarahkan ke aset tersebut.
