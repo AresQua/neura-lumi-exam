@@ -22,12 +22,13 @@
 - Topik dan rujukan soal T3 bersifat perkiraan dan perlu ditinjau pemilik sebelum dianggap rujukan BMP terverifikasi.
 - Timer simulasi 5 menit diuji dengan browser headless dengan memajukan waktu browser; sesi dikumpulkan otomatis dan hitungan laporan sesuai.
 - T11 diterima pemilik setelah pemeriksaan browser pada 2026-11-30.
-- Deploy pertama ditolak karena environment github-pages hanya mengizinkan main; branch master ditambahkan sambil mempertahankan izin main. Deploy berikutnya sukses dan situs serta js/app.js merespons HTTP 200.
+- Deploy pertama ditolak karena environment github-pages hanya mengizinkan main; branch master ditambahkan sambil mempertahankan izin main. Run berikutnya menemukan race artifact pada workflow satu-job; upload dan deploy dipisah, dan run terbaru sukses dengan situs merespons HTTP 200.
 
 ## Cara menjalankan dan mengetes
 Buka index.html di browser. Kalau modul JavaScript diblokir browser, jalankan server lokal sederhana di folder proyek (misalnya python3 -m http.server) lalu buka alamat yang ditampilkan.
 
 ## Riwayat sesi (terbaru di atas)
+- 2026-11-30, Codex: Pemilik menunjukkan pengaturan Pages sudah benar. Anotasi kegagalan kedua menunjukkan race saat artifact dicari segera setelah upload; workflow diperbarui ke action Pages terbaru dan job build/deploy dipisah. Run 46329367860 sukses, URL live merespons HTTP 200.
 - 2026-11-30, Codex: Anotasi workflow menunjukkan branch master ditolak oleh proteksi environment github-pages (bukan pengaturan Pages). Izin master ditambahkan; workflow berhasil dan situs https://aresqua.github.io/neura-lumi-exam/ beserta js/app.js merespons HTTP 200.
 - 2026-11-30, Codex: Branch master berhasil di-push ke repository AresQua/neura-lumi-exam. Workflow berjalan tetapi Pages belum diaktifkan (API 404); menunggu pemilik memilih GitHub Actions sebagai sumber, kemudian workflow akan dijalankan ulang.
 - 2026-11-30, Codex: Pemilik mengonfirmasi alur T12 telah diperiksa di laptop dan HP dan memuaskan; T12 ditandai selesai.
