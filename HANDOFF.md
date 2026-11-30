@@ -3,14 +3,14 @@
 > Diperbarui agent di AWAL dan AKHIR setiap tugas. Sesi baru (alat, akun, atau model lain) mulai dari file ini. Jangan dihapus.
 
 ## Status
-- Tugas aktif: Tidak ada
+- Tugas aktif: T13 - Ikon logo aplikasi
 - Terakhir selesai: T12 - Uji akhir
-- Tugas berikutnya: Tidak ada
+- Tugas berikutnya: Tidak ada setelah T13
 
 ## Sedang dikerjakan (diisi di awal tugas)
-- Tugas: Publikasi GitHub Pages selesai
-- Rencana singkat: Branch master sudah di-push, aturan environment diperbarui agar menerima master, dan situs live sudah diverifikasi.
-- File yang disentuh: .github/workflows/deploy-pages.yml, HANDOFF.md.
+- Tugas: T13 - Ikon logo aplikasi
+- Rencana singkat: Tambahkan favicon dan logo header dari `logo.png`; sesuaikan workflow agar aset root ikut disertakan. Berkas gambar logo belum ada di folder proyek.
+- File yang akan disentuh: index.html, css/gaya.css, js/app.js, .github/workflows/deploy-pages.yml, TASKS.md, HANDOFF.md; `logo.png` menunggu pemilik menambahkannya.
 
 ## Keputusan yang sudah diambil
 - Data BMP dan tautan Pustaka UT diisi persis dari daftar yang diberikan pemilik pada 2026-11-29. Kode MK dan kode BMP tetap menjadi kolom terpisah.
@@ -28,6 +28,7 @@
 Buka index.html di browser. Kalau modul JavaScript diblokir browser, jalankan server lokal sederhana di folder proyek (misalnya python3 -m http.server) lalu buka alamat yang ditampilkan.
 
 ## Riwayat sesi (terbaru di atas)
+- 2026-11-30, Codex: Pemilik ingin menambahkan ikon logo yang dilampirkan dengan nama `logo.png`; memulai T13. Belum ada berkas `logo.png` di root proyek.
 - 2026-11-30, Codex: Pemilik menunjukkan pengaturan Pages sudah benar. Anotasi kegagalan kedua menunjukkan race saat artifact dicari segera setelah upload; workflow diperbarui ke action Pages terbaru dan job build/deploy dipisah. Run 46329367860 sukses, URL live merespons HTTP 200.
 - 2026-11-30, Codex: Anotasi workflow menunjukkan branch master ditolak oleh proteksi environment github-pages (bukan pengaturan Pages). Izin master ditambahkan; workflow berhasil dan situs https://aresqua.github.io/neura-lumi-exam/ beserta js/app.js merespons HTTP 200.
 - 2026-11-30, Codex: Branch master berhasil di-push ke repository AresQua/neura-lumi-exam. Workflow berjalan tetapi Pages belum diaktifkan (API 404); menunggu pemilik memilih GitHub Actions sebagai sumber, kemudian workflow akan dijalankan ulang.

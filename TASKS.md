@@ -49,3 +49,7 @@
 - [x] **T12: Uji akhir**
   - Hasil: Seluruh alur dijalankan dari awal sampai akhir di HP dan laptop, tombol uji dari T2 dihapus, dan dipastikan tidak ada error maupun permintaan jaringan selain tautan rujukan.
   - Cara cek: Ikuti alur utama di laptop lalu di HP: pilih Paket Campuran, mulai latihan dan selesaikan, mulai simulasi 5 menit dan biarkan waktu habis, buka Laporan keduanya, cek Riwayat, lalu ekspor dan impor. Semuanya berjalan tanpa error, jumlah benar, salah, dan kosong selalu berjumlah 50, dan skor sama dengan 2 kali jumlah benar.
+
+- [ ] **T13: Ikon logo aplikasi**
+  - Hasil: `logo.png` dipakai sebagai favicon dan ikon merek di header, lalu ikut diterbitkan GitHub Pages bila berkas tersedia di folder proyek.
+  - Cara cek: Letakkan `logo.png` di folder utama proyek. Buka halaman lokal dan situs GitHub Pages; logo tampil di tab browser dan header tanpa ikon gambar rusak.
