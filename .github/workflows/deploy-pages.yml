@@ -1,0 +1,43 @@
+name: Terbitkan Neura Lumi-Exam
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil berkas proyek
+        uses: actions/checkout@v6
+
+      - name: Siapkan GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Siapkan berkas aplikasi
+        run: |
+          mkdir -p site
+          cp index.html site/
+          cp -R css js data site/
+
+      - name: Unggah berkas situs
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+      - name: Terbitkan situs
+        id: deployment
+        uses: actions/deploy-pages@v4

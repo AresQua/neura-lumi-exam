@@ -3,28 +3,31 @@
 > Diperbarui agent di AWAL dan AKHIR setiap tugas. Sesi baru (alat, akun, atau model lain) mulai dari file ini. Jangan dihapus.
 
 ## Status
-- Tugas aktif: Tidak ada
+- Tugas aktif: Publikasi GitHub Pages (menunggu URL repository)
 - Terakhir selesai: T12 - Uji akhir
-- Tugas berikutnya: Publikasi GitHub Pages atas permintaan pemilik
+- Tugas berikutnya: Push repository dan verifikasi deployment setelah URL tersedia
 
 ## Sedang dikerjakan (diisi di awal tugas)
-- Tugas: T12 - Uji akhir selesai
-- Rencana singkat: Tidak ada. Pemilik telah mengonfirmasi pemeriksaan pada laptop dan HP memuaskan.
-- File yang disentuh: index.html, js/app.js, css/gaya.css, TASKS.md, HANDOFF.md.
+- Tugas: Publikasi GitHub Pages
+- Rencana singkat: Sediakan workflow Actions untuk menerbitkan berkas runtime; tunggu pemilik membuat repository kosong dan mengirim URL HTTPS agar dapat di-push.
+- File yang disentuh: .github/workflows/deploy-pages.yml, HANDOFF.md.
 
 ## Keputusan yang sudah diambil
 - Data BMP dan tautan Pustaka UT diisi persis dari daftar yang diberikan pemilik pada 2026-11-29. Kode MK dan kode BMP tetap menjadi kolom terpisah.
 - Penyimpanan menggunakan satu kunci localStorage berversi (`neura_lumi_exam_v1`) dan menyertakan penanda data contoh untuk pemeriksaan T2.
+- Workflow GitHub Pages hanya mengunggah index.html, css/, js/, dan data/; riwayat belajar tetap tersimpan lokal pada browser dan tidak tersinkron antarperangkat.
 
 ## Masalah terbuka dan bug yang diketahui
 - Topik dan rujukan soal T3 bersifat perkiraan dan perlu ditinjau pemilik sebelum dianggap rujukan BMP terverifikasi.
 - Timer simulasi 5 menit diuji dengan browser headless dengan memajukan waktu browser; sesi dikumpulkan otomatis dan hitungan laporan sesuai.
 - T11 diterima pemilik setelah pemeriksaan browser pada 2026-11-30.
+- Publikasi belum dapat dikirim: remote GitHub belum ada dan GitHub CLI tidak tersedia. Untuk GitHub Free, Pages memerlukan repository publik; setelah push, sumber Pages perlu memakai GitHub Actions.
 
 ## Cara menjalankan dan mengetes
 Buka index.html di browser. Kalau modul JavaScript diblokir browser, jalankan server lokal sederhana di folder proyek (misalnya python3 -m http.server) lalu buka alamat yang ditampilkan.
 
 ## Riwayat sesi (terbaru di atas)
+- 2026-11-30, Codex: Workflow GitHub Pages disiapkan dan hanya mengunggah berkas aplikasi. Menunggu pemilik membuat repository GitHub publik kosong dan mengirim URL remote; setelah itu push dan verifikasi deployment.
 - 2026-11-30, Codex: Pemilik mengonfirmasi alur T12 telah diperiksa di laptop dan HP dan memuaskan; T12 ditandai selesai.
 - 2026-11-30, Codex: T12 sebagian diverifikasi di Chrome headless: latihan campuran 50/0/0 nilai 100, simulasi 5 menit timeout 0/0/50 nilai 0, riwayat dua sesi, ekspor/impor UI memulihkan dua sesi, viewport 390 px tanpa overflow horizontal, tidak ada error JS atau permintaan jaringan eksternal. Kontrol uji T2 dihapus. T12 masih menunggu alur penuh pada ponsel fisik.
 - 2026-11-30, Codex: Pemilik menyatakan T11 selesai dan pemeriksaan browser telah dilakukan. Seluruh perubahan T11 yang belum di-commit akan disimpan; pemeriksaan sintaks JS dan diff lolos. T12 berikutnya.
