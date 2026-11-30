@@ -3,13 +3,13 @@
 > Diperbarui agent di AWAL dan AKHIR setiap tugas. Sesi baru (alat, akun, atau model lain) mulai dari file ini. Jangan dihapus.
 
 ## Status
-- Tugas aktif: T13 - Ikon logo aplikasi
-- Terakhir selesai: T12 - Uji akhir
-- Tugas berikutnya: Tidak ada setelah T13
+- Tugas aktif: Tidak ada
+- Terakhir selesai: T13 - Ikon logo aplikasi
+- Tugas berikutnya: Tidak ada
 
 ## Sedang dikerjakan (diisi di awal tugas)
-- Tugas: T13 - Ikon logo aplikasi
-- Rencana singkat: `logo.png` sudah tersedia. Versi crop persegi disiapkan untuk favicon/header; uji, tandai tugas selesai, lalu push dan verifikasi Pages.
+- Tugas: T13 - Ikon logo aplikasi selesai
+- Rencana singkat: `logo.png` dan crop `logo-icon.png` tampil di lokal dan Pages; workflow sukses, T13 ditandai selesai.
 - File yang disentuh: index.html, css/gaya.css, js/app.js, .github/workflows/deploy-pages.yml, TASKS.md, HANDOFF.md, logo.png, logo-icon.png.
 
 ## Keputusan yang sudah diambil
@@ -24,12 +24,12 @@
 - Timer simulasi 5 menit diuji dengan browser headless dengan memajukan waktu browser; sesi dikumpulkan otomatis dan hitungan laporan sesuai.
 - T11 diterima pemilik setelah pemeriksaan browser pada 2026-11-30.
 - Deploy pertama ditolak karena environment github-pages hanya mengizinkan main; branch master ditambahkan sambil mempertahankan izin main. Run berikutnya menemukan race artifact pada workflow satu-job; upload dan deploy dipisah, dan run terbaru sukses dengan situs merespons HTTP 200.
-- T13 sedang diuji setelah pemilik menambahkan `logo.png`; perlu verifikasi browser lokal dan deploy Pages.
 
 ## Cara menjalankan dan mengetes
 Buka index.html di browser. Kalau modul JavaScript diblokir browser, jalankan server lokal sederhana di folder proyek (misalnya python3 -m http.server) lalu buka alamat yang ditampilkan.
 
 ## Riwayat sesi (terbaru di atas)
+- 2026-11-30, Codex: T13 selesai. Logo tampil di header dan favicon pada Chrome lokal dan Pages; workflow 46332012815 sukses; halaman dan aset logo merespons HTTP 200.
 - 2026-11-30, Codex: Pemilik menaruh `logo.png` di root. Dibuat crop persegi `logo-icon.png` agar simbol tidak mengecil karena margin putih; referensi tab/header dan workflow Pages diarahkan ke aset tersebut.
 - 2026-11-30, Codex: Referensi `logo.png` disiapkan sebagai favicon dan ikon header dengan fallback N; workflow Pages akan menyalin file bila tersedia. Sintaks JS dan diff lolos; menunggu gambar logo di folder utama untuk uji visual dan deploy.
 - 2026-11-30, Codex: Pemilik ingin menambahkan ikon logo yang dilampirkan dengan nama `logo.png`; memulai T13. Belum ada berkas `logo.png` di root proyek.
