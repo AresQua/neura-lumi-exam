@@ -3,14 +3,14 @@
 > Diperbarui agent di AWAL dan AKHIR setiap tugas. Sesi baru (alat, akun, atau model lain) mulai dari file ini. Jangan dihapus.
 
 ## Status
-- Tugas aktif: Tidak ada
+- Tugas aktif: T14 - Transparansi latar logo
 - Terakhir selesai: T13 - Ikon logo aplikasi
-- Tugas berikutnya: Tidak ada
+- Tugas berikutnya: Tidak ada setelah T14
 
 ## Sedang dikerjakan (diisi di awal tugas)
-- Tugas: T13 - Ikon logo aplikasi selesai
-- Rencana singkat: `logo.png` dan crop `logo-icon.png` tampil di lokal dan Pages; workflow sukses, T13 ditandai selesai.
-- File yang disentuh: index.html, css/gaya.css, js/app.js, .github/workflows/deploy-pages.yml, TASKS.md, HANDOFF.md, logo.png, logo-icon.png.
+- Tugas: T14 - Transparansi latar logo
+- Rencana singkat: Hilangkan latar putih yang tersambung ke tepi gambar dengan mempertahankan kilau putih yang tertutup di dalam bentuk; buat ulang ikon crop, periksa di latar gelap/terang, lalu deploy.
+- File yang akan disentuh: logo.png, logo-icon.png, css/gaya.css, TASKS.md, HANDOFF.md.
 
 ## Keputusan yang sudah diambil
 - Data BMP dan tautan Pustaka UT diisi persis dari daftar yang diberikan pemilik pada 2026-11-29. Kode MK dan kode BMP tetap menjadi kolom terpisah.
@@ -18,6 +18,7 @@
 - Workflow GitHub Pages hanya mengunggah index.html, css/, js/, dan data/; riwayat belajar tetap tersimpan lokal pada browser dan tidak tersinkron antarperangkat.
 - Repository: https://github.com/AresQua/neura-lumi-exam. Situs live: https://aresqua.github.io/neura-lumi-exam/.
 - `logo.png` adalah sumber asli; `logo-icon.png` adalah crop 512 × 512 untuk tab, header, dan ikon layar utama. Huruf N tetap menjadi fallback bila gambar tak dapat dimuat.
+- T14 akan membuat alpha transparan hanya untuk latar putih di tepi luar; sorotan putih di dalam lambang dipertahankan.
 
 ## Masalah terbuka dan bug yang diketahui
 - Topik dan rujukan soal T3 bersifat perkiraan dan perlu ditinjau pemilik sebelum dianggap rujukan BMP terverifikasi.
@@ -29,6 +30,7 @@
 Buka index.html di browser. Kalau modul JavaScript diblokir browser, jalankan server lokal sederhana di folder proyek (misalnya python3 -m http.server) lalu buka alamat yang ditampilkan.
 
 ## Riwayat sesi (terbaru di atas)
+- 2026-11-30, Codex: Memulai T14 setelah pemilik meminta latar putih logo diganti transparan. Uji crop awal menunjukkan halo putih tipis, sehingga ambang pembuangan latar luar diperketat sambil mempertahankan highlight internal.
 - 2026-11-30, Codex: T13 selesai. Logo tampil di header dan favicon pada Chrome lokal dan Pages; workflow 46332012815 sukses; halaman dan aset logo merespons HTTP 200.
 - 2026-11-30, Codex: Pemilik menaruh `logo.png` di root. Dibuat crop persegi `logo-icon.png` agar simbol tidak mengecil karena margin putih; referensi tab/header dan workflow Pages diarahkan ke aset tersebut.
 - 2026-11-30, Codex: Referensi `logo.png` disiapkan sebagai favicon dan ikon header dengan fallback N; workflow Pages akan menyalin file bila tersedia. Sintaks JS dan diff lolos; menunggu gambar logo di folder utama untuk uji visual dan deploy.
