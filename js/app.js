@@ -728,29 +728,6 @@
     total.textContent = String(window.MATA_KULIAH.reduce((jumlah, mk) => jumlah + mk.sks, 0));
   }
 
-  function aturTombolContoh() {
-    const status = document.getElementById("status-data");
-    const tombolSimpan = document.getElementById("simpan-contoh");
-    const tombolHapus = document.getElementById("hapus-contoh");
-    if (!status || !penyimpanan) return;
-    function perbaruiStatus() {
-      try {
-        status.textContent = penyimpanan.bacaSemua().contoh_tersimpan
-          ? "Data contoh tersimpan."
-          : "Belum ada data contoh tersimpan.";
-      } catch (galat) { status.textContent = galat.message; }
-    }
-    tombolSimpan.addEventListener("click", () => {
-      try { penyimpanan.simpanContoh(); perbaruiStatus(); notif.tampil("Data contoh disimpan.", "ok"); }
-      catch (galat) { lapor(status, galat.message); }
-    });
-    tombolHapus.addEventListener("click", () => {
-      try { penyimpanan.hapusContoh(); perbaruiStatus(); notif.tampil("Data contoh dihapus.", "info"); }
-      catch (galat) { lapor(status, galat.message); }
-    });
-    perbaruiStatus();
-  }
-
   function aturCadangan() {
     const status = document.getElementById("status-cadangan");
     const inputBerkas = document.getElementById("berkas-cadangan");
@@ -1394,7 +1371,6 @@
   buatBolaPilihan(document.getElementById("pilihan-mata-kuliah"));
   buatBolaPilihan(document.querySelector(".mode-picker"));
   document.querySelectorAll("select").forEach(buatPilihanKustom);
-  aturTombolContoh();
   aturCadangan();
   tampilkanStatusBank();
   tampilkanHalaman();

@@ -17,15 +17,16 @@
 - Penyimpanan menggunakan satu kunci localStorage berversi (`neura_lumi_exam_v1`) dan menyertakan penanda data contoh untuk pemeriksaan T2.
 
 ## Masalah terbuka dan bug yang diketahui
-- Tampilan belum diklik langsung di browser pada sesi ini; pemeriksaan yang dilakukan mencakup sintaks JavaScript dan kebersihan diff.
+- T12: alur lengkap dijalankan di Chrome headless pada viewport desktop. Viewport ponsel 390 px diperiksa untuk overflow horizontal, tetapi seluruh alur belum dijalankan pada ponsel fisik.
 - Topik dan rujukan soal T3 bersifat perkiraan dan perlu ditinjau pemilik sebelum dianggap rujukan BMP terverifikasi.
-- Timer T7 belum diuji dengan klik langsung dan menunggu habis di browser; lingkungan ini tidak menyediakan DOM/browser otomatis.
+- Timer simulasi 5 menit diuji dengan browser headless dengan memajukan waktu browser; sesi dikumpulkan otomatis dan hitungan laporan sesuai.
 - T11 diterima pemilik setelah pemeriksaan browser pada 2026-11-30.
 
 ## Cara menjalankan dan mengetes
 Buka index.html di browser. Kalau modul JavaScript diblokir browser, jalankan server lokal sederhana di folder proyek (misalnya python3 -m http.server) lalu buka alamat yang ditampilkan.
 
 ## Riwayat sesi (terbaru di atas)
+- 2026-11-30, Codex: T12 sebagian diverifikasi di Chrome headless: latihan campuran 50/0/0 nilai 100, simulasi 5 menit timeout 0/0/50 nilai 0, riwayat dua sesi, ekspor/impor UI memulihkan dua sesi, viewport 390 px tanpa overflow horizontal, tidak ada error JS atau permintaan jaringan eksternal. Kontrol uji T2 dihapus. T12 masih menunggu alur penuh pada ponsel fisik.
 - 2026-11-30, Codex: Pemilik menyatakan T11 selesai dan pemeriksaan browser telah dilakukan. Seluruh perubahan T11 yang belum di-commit akan disimpan; pemeriksaan sintaks JS dan diff lolos. T12 berikutnya.
 - 2026-11-29, Codex: Tema referensi Liquid_Glass_Nav diadaptasi ke lensa nav berbasis pegas dengan huruf terdeformasi, kursor kaca desktop (SVG displacement bila didukung), serta permukaan kaca untuk kontrol/panel. Tanpa dependensi; sintaks JS dan diff lolos; menunggu evaluasi pemilik.
 - 2026-11-29, Codex: Slider T11 kini lensa DOM yang bergerak dari koordinat nyata tab sumber ke tujuan, menjadi bulat di pusat lintasan, lalu melebar kembali. Mendukung resize, navigasi cepat, dan reduce motion. Sintaks JS dan diff lolos; menunggu evaluasi visual pemilik.

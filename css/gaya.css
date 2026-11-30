@@ -139,8 +139,8 @@ h2, h3 { letter-spacing: -.025em; }
 .running-banner .eyebrow { margin-bottom: 6px; }
 .empty-card { max-width: 650px; margin-top: 40px; padding: clamp(24px, 5vw, 40px); }
 .session-builder.builder-disabled { opacity: .5; pointer-events: none; }
-.section-heading h2, .panel-heading h2, .test-panel h2 { margin: 0; font-size: clamp(22px, 4vw, 28px); }
-.panel-heading .eyebrow, .test-panel .eyebrow { margin-bottom: 8px; }
+.section-heading h2, .panel-heading h2 { margin: 0; font-size: clamp(22px, 4vw, 28px); }
+.panel-heading .eyebrow { margin-bottom: 8px; }
 
 /* ---------- Item kaca (tanpa blur) ---------- */
 .button, .course-card, .choice-card, .answer-option, .map-number, .timer-display,
@@ -277,7 +277,6 @@ th, td { padding: 12px 14px; border-bottom: 1px solid var(--track); white-space:
 thead th { color: var(--muted); font-size: 12px; font-weight: 600; }
 tbody td:first-child, tbody td:nth-child(4), tfoot th { font-weight: 650; }
 tfoot th, tfoot td { border-bottom: 0; padding-top: 15px; }
-.test-panel { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 18px; }
 .storage-status { margin: 0; color: var(--muted); font-size: 14px; }
 .bank-status { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 18px; }
 .bank-status p { margin: 0; padding: 13px 15px; border-radius: 16px; color: var(--muted); font-size: 13px; line-height: 1.5; }
@@ -372,7 +371,6 @@ tfoot th, tfoot td { border-bottom: 0; padding-top: 15px; }
   .report-filters input, .report-filters select { min-width: 0; width: 100%; }
   .history-card { grid-template-columns: 1fr; padding: 18px; }
   .history-card-actions { flex-wrap: wrap; }
-  .test-panel { grid-template-columns: 1fr; }
   .button-row { flex-wrap: wrap; }
   .site-footer { flex-direction: column; gap: 6px; }
   input, select, textarea { font-size: 16px !important; }
