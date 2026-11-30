@@ -84,7 +84,9 @@ main { flex: 1; padding: calc(116px + var(--safe-top)) 0 72px; }
   box-shadow: 0 12px 36px var(--shadow), inset 0 1px 0 var(--hi);
 }
 .brand { display: inline-flex; align-items: center; gap: 10px; padding: 5px 18px 5px 5px; text-decoration: none; font-size: 15px; font-weight: 650; letter-spacing: -.02em; white-space: nowrap; }
-.brand-mark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 50%; background: var(--text); color: var(--on-text); font-size: 15px; font-weight: 700; }
+.brand-mark { position: relative; display: grid; width: 34px; height: 34px; place-items: center; overflow: hidden; border-radius: 50%; background: var(--text); color: var(--on-text); font-size: 15px; font-weight: 700; }
+.brand-mark.has-logo { background: #fff; color: transparent; }
+.brand-logo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.65); }
 .main-nav { padding: 5px; max-width: calc(100vw - 24px); }
 .main-nav:has(.nav-tab:focus-visible) { outline: 2px solid var(--text); outline-offset: 3px; }
 .nav-track { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; touch-action: pan-y; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }

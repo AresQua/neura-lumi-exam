@@ -23,6 +23,22 @@
   const kurangiGerak = window.matchMedia("(prefers-reduced-motion: reduce)");
   const jepit = (nilai, min, maks) => Math.max(min, Math.min(maks, nilai));
 
+  /* Pakai huruf N sebagai cadangan sampai logo.png tersedia. */
+  function siapkanLogo() {
+    const wadah = document.querySelector(".brand-mark");
+    const logo = document.getElementById("logo-header");
+    const cadangan = document.getElementById("logo-fallback");
+    if (!wadah || !logo || !cadangan) return;
+    const tampilkanLogo = () => {
+      if (!logo.naturalWidth) return;
+      logo.hidden = false;
+      cadangan.hidden = true;
+      wadah.classList.add("has-logo");
+    };
+    logo.addEventListener("load", tampilkanLogo, { once: true });
+    if (logo.complete) tampilkanLogo();
+  }
+
   /* ---------- Nav bola cair ---------- */
   function buatNavCair() {
     const jalur = document.getElementById("nav-track");
@@ -1374,5 +1390,6 @@
   aturCadangan();
   tampilkanStatusBank();
   tampilkanHalaman();
+  siapkanLogo();
   siapkanKursorKaca();
 })();

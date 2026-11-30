@@ -3,13 +3,13 @@
 > Diperbarui agent di AWAL dan AKHIR setiap tugas. Sesi baru (alat, akun, atau model lain) mulai dari file ini. Jangan dihapus.
 
 ## Status
-- Tugas aktif: T13 - Ikon logo aplikasi
+- Tugas aktif: T13 - Ikon logo aplikasi (menunggu logo.png)
 - Terakhir selesai: T12 - Uji akhir
 - Tugas berikutnya: Tidak ada setelah T13
 
 ## Sedang dikerjakan (diisi di awal tugas)
 - Tugas: T13 - Ikon logo aplikasi
-- Rencana singkat: Tambahkan favicon dan logo header dari `logo.png`; sesuaikan workflow agar aset root ikut disertakan. Berkas gambar logo belum ada di folder proyek.
+- Rencana singkat: Referensi favicon/header dan workflow sudah siap. Tunggu pemilik menaruh gambar bernama `logo.png` di folder utama, lalu verifikasi gambar dan terbitkan.
 - File yang akan disentuh: index.html, css/gaya.css, js/app.js, .github/workflows/deploy-pages.yml, TASKS.md, HANDOFF.md; `logo.png` menunggu pemilik menambahkannya.
 
 ## Keputusan yang sudah diambil
@@ -17,17 +17,20 @@
 - Penyimpanan menggunakan satu kunci localStorage berversi (`neura_lumi_exam_v1`) dan menyertakan penanda data contoh untuk pemeriksaan T2.
 - Workflow GitHub Pages hanya mengunggah index.html, css/, js/, dan data/; riwayat belajar tetap tersimpan lokal pada browser dan tidak tersinkron antarperangkat.
 - Repository: https://github.com/AresQua/neura-lumi-exam. Situs live: https://aresqua.github.io/neura-lumi-exam/.
+- Header memakai huruf N sebagai cadangan sampai `logo.png` tersedia; workflow menyalin logo root secara opsional agar build tetap berjalan sebelum aset ditambahkan.
 
 ## Masalah terbuka dan bug yang diketahui
 - Topik dan rujukan soal T3 bersifat perkiraan dan perlu ditinjau pemilik sebelum dianggap rujukan BMP terverifikasi.
 - Timer simulasi 5 menit diuji dengan browser headless dengan memajukan waktu browser; sesi dikumpulkan otomatis dan hitungan laporan sesuai.
 - T11 diterima pemilik setelah pemeriksaan browser pada 2026-11-30.
 - Deploy pertama ditolak karena environment github-pages hanya mengizinkan main; branch master ditambahkan sambil mempertahankan izin main. Run berikutnya menemukan race artifact pada workflow satu-job; upload dan deploy dipisah, dan run terbaru sukses dengan situs merespons HTTP 200.
+- T13 belum selesai karena `logo.png` belum ada di folder proyek; favicon dan logo header belum dapat diverifikasi dengan gambar sebenarnya.
 
 ## Cara menjalankan dan mengetes
 Buka index.html di browser. Kalau modul JavaScript diblokir browser, jalankan server lokal sederhana di folder proyek (misalnya python3 -m http.server) lalu buka alamat yang ditampilkan.
 
 ## Riwayat sesi (terbaru di atas)
+- 2026-11-30, Codex: Referensi `logo.png` disiapkan sebagai favicon dan ikon header dengan fallback N; workflow Pages akan menyalin file bila tersedia. Sintaks JS dan diff lolos; menunggu gambar logo di folder utama untuk uji visual dan deploy.
 - 2026-11-30, Codex: Pemilik ingin menambahkan ikon logo yang dilampirkan dengan nama `logo.png`; memulai T13. Belum ada berkas `logo.png` di root proyek.
 - 2026-11-30, Codex: Pemilik menunjukkan pengaturan Pages sudah benar. Anotasi kegagalan kedua menunjukkan race saat artifact dicari segera setelah upload; workflow diperbarui ke action Pages terbaru dan job build/deploy dipisah. Run 46329367860 sukses, URL live merespons HTTP 200.
 - 2026-11-30, Codex: Anotasi workflow menunjukkan branch master ditolak oleh proteksi environment github-pages (bukan pengaturan Pages). Izin master ditambahkan; workflow berhasil dan situs https://aresqua.github.io/neura-lumi-exam/ beserta js/app.js merespons HTTP 200.

@@ -30,6 +30,7 @@ jobs:
           mkdir -p site
           cp index.html site/
           cp -R css js data site/
+          if [ -f logo.png ]; then cp logo.png site/; fi
 
       - name: Unggah berkas situs
         uses: actions/upload-pages-artifact@v5
