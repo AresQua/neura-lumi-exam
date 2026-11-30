@@ -3,13 +3,13 @@
 > Diperbarui agent di AWAL dan AKHIR setiap tugas. Sesi baru (alat, akun, atau model lain) mulai dari file ini. Jangan dihapus.
 
 ## Status
-- Tugas aktif: Publikasi GitHub Pages (menunggu URL repository)
+- Tugas aktif: Publikasi GitHub Pages (menunggu sumber Pages diaktifkan)
 - Terakhir selesai: T12 - Uji akhir
-- Tugas berikutnya: Push repository dan verifikasi deployment setelah URL tersedia
+- Tugas berikutnya: Aktifkan GitHub Actions sebagai sumber Pages, jalankan ulang workflow, verifikasi URL situs
 
 ## Sedang dikerjakan (diisi di awal tugas)
 - Tugas: Publikasi GitHub Pages
-- Rencana singkat: Sediakan workflow Actions untuk menerbitkan berkas runtime; tunggu pemilik membuat repository kosong dan mengirim URL HTTPS agar dapat di-push.
+- Rencana singkat: Push sudah berhasil ke origin/master; workflow pertama gagal sebelum deploy karena GitHub Pages belum terkonfigurasi. Tunggu pemilik memilih GitHub Actions sebagai sumber Pages lalu jalankan ulang workflow.
 - File yang disentuh: .github/workflows/deploy-pages.yml, HANDOFF.md.
 
 ## Keputusan yang sudah diambil
@@ -21,13 +21,13 @@
 - Topik dan rujukan soal T3 bersifat perkiraan dan perlu ditinjau pemilik sebelum dianggap rujukan BMP terverifikasi.
 - Timer simulasi 5 menit diuji dengan browser headless dengan memajukan waktu browser; sesi dikumpulkan otomatis dan hitungan laporan sesuai.
 - T11 diterima pemilik setelah pemeriksaan browser pada 2026-11-30.
-- Publikasi belum dapat dikirim: remote GitHub belum ada dan GitHub CLI tidak tersedia. Untuk GitHub Free, Pages memerlukan repository publik; setelah push, sumber Pages perlu memakai GitHub Actions.
+- Branch master sudah di-push ke https://github.com/AresQua/neura-lumi-exam.git. Workflow terpicu tetapi job berhenti sebelum langkah-langkah deploy; endpoint Pages masih 404, sehingga sumber Pages perlu diaktifkan dari Settings > Pages > Build and deployment > Source: GitHub Actions. GitHub CLI tidak tersedia di lingkungan ini.
 
 ## Cara menjalankan dan mengetes
 Buka index.html di browser. Kalau modul JavaScript diblokir browser, jalankan server lokal sederhana di folder proyek (misalnya python3 -m http.server) lalu buka alamat yang ditampilkan.
 
 ## Riwayat sesi (terbaru di atas)
-- 2026-11-30, Codex: Workflow GitHub Pages disiapkan dan hanya mengunggah berkas aplikasi. Menunggu pemilik membuat repository GitHub publik kosong dan mengirim URL remote; setelah itu push dan verifikasi deployment.
+- 2026-11-30, Codex: Branch master berhasil di-push ke repository AresQua/neura-lumi-exam. Workflow berjalan tetapi Pages belum diaktifkan (API 404); menunggu pemilik memilih GitHub Actions sebagai sumber, kemudian workflow akan dijalankan ulang.
 - 2026-11-30, Codex: Pemilik mengonfirmasi alur T12 telah diperiksa di laptop dan HP dan memuaskan; T12 ditandai selesai.
 - 2026-11-30, Codex: T12 sebagian diverifikasi di Chrome headless: latihan campuran 50/0/0 nilai 100, simulasi 5 menit timeout 0/0/50 nilai 0, riwayat dua sesi, ekspor/impor UI memulihkan dua sesi, viewport 390 px tanpa overflow horizontal, tidak ada error JS atau permintaan jaringan eksternal. Kontrol uji T2 dihapus. T12 masih menunggu alur penuh pada ponsel fisik.
 - 2026-11-30, Codex: Pemilik menyatakan T11 selesai dan pemeriksaan browser telah dilakukan. Seluruh perubahan T11 yang belum di-commit akan disimpan; pemeriksaan sintaks JS dan diff lolos. T12 berikutnya.
