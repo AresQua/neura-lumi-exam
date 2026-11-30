@@ -3,33 +3,34 @@
 > Diperbarui agent di AWAL dan AKHIR setiap tugas. Sesi baru (alat, akun, atau model lain) mulai dari file ini. Jangan dihapus.
 
 ## Status
-- Tugas aktif: T13 - Ikon logo aplikasi (menunggu logo.png)
+- Tugas aktif: T13 - Ikon logo aplikasi
 - Terakhir selesai: T12 - Uji akhir
 - Tugas berikutnya: Tidak ada setelah T13
 
 ## Sedang dikerjakan (diisi di awal tugas)
 - Tugas: T13 - Ikon logo aplikasi
-- Rencana singkat: Referensi favicon/header dan workflow sudah siap. Tunggu pemilik menaruh gambar bernama `logo.png` di folder utama, lalu verifikasi gambar dan terbitkan.
-- File yang akan disentuh: index.html, css/gaya.css, js/app.js, .github/workflows/deploy-pages.yml, TASKS.md, HANDOFF.md; `logo.png` menunggu pemilik menambahkannya.
+- Rencana singkat: `logo.png` sudah tersedia. Versi crop persegi disiapkan untuk favicon/header; uji, tandai tugas selesai, lalu push dan verifikasi Pages.
+- File yang disentuh: index.html, css/gaya.css, js/app.js, .github/workflows/deploy-pages.yml, TASKS.md, HANDOFF.md, logo.png, logo-icon.png.
 
 ## Keputusan yang sudah diambil
 - Data BMP dan tautan Pustaka UT diisi persis dari daftar yang diberikan pemilik pada 2026-11-29. Kode MK dan kode BMP tetap menjadi kolom terpisah.
 - Penyimpanan menggunakan satu kunci localStorage berversi (`neura_lumi_exam_v1`) dan menyertakan penanda data contoh untuk pemeriksaan T2.
 - Workflow GitHub Pages hanya mengunggah index.html, css/, js/, dan data/; riwayat belajar tetap tersimpan lokal pada browser dan tidak tersinkron antarperangkat.
 - Repository: https://github.com/AresQua/neura-lumi-exam. Situs live: https://aresqua.github.io/neura-lumi-exam/.
-- Header memakai huruf N sebagai cadangan sampai `logo.png` tersedia; workflow menyalin logo root secara opsional agar build tetap berjalan sebelum aset ditambahkan.
+- `logo.png` adalah sumber asli; `logo-icon.png` adalah crop 512 × 512 untuk tab, header, dan ikon layar utama. Huruf N tetap menjadi fallback bila gambar tak dapat dimuat.
 
 ## Masalah terbuka dan bug yang diketahui
 - Topik dan rujukan soal T3 bersifat perkiraan dan perlu ditinjau pemilik sebelum dianggap rujukan BMP terverifikasi.
 - Timer simulasi 5 menit diuji dengan browser headless dengan memajukan waktu browser; sesi dikumpulkan otomatis dan hitungan laporan sesuai.
 - T11 diterima pemilik setelah pemeriksaan browser pada 2026-11-30.
 - Deploy pertama ditolak karena environment github-pages hanya mengizinkan main; branch master ditambahkan sambil mempertahankan izin main. Run berikutnya menemukan race artifact pada workflow satu-job; upload dan deploy dipisah, dan run terbaru sukses dengan situs merespons HTTP 200.
-- T13 belum selesai karena `logo.png` belum ada di folder proyek; favicon dan logo header belum dapat diverifikasi dengan gambar sebenarnya.
+- T13 sedang diuji setelah pemilik menambahkan `logo.png`; perlu verifikasi browser lokal dan deploy Pages.
 
 ## Cara menjalankan dan mengetes
 Buka index.html di browser. Kalau modul JavaScript diblokir browser, jalankan server lokal sederhana di folder proyek (misalnya python3 -m http.server) lalu buka alamat yang ditampilkan.
 
 ## Riwayat sesi (terbaru di atas)
+- 2026-11-30, Codex: Pemilik menaruh `logo.png` di root. Dibuat crop persegi `logo-icon.png` agar simbol tidak mengecil karena margin putih; referensi tab/header dan workflow Pages diarahkan ke aset tersebut.
 - 2026-11-30, Codex: Referensi `logo.png` disiapkan sebagai favicon dan ikon header dengan fallback N; workflow Pages akan menyalin file bila tersedia. Sintaks JS dan diff lolos; menunggu gambar logo di folder utama untuk uji visual dan deploy.
 - 2026-11-30, Codex: Pemilik ingin menambahkan ikon logo yang dilampirkan dengan nama `logo.png`; memulai T13. Belum ada berkas `logo.png` di root proyek.
 - 2026-11-30, Codex: Pemilik menunjukkan pengaturan Pages sudah benar. Anotasi kegagalan kedua menunjukkan race saat artifact dicari segera setelah upload; workflow diperbarui ke action Pages terbaru dan job build/deploy dipisah. Run 46329367860 sukses, URL live merespons HTTP 200.
