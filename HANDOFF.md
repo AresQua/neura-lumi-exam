@@ -3,14 +3,14 @@
 > Diperbarui agent di AWAL dan AKHIR setiap tugas. Sesi baru (alat, akun, atau model lain) mulai dari file ini. Jangan dihapus.
 
 ## Status
-- Tugas aktif: T15 - Integrasi revisi antarmuka arsip
-- Terakhir selesai: T14 - Transparansi latar logo
-- Tugas berikutnya: Tidak ada setelah T15
+- Tugas aktif: Tidak ada
+- Terakhir selesai: T15 - Integrasi revisi antarmuka arsip
+- Tugas berikutnya: Menunggu arahan pemilik
 
 ## Sedang dikerjakan (diisi di awal tugas)
-- Tugas: T15 - Integrasi revisi antarmuka arsip
-- Rencana singkat: Ganti tiga file antarmuka yang berbeda dari arsip, tambahkan skrip uji geometri, pertahankan aset logo transparan, lalu jalankan pemeriksaan JS, geometri, dan browser.
-- File yang akan disentuh: index.html, css/gaya.css, js/app.js, uji/geometri.cjs, TASKS.md, HANDOFF.md.
+- Tugas: Tidak ada
+- Rencana singkat: T15 selesai.
+- File yang disentuh: index.html, css/gaya.css, js/app.js, uji/geometri.cjs, TASKS.md, HANDOFF.md.
 
 ## Keputusan yang sudah diambil
 - Data BMP dan tautan Pustaka UT diisi persis dari daftar yang diberikan pemilik pada 2026-11-29. Kode MK dan kode BMP tetap menjadi kolom terpisah.
@@ -20,17 +20,20 @@
 - `logo.png` adalah sumber asli; `logo-icon.png` adalah crop 512 × 512 untuk tab, header, dan ikon layar utama. Huruf N tetap menjadi fallback bila gambar tak dapat dimuat.
 - `logo.png` dan crop `logo-icon.png` memakai alpha transparan untuk latar luar; sorotan putih di dalam lambang tetap opaque.
 - Arsip `E:\Rasyid\Latihan Soal\update\Tes - Copy.rar`: hanya index.html, css/gaya.css, dan js/app.js berbeda dari project; penyimpanan serta seluruh data identik. AGENTS.md dan .agents/skills dalam arsip tidak diimpor sebagai instruksi proyek.
+- Revisi T15 menggunakan tiga file UI dari arsip dan skrip `uji/geometri.cjs`; logo transparan dan data/penyimpanan tetap utuh.
 
 ## Masalah terbuka dan bug yang diketahui
 - Topik dan rujukan soal T3 bersifat perkiraan dan perlu ditinjau pemilik sebelum dianggap rujukan BMP terverifikasi.
 - Timer simulasi 5 menit diuji dengan browser headless dengan memajukan waktu browser; sesi dikumpulkan otomatis dan hitungan laporan sesuai.
 - T11 diterima pemilik setelah pemeriksaan browser pada 2026-11-30.
 - Deploy pertama ditolak karena environment github-pages hanya mengizinkan main; branch master ditambahkan sambil mempertahankan izin main. Run berikutnya menemukan race artifact pada workflow satu-job; upload dan deploy dipisah, dan run terbaru sukses dengan situs merespons HTTP 200.
+- Uji T15: pemeriksaan sintaks JS, `git diff --check`, geometri 60/120 Hz lulus; Chrome membuka Beranda dan pemilih durasi tanpa error JS/jaringan eksternal. Uji otomasi mulai sesi belum selesai diverifikasi.
 
 ## Cara menjalankan dan mengetes
 Buka index.html di browser. Kalau modul JavaScript diblokir browser, jalankan server lokal sederhana di folder proyek (misalnya python3 -m http.server) lalu buka alamat yang ditampilkan.
 
 ## Riwayat sesi (terbaru di atas)
+- 2026-12-01, Codex: T15 selesai. Revisi UI arsip dan uji geometri diintegrasikan; sintaks, diff, tes geometri, serta pemuatan Beranda/pemilih durasi di Chrome lulus. Pemeriksaan otomasi penuh mulai sesi belum terverifikasi.
 - 2026-12-01, Codex: Memulai T15 untuk mengintegrasikan revisi UI dari arsip. Geometri test arsip lulus; penyimpanan dan bank data identik dengan project.
 - 2026-11-30, Codex: T14 selesai. PNG transparan diperiksa pada latar terang/gelap; Chrome lokal/live memuat ikon tanpa error dan computed background header transparan. Workflow 46332970716 sukses, halaman dan aset merespons HTTP 200.
 - 2026-11-30, Codex: Memulai T14 setelah pemilik meminta latar putih logo diganti transparan. Uji crop awal menunjukkan halo putih tipis, sehingga ambang pembuangan latar luar diperketat sambil mempertahankan highlight internal.
