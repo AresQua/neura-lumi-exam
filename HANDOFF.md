@@ -3,14 +3,14 @@
 > Diperbarui agent di AWAL dan AKHIR setiap tugas. Sesi baru (alat, akun, atau model lain) mulai dari file ini. Jangan dihapus.
 
 ## Status
-- Tugas aktif: Tidak ada
+- Tugas aktif: T15 - Integrasi revisi antarmuka arsip
 - Terakhir selesai: T14 - Transparansi latar logo
-- Tugas berikutnya: Tidak ada
+- Tugas berikutnya: Tidak ada setelah T15
 
 ## Sedang dikerjakan (diisi di awal tugas)
-- Tugas: T14 - Transparansi latar logo selesai
-- Rencana singkat: Latar luar transparan, highlight terjaga; Chrome lokal/live dan workflow Pages lolos.
-- File yang akan disentuh: logo.png, logo-icon.png, css/gaya.css, TASKS.md, HANDOFF.md.
+- Tugas: T15 - Integrasi revisi antarmuka arsip
+- Rencana singkat: Ganti tiga file antarmuka yang berbeda dari arsip, tambahkan skrip uji geometri, pertahankan aset logo transparan, lalu jalankan pemeriksaan JS, geometri, dan browser.
+- File yang akan disentuh: index.html, css/gaya.css, js/app.js, uji/geometri.cjs, TASKS.md, HANDOFF.md.
 
 ## Keputusan yang sudah diambil
 - Data BMP dan tautan Pustaka UT diisi persis dari daftar yang diberikan pemilik pada 2026-11-29. Kode MK dan kode BMP tetap menjadi kolom terpisah.
@@ -19,6 +19,7 @@
 - Repository: https://github.com/AresQua/neura-lumi-exam. Situs live: https://aresqua.github.io/neura-lumi-exam/.
 - `logo.png` adalah sumber asli; `logo-icon.png` adalah crop 512 × 512 untuk tab, header, dan ikon layar utama. Huruf N tetap menjadi fallback bila gambar tak dapat dimuat.
 - `logo.png` dan crop `logo-icon.png` memakai alpha transparan untuk latar luar; sorotan putih di dalam lambang tetap opaque.
+- Arsip `E:\Rasyid\Latihan Soal\update\Tes - Copy.rar`: hanya index.html, css/gaya.css, dan js/app.js berbeda dari project; penyimpanan serta seluruh data identik. AGENTS.md dan .agents/skills dalam arsip tidak diimpor sebagai instruksi proyek.
 
 ## Masalah terbuka dan bug yang diketahui
 - Topik dan rujukan soal T3 bersifat perkiraan dan perlu ditinjau pemilik sebelum dianggap rujukan BMP terverifikasi.
@@ -30,6 +31,7 @@
 Buka index.html di browser. Kalau modul JavaScript diblokir browser, jalankan server lokal sederhana di folder proyek (misalnya python3 -m http.server) lalu buka alamat yang ditampilkan.
 
 ## Riwayat sesi (terbaru di atas)
+- 2026-12-01, Codex: Memulai T15 untuk mengintegrasikan revisi UI dari arsip. Geometri test arsip lulus; penyimpanan dan bank data identik dengan project.
 - 2026-11-30, Codex: T14 selesai. PNG transparan diperiksa pada latar terang/gelap; Chrome lokal/live memuat ikon tanpa error dan computed background header transparan. Workflow 46332970716 sukses, halaman dan aset merespons HTTP 200.
 - 2026-11-30, Codex: Memulai T14 setelah pemilik meminta latar putih logo diganti transparan. Uji crop awal menunjukkan halo putih tipis, sehingga ambang pembuangan latar luar diperketat sambil mempertahankan highlight internal.
 - 2026-11-30, Codex: T13 selesai. Logo tampil di header dan favicon pada Chrome lokal dan Pages; workflow 46332012815 sukses; halaman dan aset logo merespons HTTP 200.

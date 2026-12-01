@@ -57,3 +57,7 @@
 - [x] **T14: Transparansi latar logo**
   - Hasil: Latar putih di luar lambang menjadi transparan, kilau putih di dalam logo tetap terjaga, dan header tidak menambahkan kotak putih.
   - Cara cek: Periksa PNG pada latar gelap dan terang, lalu buka halaman lokal dan GitHub Pages untuk memastikan tepi logo bersih.
+
+- [ ] **T15: Integrasi revisi antarmuka arsip**
+  - Hasil: Revisi `index.html`, `css/gaya.css`, dan `js/app.js` dari arsip dipakai untuk menyempurnakan animasi geometri liquid, pemilih durasi, serta perpindahan soal; logo transparan yang sudah terpasang tetap dipertahankan. Skrip uji geometri arsip disertakan.
+  - Cara cek: Jalankan `node --check` pada JavaScript, `node uji/geometri.cjs`, lalu buka halaman dan cek Beranda, pemilih durasi, perpindahan soal, serta mode reduced-motion. Periksa juga layout desktop dan HP.
