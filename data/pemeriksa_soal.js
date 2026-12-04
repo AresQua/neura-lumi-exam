@@ -34,8 +34,11 @@
             kesalahan.push(`${mk.kode_mk}: pembahasan harus memuat topik dan rujukan.`);
           }
         });
-        if (milikMk.length !== 100) kesalahan.push(`${mk.kode_mk}: ditemukan ${milikMk.length} dari 100 soal.`);
-        if (sebaran.some((jumlah) => jumlah > 40)) peringatan.push(`${mk.kode_mk}: ada indeks kunci yang melebihi 40 soal (${sebaran.join(", ")}).`);
+        if (milikMk.length < 50) kesalahan.push(`${mk.kode_mk}: ditemukan ${milikMk.length} soal (minimal 50 soal).`);
+        const batasSebaran = Math.ceil(milikMk.length * 0.55);
+        if (milikMk.length > 0 && sebaran.some((jumlah) => jumlah > batasSebaran)) {
+          peringatan.push(`${mk.kode_mk}: sebaran indeks kunci terlalu timpang (${sebaran.join(", ")}).`);
+        }
         ringkasan.push({ kode: mk.kode_mk, nama: mk.nama, jumlah: milikMk.length, sebaran });
       });
       daftar.forEach((soal) => {

@@ -10,11 +10,18 @@
   const tautanNavigasi = document.querySelectorAll("[data-nav]");
   const penyimpanan = window.NeuraPenyimpanan;
   const pilihan = { cakupan: "", kodeMk: "", mode: "", durasi: 75, sesiBerjalan: null, ujiCepat: false };
+  const VERSI_BANK_AKTIF = "neuraexam-691";
   let timerInterval = null;
   let halamanAktif = "";
   let routeTimer = null;
   let nomorTransisi = 0;
   let idPindah = null;
+
+  // Sesi lama tetap memakai bank asal agar laporan tersimpan tidak berubah.
+  function bankUntukSesi(sesi) {
+    if (sesi && sesi.versi_bank === VERSI_BANK_AKTIF) return window.SOAL_BANK || [];
+    return window.SOAL_BANK_LAMA || window.SOAL_BANK || [];
+  }
   /* ====================================================================
      Liquid Glass: nav bola cair, kursor kaca, slider kecerahan.
      Logika sesi, riwayat, dan laporan di bawah tidak diubah.
@@ -1119,8 +1126,10 @@
   }
 
   function pilihUrutanSoal(cakupan, kodeMk, batasJumlah) {
-    const target = Math.min(batasJumlah || 50, kumpulkanSoal(cakupan, kodeMk).length);
-    if (cakupan === "satu_mk") return acak(kumpulkanSoal(cakupan, kodeMk)).slice(0, target);
+    const semua = kumpulkanSoal(cakupan, kodeMk);
+    const target = batasJumlah ? Math.min(batasJumlah, semua.length) : semua.length;
+    if (cakupan === "satu_mk") return acak(semua).slice(0, target);
+    if (!batasJumlah) return acak(semua);
 
     const kelompok = window.MATA_KULIAH.map((mk) =>
       acak((window.SOAL_BANK || []).filter((soal) => soal.kode_mk === mk.kode_mk))
@@ -1134,7 +1143,8 @@
   }
 
   function tampilkanJumlahSesi() {
-    const jumlah = pilihan.cakupan ? Math.min(pilihan.ujiCepat ? 5 : 50, kumpulkanSoal(pilihan.cakupan, pilihan.kodeMk).length) : 0;
+    const tersedia = pilihan.cakupan ? kumpulkanSoal(pilihan.cakupan, pilihan.kodeMk).length : 0;
+    const jumlah = pilihan.ujiCepat ? Math.min(5, tersedia) : tersedia;
     const info = document.getElementById("info-sesi");
     const mulai = document.getElementById("mulai-sesi");
     if (pilihan.cakupan && pilihan.mode) {
@@ -1221,7 +1231,7 @@
     });
     tombolMulai.addEventListener("click", () => {
       if (!pilihan.cakupan || !pilihan.mode || pilihan.sesiBerjalan) return;
-      const soal = pilihUrutanSoal(pilihan.cakupan, pilihan.kodeMk, pilihan.ujiCepat ? 5 : 50);
+      const soal = pilihUrutanSoal(pilihan.cakupan, pilihan.kodeMk, pilihan.ujiCepat ? 5 : null);
       if (soal.length === 0) { lapor(pesan, "Belum ada soal tersedia untuk pilihan ini."); return; }
       const waktuMulai = Date.now();
       const idSesi = `sesi-${waktuMulai}-${Math.random().toString(36).slice(2, 8)}`;
@@ -1232,6 +1242,7 @@
         cakupan: pilihan.cakupan,
         kode_mk: pilihan.cakupan === "satu_mk" ? pilihan.kodeMk : "",
         urutan_soal: soal.map((item) => item.id),
+        versi_bank: VERSI_BANK_AKTIF,
         durasi_menit: simulasi && !pilihan.ujiCepat ? pilihan.durasi : null,
         waktu_mulai: waktuMulai,
         batas_akhir: simulasi ? waktuMulai + (pilihan.ujiCepat ? 20 * 1000 : pilihan.durasi * 60 * 1000) : null,
@@ -1307,6 +1318,24 @@
       });
       peta.appendChild(tombol);
     });
+    const meta = document.querySelector(".session-meta");
+    if (meta) {
+      let bar = meta.querySelector(".session-progress-bar");
+      if (!bar) {
+        bar = document.createElement("div");
+        bar.className = "session-progress-bar"; bar.setAttribute("aria-hidden", "true");
+        const isiBar = document.createElement("span"); isiBar.className = "session-progress-fill";
+        bar.appendChild(isiBar);
+        const progresEl = document.getElementById("progres-sesi");
+        if (progresEl) progresEl.after(bar); else meta.prepend(bar);
+      }
+      const terjawab = sesi.urutan_soal.filter((idSoal) => {
+        const j = jawabanSemua.find((item) => item.id_soal === idSoal);
+        return j && j.pilihan !== null;
+      }).length;
+      const persen = sesi.urutan_soal.length ? (terjawab / sesi.urutan_soal.length) * 100 : 0;
+      bar.style.setProperty("--progres", `${persen.toFixed(1)}%`);
+    }
   }
 
   function tampilkanSesi() {
@@ -1320,7 +1349,7 @@
       return;
     }
     layout.hidden = false; pesan.textContent = "";
-    const soal = (window.SOAL_BANK || []).find((item) => item.id === sesi.urutan_soal[sesi.posisi_aktif]);
+    const soal = bankUntukSesi(sesi).find((item) => item.id === sesi.urutan_soal[sesi.posisi_aktif]);
     if (!soal) { pesan.textContent = "Soal sesi ini tidak ditemukan di bank soal."; return; }
     const semua = penyimpanan.bacaJawaban(sesi.id);
     let jawaban = semua.find((item) => item.id_soal === soal.id);
@@ -1418,7 +1447,7 @@
     sesi.waktu_selesai = waktuSelesai;
     const jawabanSesi = penyimpanan.bacaJawaban(sesi.id);
     const hitung = sesi.urutan_soal.reduce((hasil, idSoal) => {
-      const soal = (window.SOAL_BANK || []).find((item) => item.id === idSoal);
+      const soal = bankUntukSesi(sesi).find((item) => item.id === idSoal);
       const jawaban = jawabanSesi.find((item) => item.id_soal === idSoal);
       if (!jawaban || jawaban.pilihan === null) hasil.kosong += 1;
       else if (soal && jawaban.pilihan === soal.indeks_kunci) hasil.benar += 1;
@@ -1502,7 +1531,7 @@
     }
     const jawabanSesi = penyimpanan.bacaJawaban(sesi.id);
     const entri = sesi.urutan_soal.map((idSoal, indeks) => {
-      const soal = (window.SOAL_BANK || []).find((item) => item.id === idSoal);
+      const soal = bankUntukSesi(sesi).find((item) => item.id === idSoal);
       const jawaban = jawabanSesi.find((item) => item.id_soal === idSoal);
       const kosong = !jawaban || jawaban.pilihan === null;
       const benar = !kosong && soal && jawaban.pilihan === soal.indeks_kunci;
@@ -1512,7 +1541,26 @@
     const mkUtama = window.MATA_KULIAH.find((item) => item.kode_mk === sesi.kode_mk);
     document.getElementById("judul-laporan").textContent = mkUtama ? mkUtama.nama : "Paket Campuran";
     document.getElementById("deskripsi-laporan").textContent = `${sesi.mode === "latihan" ? "Latihan mandiri" : "Simulasi ujian"} · ${new Date(sesi.waktu_mulai).toLocaleString("id-ID")}`;
-    document.getElementById("nilai-laporan").textContent = `${Math.round(100 * hasil.benar / entri.length)}`;
+    const nilaiAkhir = entri.length ? Math.round(100 * hasil.benar / entri.length) : 0;
+    const nilaiEl = document.getElementById("nilai-laporan");
+    const kartuSkor = nilaiEl ? nilaiEl.closest(".score-main") : null;
+    if (nilaiEl) {
+      if (kurangiGerak.matches || nilaiAkhir === 0) {
+        nilaiEl.textContent = String(nilaiAkhir);
+      } else {
+        const mulai = performance.now();
+        const durasi = 820;
+        if (kartuSkor) kartuSkor.classList.remove("is-skor-selesai");
+        const hitung = (waktu) => {
+          const t = jepit((waktu - mulai) / durasi, 0, 1);
+          const e = 1 - (1 - t) ** 3;
+          nilaiEl.textContent = String(Math.round(nilaiAkhir * e));
+          if (t < 1) window.requestAnimationFrame(hitung);
+          else if (kartuSkor) { kartuSkor.classList.remove("is-skor-selesai"); void kartuSkor.offsetWidth; kartuSkor.classList.add("is-skor-selesai"); }
+        };
+        window.requestAnimationFrame(hitung);
+      }
+    }
     document.getElementById("jumlah-benar").textContent = String(hasil.benar);
     document.getElementById("jumlah-salah").textContent = String(hasil.salah);
     document.getElementById("jumlah-kosong").textContent = String(hasil.kosong);
@@ -1726,7 +1774,10 @@
     } else bukaHalaman();
   }
 
-  window.addEventListener("hashchange", tampilkanHalaman);
+  window.addEventListener("hashchange", () => {
+    akarDokumen.classList.remove("nav-ciut", "header-ringkas");
+    tampilkanHalaman();
+  });
 
   let idGulir = 0; let gulirLalu = window.scrollY; let rafGulir = 0;
   window.addEventListener("scroll", () => {
@@ -1737,6 +1788,7 @@
     rafGulir = window.requestAnimationFrame(() => {
       rafGulir = 0;
       const y = window.scrollY;
+      akarDokumen.classList.toggle("header-ringkas", y > 36);
       if (y < 24 || y < gulirLalu - 8) akarDokumen.classList.remove("nav-ciut");
       else if (y > gulirLalu + 8) akarDokumen.classList.add("nav-ciut");
       gulirLalu = y;
@@ -1745,6 +1797,46 @@
       }
     });
   }, { passive: true });
+
+  /* ---------- Rubber-band overscroll lembut di perangkat sentuh ---------- */
+  function siapkanPegasGulir() {
+    if (!window.matchMedia("(pointer: coarse)").matches) return;
+    const utama = document.getElementById("konten-utama");
+    if (!utama) return;
+    let aktif = false; let awalY = 0; let geser = 0; let idBersih = 0;
+    const diAtas = () => window.scrollY <= 1;
+    const diBawah = () => window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    window.addEventListener("touchstart", (e) => {
+      if (kurangiGerak.matches || e.touches.length !== 1) return;
+      if (e.target instanceof Element && e.target.closest(".slider, .lg-gulir, .question-map, .table-wrap")) return;
+      if (diAtas() || diBawah()) {
+        aktif = true; awalY = e.touches[0].clientY; geser = 0;
+        window.clearTimeout(idBersih);
+        utama.style.transition = "none";
+      }
+    }, { passive: true });
+    window.addEventListener("touchmove", (e) => {
+      if (!aktif || e.touches.length !== 1) return;
+      const dy = e.touches[0].clientY - awalY;
+      if ((diAtas() && dy > 0) || (diBawah() && dy < 0)) {
+        geser = Math.tanh(dy / 220) * 34;
+        utama.style.transform = `translate3d(0, ${geser.toFixed(1)}px, 0)`;
+      } else if (geser !== 0) {
+        geser = 0; utama.style.transform = "";
+      }
+    }, { passive: true });
+    const lepasPegas = () => {
+      if (!aktif) return;
+      aktif = false;
+      if (Math.abs(geser) < 0.5) { utama.style.transition = ""; utama.style.transform = ""; return; }
+      utama.style.transition = "transform .55s var(--spring-ios)";
+      utama.style.transform = "translate3d(0, 0, 0)";
+      geser = 0;
+      idBersih = window.setTimeout(() => { utama.style.transition = ""; utama.style.transform = ""; }, 580);
+    };
+    window.addEventListener("touchend", lepasPegas, { passive: true });
+    window.addEventListener("touchcancel", lepasPegas, { passive: true });
+  }
 
   tampilkanMataKuliah();
   renderPilihanMataKuliah();
@@ -1758,4 +1850,5 @@
   tampilkanHalaman();
   siapkanLogo();
   siapkanKursorKaca();
+  siapkanPegasGulir();
 })();

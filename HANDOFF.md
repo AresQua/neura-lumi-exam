@@ -10,7 +10,7 @@
 ## Sedang dikerjakan (diisi di awal tugas)
 - Tugas: T16 - Integrasi revisi NeuraExam.zip dan deploy
 - Rencana singkat: Bandingkan arsip dengan project, terapkan file UI dan bank soal yang sesuai SPEC, validasi, lalu push dan verifikasi deployment.
-- File yang akan disentuh: css/gaya.css, js/app.js, data/pemeriksa_soal.js, data/soal_*.js, TASKS.md, HANDOFF.md.
+- File yang disentuh: index.html, css/gaya.css, js/app.js, data/pemeriksa_soal.js, data/soal_*.js, data/bank_lama.js, TASKS.md, HANDOFF.md.
 
 ## Keputusan yang sudah diambil
 - Data BMP dan tautan Pustaka UT diisi persis dari daftar yang diberikan pemilik pada 2026-11-29. Kode MK dan kode BMP tetap menjadi kolom terpisah.
@@ -21,6 +21,8 @@
 - `logo.png` dan crop `logo-icon.png` memakai alpha transparan untuk latar luar; sorotan putih di dalam lambang tetap opaque.
 - Arsip `E:\Rasyid\Latihan Soal\update\Tes - Copy.rar`: hanya index.html, css/gaya.css, dan js/app.js berbeda dari project; penyimpanan serta seluruh data identik. AGENTS.md dan .agents/skills dalam arsip tidak diimpor sebagai instruksi proyek.
 - Revisi T15 menggunakan tiga file UI dari arsip dan skrip `uji/geometri.cjs`; logo transparan dan data/penyimpanan tetap utuh.
+- Pada 2026-12-04, pemilik memilih memakai bank ZIP apa adanya: 691 soal (135/135/67/54/150/150). Bank sebelumnya 600 soal disimpan sebagai `data/bank_lama.js`; sesi baru memakai bank ZIP dan sesi tanpa versi tetap menunjuk bank lama agar riwayat stabil.
+- PDF dalam ZIP dipakai sebagai sumber saat penyusunan berkas bank, tetapi tidak ikut disalin ke situs/repository. `SPEC.md` tidak diubah.
 
 ## Masalah terbuka dan bug yang diketahui
 - Topik dan rujukan soal T3 bersifat perkiraan dan perlu ditinjau pemilik sebelum dianggap rujukan BMP terverifikasi.
@@ -28,11 +30,13 @@
 - T11 diterima pemilik setelah pemeriksaan browser pada 2026-11-30.
 - Deploy pertama ditolak karena environment github-pages hanya mengizinkan main; branch master ditambahkan sambil mempertahankan izin main. Run berikutnya menemukan race artifact pada workflow satu-job; upload dan deploy dipisah, dan run terbaru sukses dengan situs merespons HTTP 200.
 - Uji T15: pemeriksaan sintaks JS, `git diff --check`, geometri 60/120 Hz lulus; Chrome membuka Beranda dan pemilih durasi tanpa error JS/jaringan eksternal. Uji otomasi mulai sesi belum selesai diverifikasi.
+- T16: bank ZIP lolos pemeriksa (691 soal, 0 error/peringatan); semua berkas JS lolos sintaks, `git diff --check`, dan geometri lulus. Uji browser tertunda karena Edge headless berhenti dengan galat proses GPU di lingkungan ini.
 
 ## Cara menjalankan dan mengetes
 Buka index.html di browser. Kalau modul JavaScript diblokir browser, jalankan server lokal sederhana di folder proyek (misalnya python3 -m http.server) lalu buka alamat yang ditampilkan.
 
 ## Riwayat sesi (terbaru di atas)
+- 2026-12-04, Codex: Bank ZIP dan gaya kristal diterapkan; bank lama dipertahankan untuk riwayat. Validasi data dan sintaks lulus. Deployment GitHub Pages masih menunggu.
 - 2026-12-04, Codex: Memulai T16. ZIP memuat pembaruan CSS/app dan bank soal; PDF materi akan dipakai hanya sebagai sumber lokal, bukan dipublikasikan.
 - 2026-12-01, Codex: T15 selesai. Revisi UI arsip dan uji geometri diintegrasikan; sintaks, diff, tes geometri, serta pemuatan Beranda/pemilih durasi di Chrome lulus. Pemeriksaan otomasi penuh mulai sesi belum terverifikasi.
 - 2026-12-01, Codex: Memulai T15 untuk mengintegrasikan revisi UI dari arsip. Geometri test arsip lulus; penyimpanan dan bank data identik dengan project.
