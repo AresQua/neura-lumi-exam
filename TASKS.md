@@ -65,3 +65,7 @@
 - [x] **T16: Integrasi revisi NeuraExam.zip dan deploy**
   - Hasil: Terapkan UI dan 691 soal dari ZIP sesuai pilihan pemilik; simpan bank sebelumnya untuk menjaga laporan/sesi lama; pertahankan logo serta penyimpanan, lalu terbitkan situs GitHub Pages. PDF sumber tidak ikut dipublikasikan.
   - Cara cek: Jalankan pemeriksa bank soal, pemeriksaan sintaks JS, `node uji/geometri.cjs`, pastikan sesi baru memakai bank ZIP dan sesi lama memakai bank arsip, cek tampilan mobile, lalu verifikasi deployment GitHub Pages.
+
+- [ ] **T17: Optimasi performa mobile dan grafis rendah**
+  - Hasil: Mode ringan otomatis untuk HP/perangkat hemat daya, dengan sakelar manual untuk PC lawas; kurangi blur refraktif, efek kursor, dan animasi dekoratif tanpa mengubah fungsi belajar.
+  - Cara cek: Periksa mode otomatis dan sakelar manual, pastikan seluruh kontrol dan navigasi tetap bekerja, cek layout lebar 390 px dan desktop, lalu bandingkan mode ringan dengan tampilan penuh.

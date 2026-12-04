@@ -3,14 +3,14 @@
 > Diperbarui agent di AWAL dan AKHIR setiap tugas. Sesi baru (alat, akun, atau model lain) mulai dari file ini. Jangan dihapus.
 
 ## Status
-- Tugas aktif: Tidak ada
+- Tugas aktif: T17 - Optimasi performa mobile dan grafis rendah
 - Terakhir selesai: T16 - Integrasi revisi NeuraExam.zip dan deploy
-- Tugas berikutnya: Menunggu arahan pemilik
+- Tugas berikutnya: Tidak ada setelah T17
 
 ## Sedang dikerjakan (diisi di awal tugas)
-- Tugas: Tidak ada
-- Rencana singkat: T16 selesai.
-- File yang disentuh: index.html, css/gaya.css, js/app.js, data/pemeriksa_soal.js, data/soal_*.js, data/bank_lama.js, TASKS.md, HANDOFF.md.
+- Tugas: T17 - Optimasi performa mobile dan grafis rendah
+- Rencana singkat: Tambahkan mode ringan otomatis/manual, matikan efek render mahal saat aktif, dan simpan preferensi melalui modul penyimpanan.
+- File yang akan disentuh: index.html, css/gaya.css, js/app.js, js/penyimpanan.js, TASKS.md, HANDOFF.md.
 
 ## Keputusan yang sudah diambil
 - Data BMP dan tautan Pustaka UT diisi persis dari daftar yang diberikan pemilik pada 2026-11-29. Kode MK dan kode BMP tetap menjadi kolom terpisah.
@@ -37,6 +37,7 @@
 Buka index.html di browser. Kalau modul JavaScript diblokir browser, jalankan server lokal sederhana di folder proyek (misalnya python3 -m http.server) lalu buka alamat yang ditampilkan.
 
 ## Riwayat sesi (terbaru di atas)
+- 2026-12-04, Codex: Memulai T17 untuk mengurangi beban grafis di HP dan PC lawas tanpa dependensi baru.
 - 2026-12-04, Codex: T16 selesai dan terbit di GitHub Pages (workflow sukses). UI kristal dan 691 soal ZIP aktif; bank lama disimpan untuk laporan/sesi terdahulu, PDF tidak dipublikasikan. Pemeriksa soal, sintaks, geometri lulus; uji browser otomatis terkendala Edge/GPU.
 - 2026-12-04, Codex: Bank ZIP dan gaya kristal diterapkan; bank lama dipertahankan untuk riwayat. Validasi data dan sintaks lulus. Deployment GitHub Pages masih menunggu.
 - 2026-12-04, Codex: Memulai T16. ZIP memuat pembaruan CSS/app dan bank soal; PDF materi akan dipakai hanya sebagai sumber lokal, bukan dipublikasikan.
