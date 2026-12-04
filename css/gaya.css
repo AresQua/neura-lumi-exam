@@ -268,6 +268,16 @@ html.sedang-pindah .history-toolbar, html.sedang-pindah .running-banner { -webki
   transition: top .38s var(--spring-ios), gap .38s var(--spring-ios);
 }
 .site-header > * { pointer-events: auto; }
+.performance-toggle {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex: none; min-width: 44px; min-height: 44px; padding: 0 12px;
+  border: 1px solid var(--edge); border-radius: 50%; color: var(--text); background: var(--glass2);
+  -webkit-backdrop-filter: blur(var(--blur-regular)) saturate(160%); backdrop-filter: blur(var(--blur-regular)) saturate(160%);
+  border-radius: var(--r-pill); box-shadow: var(--sh-control); cursor: pointer; font: inherit; font-size: 12px; font-weight: 650; white-space: nowrap;
+  transition: transform .2s var(--ease), background-color .2s;
+}
+.performance-toggle svg { width: 19px; height: 19px; }
+.performance-toggle[aria-pressed="true"] { background: var(--text); color: var(--on-text); }
+.performance-toggle:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 .brand, .main-nav {
   position: relative; border: 1px solid var(--edge); border-radius: var(--r-pill); background: var(--glass2);
   -webkit-backdrop-filter: blur(var(--blur-regular)) saturate(200%) brightness(1.04);
@@ -1034,6 +1044,11 @@ tfoot th, tfoot td { border-bottom: 0; padding-top: 15px; }
   input, select, textarea { font-size: 16px !important; }
 }
 
+@media (max-width: 380px) {
+  .performance-toggle { width: 44px; padding: 0; }
+  .performance-toggle span { display: none; }
+}
+
 @media (pointer: coarse) {
   .button { min-height: 46px; }
 }
@@ -1069,3 +1084,31 @@ tfoot th, tfoot td { border-bottom: 0; padding-top: 15px; }
   .lg-drop::before { transition-delay: 0s; }
   .lg-riak { display: none; }
 }
+
+/* Mode ringan: permukaan tetap terbaca, tetapi komposisi blur dan animasi berat dilepas. */
+html.mode-ringan {
+  --blur-regular: 0px;
+  --blur-clear: 0px;
+  --sh-glass: 0 4px 14px rgba(20, 24, 44, .09), inset 0 1px 0 var(--hi);
+  --sh-surface: 0 3px 12px rgba(20, 24, 44, .08), inset 0 1px 0 var(--hi);
+}
+html.mode-ringan *, html.mode-ringan *::before, html.mode-ringan *::after {
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important; filter: none !important; box-shadow: none !important;
+  animation: none !important; transition-duration: .12s !important; scroll-behavior: auto !important; will-change: auto !important;
+}
+html.mode-ringan .brand, html.mode-ringan .main-nav, html.mode-ringan .pill, html.mode-ringan .session-builder,
+html.mode-ringan .map-card, html.mode-ringan .history-toolbar, html.mode-ringan .running-banner,
+html.mode-ringan .timer-display, html.mode-ringan .lg-pop, html.mode-ringan .daftar-durasi,
+html.mode-ringan .lg-toast, html.mode-ringan .lg-dialog, html.mode-ringan .data-panel,
+html.mode-ringan .question-card, html.mode-ringan .empty-card, html.mode-ringan .history-card,
+html.mode-ringan .report-question, html.mode-ringan .performance-toggle {
+  background-color: var(--solid) !important; background-image: none !important;
+}
+html.mode-ringan .b1, html.mode-ringan .b2, html.mode-ringan .b3 { animation: none !important; transform: none !important; }
+html.mode-ringan .liquid-cursor, html.mode-ringan .nav-drop, html.mode-ringan .nav-clone,
+html.mode-ringan .lg-drop, html.mode-ringan .cair-durasi, html.mode-ringan .lg-riak { display: none !important; }
+html.mode-ringan .nav-track.nav-diam > .nav-tab[aria-current="page"] { color: var(--text) !important; }
+html.mode-ringan .performance-toggle[aria-pressed="true"] { background-color: var(--text) !important; color: var(--on-text) !important; }
+html.mode-ringan.liquid-cursor-active:not(.liquid-cursor-native) *,
+html.mode-ringan.liquid-cursor-active:not(.liquid-cursor-native) *::before,
+html.mode-ringan.liquid-cursor-active:not(.liquid-cursor-native) *::after { cursor: auto !important; }

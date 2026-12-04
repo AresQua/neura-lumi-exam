@@ -3,14 +3,14 @@
 > Diperbarui agent di AWAL dan AKHIR setiap tugas. Sesi baru (alat, akun, atau model lain) mulai dari file ini. Jangan dihapus.
 
 ## Status
-- Tugas aktif: T17 - Optimasi performa mobile dan grafis rendah
-- Terakhir selesai: T16 - Integrasi revisi NeuraExam.zip dan deploy
-- Tugas berikutnya: Tidak ada setelah T17
+- Tugas aktif: Tidak ada
+- Terakhir selesai: T17 - Optimasi performa mobile dan grafis rendah
+- Tugas berikutnya: Menunggu arahan pemilik
 
 ## Sedang dikerjakan (diisi di awal tugas)
-- Tugas: T17 - Optimasi performa mobile dan grafis rendah
-- Rencana singkat: Tambahkan mode ringan otomatis/manual, matikan efek render mahal saat aktif, dan simpan preferensi melalui modul penyimpanan.
-- File yang akan disentuh: index.html, css/gaya.css, js/app.js, js/penyimpanan.js, TASKS.md, HANDOFF.md.
+- Tugas: Tidak ada
+- Rencana singkat: T17 selesai.
+- File yang disentuh: index.html, css/gaya.css, js/app.js, js/penyimpanan.js, TASKS.md, HANDOFF.md.
 
 ## Keputusan yang sudah diambil
 - Data BMP dan tautan Pustaka UT diisi persis dari daftar yang diberikan pemilik pada 2026-11-29. Kode MK dan kode BMP tetap menjadi kolom terpisah.
@@ -23,6 +23,7 @@
 - Revisi T15 menggunakan tiga file UI dari arsip dan skrip `uji/geometri.cjs`; logo transparan dan data/penyimpanan tetap utuh.
 - Pada 2026-12-04, pemilik memilih memakai bank ZIP apa adanya: 691 soal (135/135/67/54/150/150). Bank sebelumnya 600 soal disimpan sebagai `data/bank_lama.js`; sesi baru memakai bank ZIP dan sesi tanpa versi tetap menunjuk bank lama agar riwayat stabil.
 - PDF dalam ZIP dipakai sebagai sumber saat penyusunan berkas bank, tetapi tidak ikut disalin ke situs/repository. `SPEC.md` tidak diubah.
+- Mode ringan otomatis aktif untuk layar sentuh/viewport sempit, sinyal RAM/CPU rendah, penghemat data, atau preferensi aksesibilitas; pemilik juga bisa mengaktifkan/menonaktifkan lewat tombol Ringan. Preferensi disimpan oleh `js/penyimpanan.js`, terpisah dari cadangan riwayat. Browser tidak menyediakan cara yang andal untuk membaca kapasitas VRAM.
 
 ## Masalah terbuka dan bug yang diketahui
 - Topik dan rujukan soal T3 bersifat perkiraan dan perlu ditinjau pemilik sebelum dianggap rujukan BMP terverifikasi.
@@ -32,11 +33,13 @@
 - Uji T15: pemeriksaan sintaks JS, `git diff --check`, geometri 60/120 Hz lulus; Chrome membuka Beranda dan pemilih durasi tanpa error JS/jaringan eksternal. Uji otomasi mulai sesi belum selesai diverifikasi.
 - SPEC.md masih menyebut 600 soal orisinal (100 per mata kuliah); untuk rilis T16 pemilik secara eksplisit memilih bank ZIP apa adanya (691 soal). SPEC.md tidak diubah.
 - T16: bank ZIP lolos pemeriksa (691 soal, 0 error/peringatan); semua berkas JS lolos sintaks, `git diff --check`, dan geometri lulus. Uji browser otomatis gagal dijalankan karena Edge headless berhenti dengan galat proses GPU. GitHub Actions sukses untuk commit `75b037a`; halaman dan aset JS/CSS/soal merespons HTTP 200, sedangkan PDF sumber merespons 404.
+- T17: sintaks semua JS, pemeriksa 691 soal, tes penyimpanan preferensi, geometri, dan `git diff --check` lulus. Uji browser/perangkat 128 MB VRAM tidak tersedia pada lingkungan ini; kelancaran perlu dikonfirmasi di perangkat sasaran.
 
 ## Cara menjalankan dan mengetes
 Buka index.html di browser. Kalau modul JavaScript diblokir browser, jalankan server lokal sederhana di folder proyek (misalnya python3 -m http.server) lalu buka alamat yang ditampilkan.
 
 ## Riwayat sesi (terbaru di atas)
+- 2026-12-04, Codex: T17 selesai. Mode ringan otomatis/manual ditambahkan; mematikan blur, bayangan, filter, kursor lensa, dan animasi ketika aktif. Pemeriksaan JS, bank, preferensi penyimpanan, geometri lulus; benchmark di GPU 128 MB masih perlu dilakukan pada perangkat pemilik.
 - 2026-12-04, Codex: Memulai T17 untuk mengurangi beban grafis di HP dan PC lawas tanpa dependensi baru.
 - 2026-12-04, Codex: T16 selesai dan terbit di GitHub Pages (workflow sukses). UI kristal dan 691 soal ZIP aktif; bank lama disimpan untuk laporan/sesi terdahulu, PDF tidak dipublikasikan. Pemeriksa soal, sintaks, geometri lulus; uji browser otomatis terkendala Edge/GPU.
 - 2026-12-04, Codex: Bank ZIP dan gaya kristal diterapkan; bank lama dipertahankan untuk riwayat. Validasi data dan sintaks lulus. Deployment GitHub Pages masih menunggu.

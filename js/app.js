@@ -30,6 +30,35 @@
   const kurangiGerak = window.matchMedia("(prefers-reduced-motion: reduce)");
   const jepit = (nilai, min, maks) => Math.max(min, Math.min(maks, nilai));
 
+  function siapkanModeRingan() {
+    const tombol = document.getElementById("toggle-mode-ringan");
+    const harusRingan = kurangiGerak.matches || window.matchMedia("(prefers-reduced-transparency: reduce)").matches;
+    const sinyalOtomatis = window.matchMedia("(max-width: 860px), (pointer: coarse), (prefers-reduced-motion: reduce), (prefers-reduced-transparency: reduce)").matches
+      || (Number.isFinite(navigator.deviceMemory) && navigator.deviceMemory <= 4)
+      || (Number.isFinite(navigator.hardwareConcurrency) && navigator.hardwareConcurrency <= 4)
+      || Boolean(navigator.connection && navigator.connection.saveData);
+    let pilihanManual = penyimpanan && penyimpanan.bacaModeRingan ? penyimpanan.bacaModeRingan() : null;
+    function terapkan(aktif) {
+      aktif = harusRingan || aktif;
+      akarDokumen.classList.toggle("mode-ringan", aktif);
+      const jalur = document.getElementById("nav-track");
+      if (jalur) jalur.classList.toggle("nav-diam", aktif);
+      if (!tombol) return;
+      tombol.setAttribute("aria-pressed", String(aktif));
+      tombol.disabled = harusRingan;
+      tombol.title = harusRingan ? "Mode ringan aktif sesuai pengaturan aksesibilitas perangkat" : aktif ? "Mode ringan aktif; klik untuk tampilan penuh" : "Klik untuk mengaktifkan mode ringan";
+    }
+    terapkan(pilihanManual === null ? sinyalOtomatis : pilihanManual);
+    if (tombol) tombol.addEventListener("click", () => {
+      if (harusRingan) return;
+      pilihanManual = !akarDokumen.classList.contains("mode-ringan");
+      if (penyimpanan && penyimpanan.simpanModeRingan) penyimpanan.simpanModeRingan(pilihanManual);
+      terapkan(pilihanManual);
+      if (!pilihanManual) siapkanKursorKaca();
+    });
+  }
+  siapkanModeRingan();
+
   /* Pakai huruf N sebagai cadangan sampai logo.png tersedia. */
   function siapkanLogo() {
     const wadah = document.querySelector(".brand-mark");
@@ -118,6 +147,7 @@
 
     function bingkai() {
       idBingkai = 0;
+      if (akarDokumen.classList.contains("mode-ringan")) { jalur.classList.add("nav-diam"); return; }
       if (kurangiGerak.matches && !menyeret) C = tC;
       else C += (tC - C) * (menyeret ? 0.2 : 0.085);
       kecepatan = C - sebelumC;
@@ -128,7 +158,10 @@
       if (menyeret || Math.abs(tC - C) > 0.05 || laju > 0.01) idBingkai = requestAnimationFrame(bingkai);
       else { C = tC; sebelumC = C; laju = 0; kecepatan = 0; gambar(); jalur.classList.add("nav-diam"); }
     }
-    const jalankan = () => { jalur.classList.remove("nav-diam"); if (!idBingkai) idBingkai = requestAnimationFrame(bingkai); };
+    const jalankan = () => {
+      if (akarDokumen.classList.contains("mode-ringan")) { jalur.classList.add("nav-diam"); return; }
+      jalur.classList.remove("nav-diam"); if (!idBingkai) idBingkai = requestAnimationFrame(bingkai);
+    };
 
     function tandai() {
       tab.forEach((t, j) => { if (j === aktif) t.setAttribute("aria-current", "page"); else t.removeAttribute("aria-current"); });
@@ -207,7 +240,7 @@
 
   /* ---------- Kursor bola cair ---------- */
   function siapkanKursorKaca() {
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (akarDokumen.classList.contains("mode-ringan") || !window.matchMedia("(hover: hover) and (pointer: fine)").matches || document.querySelector(".liquid-cursor")) return;
     const kursor = document.createElement("span");
     kursor.className = "liquid-cursor"; kursor.setAttribute("aria-hidden", "true");
     document.body.appendChild(kursor);
@@ -261,10 +294,13 @@
       kursor.style.transform = `translate3d(${cx}px, ${cy}px, 0) rotate(${sudut}deg) scale(${1 + regang}, ${1 - gepeng})`;
       if (laju > 0.05 || Math.abs(mx - cx) > 0.3 || Math.abs(my - cy) > 0.3) idBingkai = requestAnimationFrame(bingkai);
     }
-    const jalankan = () => { if (!idBingkai) idBingkai = requestAnimationFrame(bingkai); };
+    const jalankan = () => {
+      if (akarDokumen.classList.contains("mode-ringan")) return;
+      if (!idBingkai) idBingkai = requestAnimationFrame(bingkai);
+    };
 
     window.addEventListener("pointermove", (e) => {
-      if (e.pointerType === "touch") return;
+      if (e.pointerType === "touch" || akarDokumen.classList.contains("mode-ringan")) return;
       mx = e.clientX; my = e.clientY;
       if (!siap) { siap = true; cx = mx; cy = my; akarDokumen.classList.add("liquid-cursor-active"); }
       if (!diKolomTeks) kursor.classList.add("is-visible");
@@ -506,7 +542,7 @@
       return el && !el.disabled && !el.querySelector("input:disabled") ? el : null;
     };
     const buatRiak = (el, x, y) => {
-      if (kurangiGerak.matches) return;
+      if (kurangiGerak.matches || akarDokumen.classList.contains("mode-ringan")) return;
       const r = el.getBoundingClientRect();
       const riak = document.createElement("span");
       riak.className = "lg-riak"; riak.setAttribute("aria-hidden", "true");
@@ -525,7 +561,7 @@
     };
     let tunggu = 0; let tujuan = null; let tiltAktif = null; let px = 0; let py = 0; let ditekan = null;
     document.addEventListener("pointermove", (e) => {
-      if (e.pointerType === "touch") return;
+      if (e.pointerType === "touch" || akarDokumen.classList.contains("mode-ringan")) { resetTilt(tiltAktif); tiltAktif = null; return; }
       const el = cari(e);
       const kartuTilt = e.target instanceof Element ? e.target.closest(TILT) : null;
       if (tiltAktif && tiltAktif !== kartuTilt) { resetTilt(tiltAktif); tiltAktif = null; }
@@ -553,6 +589,7 @@
     }, { passive: true });
     document.addEventListener("pointerleave", () => { resetTilt(tiltAktif); tiltAktif = null; }, true);
     document.addEventListener("pointerdown", (e) => {
+      if (akarDokumen.classList.contains("mode-ringan")) return;
       if (e.pointerType === "mouse" && e.button !== 0) return;
       const el = cari(e); if (!el) return;
       buatRiak(el, e.clientX, e.clientY);
@@ -600,6 +637,7 @@
     }
     function langkah(waktu) {
       id = 0;
+      if (akarDokumen.classList.contains("mode-ringan")) { bola.classList.remove("is-moving"); return; }
       if (!elAktif || !targetAktif) {
         if (!segarkanTarget()) {
           stabil = "";
@@ -643,6 +681,7 @@
       if (jalan) id = requestAnimationFrame(langkah);
     }
     function mulai(segarkan) {
+      if (akarDokumen.classList.contains("mode-ringan")) { bola.classList.remove("is-moving"); return; }
       if (segarkan !== false) segarkanTarget();
       if (!id) { lalu = performance.now(); id = requestAnimationFrame(langkah); }
     }

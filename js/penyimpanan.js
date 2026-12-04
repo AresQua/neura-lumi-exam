@@ -4,6 +4,7 @@
 
   const KUNCI = "neura_lumi_exam_v1";
   const KUNCI_TEMA = "neura_lumi_exam_tema";
+  const KUNCI_MODE_RINGAN = "neura_lumi_exam_mode_ringan";
   const VERSI_SKEMA = 1;
 
   function dataKosong() {
@@ -177,10 +178,22 @@
     } catch (_) { /* abaikan */ }
   }
 
+  /* Preferensi grafis disimpan terpisah dan tidak masuk ke cadangan riwayat. */
+  function bacaModeRingan() {
+    try {
+      const nilai = global.localStorage.getItem(KUNCI_MODE_RINGAN);
+      return nilai === "ringan" ? true : nilai === "normal" ? false : null;
+    } catch (_) { return null; }
+  }
+  function simpanModeRingan(aktif) {
+    try { global.localStorage.setItem(KUNCI_MODE_RINGAN, aktif ? "ringan" : "normal"); }
+    catch (_) { /* abaikan bila penyimpanan browser tidak tersedia */ }
+  }
+
   global.NeuraPenyimpanan = Object.freeze({
     bacaSemua, bacaSesi, simpanSesi, hapusSesi,
     bacaJawaban, simpanJawaban, hapusJawaban, buatSesi, simpanProgres,
     simpanContoh, hapusContoh, buatCadangan, imporCadangan, hapusSemuaRiwayat,
-    bacaTema, simpanTema
+    bacaTema, simpanTema, bacaModeRingan, simpanModeRingan
   });
 })(window);
