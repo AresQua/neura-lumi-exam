@@ -3,14 +3,14 @@
 > Diperbarui agent di AWAL dan AKHIR setiap tugas. Sesi baru (alat, akun, atau model lain) mulai dari file ini. Jangan dihapus.
 
 ## Status
-- Tugas aktif: Tidak ada
+- Tugas aktif: T16 - Integrasi revisi NeuraExam.zip dan deploy
 - Terakhir selesai: T15 - Integrasi revisi antarmuka arsip
-- Tugas berikutnya: Menunggu arahan pemilik
+- Tugas berikutnya: Tidak ada setelah T16
 
 ## Sedang dikerjakan (diisi di awal tugas)
-- Tugas: Tidak ada
-- Rencana singkat: T15 selesai.
-- File yang disentuh: index.html, css/gaya.css, js/app.js, uji/geometri.cjs, TASKS.md, HANDOFF.md.
+- Tugas: T16 - Integrasi revisi NeuraExam.zip dan deploy
+- Rencana singkat: Bandingkan arsip dengan project, terapkan file UI dan bank soal yang sesuai SPEC, validasi, lalu push dan verifikasi deployment.
+- File yang akan disentuh: css/gaya.css, js/app.js, data/pemeriksa_soal.js, data/soal_*.js, TASKS.md, HANDOFF.md.
 
 ## Keputusan yang sudah diambil
 - Data BMP dan tautan Pustaka UT diisi persis dari daftar yang diberikan pemilik pada 2026-11-29. Kode MK dan kode BMP tetap menjadi kolom terpisah.
@@ -33,6 +33,7 @@
 Buka index.html di browser. Kalau modul JavaScript diblokir browser, jalankan server lokal sederhana di folder proyek (misalnya python3 -m http.server) lalu buka alamat yang ditampilkan.
 
 ## Riwayat sesi (terbaru di atas)
+- 2026-12-04, Codex: Memulai T16. ZIP memuat pembaruan CSS/app dan bank soal; PDF materi akan dipakai hanya sebagai sumber lokal, bukan dipublikasikan.
 - 2026-12-01, Codex: T15 selesai. Revisi UI arsip dan uji geometri diintegrasikan; sintaks, diff, tes geometri, serta pemuatan Beranda/pemilih durasi di Chrome lulus. Pemeriksaan otomasi penuh mulai sesi belum terverifikasi.
 - 2026-12-01, Codex: Memulai T15 untuk mengintegrasikan revisi UI dari arsip. Geometri test arsip lulus; penyimpanan dan bank data identik dengan project.
 - 2026-11-30, Codex: T14 selesai. PNG transparan diperiksa pada latar terang/gelap; Chrome lokal/live memuat ikon tanpa error dan computed background header transparan. Workflow 46332970716 sukses, halaman dan aset merespons HTTP 200.
