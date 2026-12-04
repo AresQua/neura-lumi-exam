@@ -62,6 +62,6 @@
   - Hasil: Revisi `index.html`, `css/gaya.css`, dan `js/app.js` dari arsip dipakai untuk menyempurnakan animasi geometri liquid, pemilih durasi, serta perpindahan soal; logo transparan yang sudah terpasang tetap dipertahankan. Skrip uji geometri arsip disertakan.
   - Cara cek: Jalankan `node --check` pada JavaScript, `node uji/geometri.cjs`, lalu buka halaman dan cek Beranda, pemilih durasi, perpindahan soal, serta mode reduced-motion. Periksa juga layout desktop dan HP.
 
-- [ ] **T16: Integrasi revisi NeuraExam.zip dan deploy**
+- [x] **T16: Integrasi revisi NeuraExam.zip dan deploy**
   - Hasil: Terapkan UI dan 691 soal dari ZIP sesuai pilihan pemilik; simpan bank sebelumnya untuk menjaga laporan/sesi lama; pertahankan logo serta penyimpanan, lalu terbitkan situs GitHub Pages. PDF sumber tidak ikut dipublikasikan.
   - Cara cek: Jalankan pemeriksa bank soal, pemeriksaan sintaks JS, `node uji/geometri.cjs`, pastikan sesi baru memakai bank ZIP dan sesi lama memakai bank arsip, cek tampilan mobile, lalu verifikasi deployment GitHub Pages.

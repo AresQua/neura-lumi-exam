@@ -3,13 +3,13 @@
 > Diperbarui agent di AWAL dan AKHIR setiap tugas. Sesi baru (alat, akun, atau model lain) mulai dari file ini. Jangan dihapus.
 
 ## Status
-- Tugas aktif: T16 - Integrasi revisi NeuraExam.zip dan deploy
-- Terakhir selesai: T15 - Integrasi revisi antarmuka arsip
-- Tugas berikutnya: Tidak ada setelah T16
+- Tugas aktif: Tidak ada
+- Terakhir selesai: T16 - Integrasi revisi NeuraExam.zip dan deploy
+- Tugas berikutnya: Menunggu arahan pemilik
 
 ## Sedang dikerjakan (diisi di awal tugas)
-- Tugas: T16 - Integrasi revisi NeuraExam.zip dan deploy
-- Rencana singkat: Bandingkan arsip dengan project, terapkan file UI dan bank soal yang sesuai SPEC, validasi, lalu push dan verifikasi deployment.
+- Tugas: Tidak ada
+- Rencana singkat: T16 selesai.
 - File yang disentuh: index.html, css/gaya.css, js/app.js, data/pemeriksa_soal.js, data/soal_*.js, data/bank_lama.js, TASKS.md, HANDOFF.md.
 
 ## Keputusan yang sudah diambil
@@ -30,12 +30,14 @@
 - T11 diterima pemilik setelah pemeriksaan browser pada 2026-11-30.
 - Deploy pertama ditolak karena environment github-pages hanya mengizinkan main; branch master ditambahkan sambil mempertahankan izin main. Run berikutnya menemukan race artifact pada workflow satu-job; upload dan deploy dipisah, dan run terbaru sukses dengan situs merespons HTTP 200.
 - Uji T15: pemeriksaan sintaks JS, `git diff --check`, geometri 60/120 Hz lulus; Chrome membuka Beranda dan pemilih durasi tanpa error JS/jaringan eksternal. Uji otomasi mulai sesi belum selesai diverifikasi.
-- T16: bank ZIP lolos pemeriksa (691 soal, 0 error/peringatan); semua berkas JS lolos sintaks, `git diff --check`, dan geometri lulus. Uji browser tertunda karena Edge headless berhenti dengan galat proses GPU di lingkungan ini.
+- SPEC.md masih menyebut 600 soal orisinal (100 per mata kuliah); untuk rilis T16 pemilik secara eksplisit memilih bank ZIP apa adanya (691 soal). SPEC.md tidak diubah.
+- T16: bank ZIP lolos pemeriksa (691 soal, 0 error/peringatan); semua berkas JS lolos sintaks, `git diff --check`, dan geometri lulus. Uji browser otomatis gagal dijalankan karena Edge headless berhenti dengan galat proses GPU. GitHub Actions sukses untuk commit `75b037a`; halaman dan aset JS/CSS/soal merespons HTTP 200, sedangkan PDF sumber merespons 404.
 
 ## Cara menjalankan dan mengetes
 Buka index.html di browser. Kalau modul JavaScript diblokir browser, jalankan server lokal sederhana di folder proyek (misalnya python3 -m http.server) lalu buka alamat yang ditampilkan.
 
 ## Riwayat sesi (terbaru di atas)
+- 2026-12-04, Codex: T16 selesai dan terbit di GitHub Pages (workflow sukses). UI kristal dan 691 soal ZIP aktif; bank lama disimpan untuk laporan/sesi terdahulu, PDF tidak dipublikasikan. Pemeriksa soal, sintaks, geometri lulus; uji browser otomatis terkendala Edge/GPU.
 - 2026-12-04, Codex: Bank ZIP dan gaya kristal diterapkan; bank lama dipertahankan untuk riwayat. Validasi data dan sintaks lulus. Deployment GitHub Pages masih menunggu.
 - 2026-12-04, Codex: Memulai T16. ZIP memuat pembaruan CSS/app dan bank soal; PDF materi akan dipakai hanya sebagai sumber lokal, bukan dipublikasikan.
 - 2026-12-01, Codex: T15 selesai. Revisi UI arsip dan uji geometri diintegrasikan; sintaks, diff, tes geometri, serta pemuatan Beranda/pemilih durasi di Chrome lulus. Pemeriksaan otomasi penuh mulai sesi belum terverifikasi.
